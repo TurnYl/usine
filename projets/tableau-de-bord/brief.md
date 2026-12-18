@@ -15,8 +15,17 @@ quoi, ce qui bloque et ce qui attend sa décision.
 - **Frustration** : découvrir trop tard qu'un agent est bloqué ou qu'une validation attend depuis des heures.
 
 ## 3. Ton et personnalité (entrée de la DA)
-- **À évoquer** : atelier, sérénité, précision.
-- **À fuir** : cockpit SaaS, néon, ludique.
+> Mis à jour le 18 décembre après le choix d'Anthony (directeur-artistique). La version précédente classait « ludique »
+> à fuir sans l'accord d'Anthony : voir `memoire/lecons/2026-12-18-produit-gout-classe-a-eviter.md`.
+
+- **Style validé** : piste 6 « L'usine en coupe » (`design/da.md`, Version 3 ; `design/piste-6.html`), choisie par Anthony le
+  18 décembre (« Parfait ! J'adore ! ») : une usine de brique en isométrie et en pixel art, une pièce par pôle dans l'ordre du
+  circuit, des personnages à leur poste, des bulles, le bureau d'Anthony au bout d'un chemin jaune.
+- **À évoquer** : atelier, sérénité, précision, et des personnages qui travaillent (un par agent, reconnaissable).
+- **Ludique : voulu, n'est plus à fuir.** Le dessin est ludique, l'information reste exacte et sobre : pas de gag, pas de score,
+  pas de récompense, et chaque état est aussi écrit en toutes lettres.
+- **À fuir** : cockpit SaaS, néon, cartoon générique (confettis, mascotte unique, avatars ronds), et ce qui ferait copier la
+  référence d'Anthony (île flottante, ciel lavande, pièces pastel en damier).
 
 ## 4. Parcours clés
 **P1 — Coup d'œil** : 1. Ouvrir l'écran (session active). 2. Voir l'état de chaque agent dans l'organigramme.

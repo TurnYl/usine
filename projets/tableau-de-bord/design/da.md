@@ -7,6 +7,8 @@
 - **Statut** : pistes 1 à 3 **non retenues** par Anthony le 18 décembre. Voir « Version 2 : pistes cartoon » en fin de document
   (pistes 4 et 5, planches `design/piste-4.html` et `design/piste-5.html`). Pistes 4 et 5 **non retenues** non plus :
   Anthony a envoyé une référence (« Plus dans ce style »). Voir « Version 3 : bureau isométrique » (piste 6, `design/piste-6.html`).
+  **Piste 6 retenue par Anthony le 18 décembre** (« Parfait ! J'adore ! »). Suite : `design/tokens.json`, `design/maquettes.md`,
+  `design/sprites.md`.
 
 ## ADN
 - **À évoquer** : atelier, sérénité, précision.
@@ -565,6 +567,15 @@ avec un petit pas de 2 px), suit l'allée jusqu'à son nouveau lieu, s'assoit, s
 `aria-live` l'annonce. Au repos de la page, seul un hochement de 2 px anime les agents au travail.
 En mouvement réduit : l'agent apparaît directement à sa place, sans pas, sans hochement, sans animation de bulle.
 Démonstration en pied de planche (responsable-qualite quitte la cantine pour son poste).
+
+### Ajustements après validation (18 décembre, sans changer le rendu)
+- **Échelle typographique ramenée à 6 tailles** (skill `design-tokens`) : tierce mineure depuis 15 px, 13 / 15 / 18 / 22 / 26 / 38.
+  Le texte de la scène passe de 11 et 12 px à 13 px ; les titres de plaque de 16 à 15 px ; le titre de page de 40 à 38 px.
+- **Scène jamais affichée sous 1280 px** (au lieu de 1100) : son plus petit texte reste au-dessus de 11,6 px affichés.
+- **Bulles** élargies (8 px de marge au moins) et placées sur des emplacements fixes par poste, sans chevauchement
+  (`design/sprites.md`, § 4) ; plaques de la Direction, du Produit, du Design et de l'Ingénierie remontées ou décalées pour laisser
+  la place aux bulles de blocage ; étiquette de la caisse et panneau « Bloqué » élargis.
+- **Bouton « Arrêter les animations »** ajouté (WCAG 2.2.2 : le hochement des agents dure plus de 5 s).
 
 ## Recommandation du directeur artistique (version 3)
 **Je propose la piste 6 seule**, parce qu'Anthony a fixé le style. Elle garde ce qu'il a montré (isométrie, pixel art,

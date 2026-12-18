@@ -238,6 +238,21 @@ qui suit le circuit, la caisse, le bureau d'Anthony et sa file, la palette sans 
 - Contrôle fait par l'auteur, sans sous-agent : la piste repasse au gardien-originalite avant toute maquette, avec la
   capture de référence sous les yeux.
 
+## Version 3, maquettes (contrôle du 18 décembre, après le choix d'Anthony)
+- **Contrôle appliqué par** : directeur-artistique, skill `controle-originalite`, sans sous-agent (consigne de la Direction).
+  Objets : `maquettes.md`, `tokens.json`, `sprites.md`, corrections de `piste-6.html`. Pas de rendu navigateur possible ici.
+- **Risques de gabarit repérés et écartés dans les maquettes** :
+  | Écran | Gabarit réflexe | Ce que fait la maquette |
+  | --- | --- | --- |
+  | Connexion | carte blanche centrée sur fond flou, logo au-dessus, 6 cases pour le code | cour dallée, guérite fermée en pixel art, un seul champ de code |
+  | Fiche agent | tiroir latéral avec avatar rond et onglets | dialogue crénelé, personnage agrandi dans sa pose, liste de définitions |
+  | Tokens | carte KPI avec courbe | nombres dans des phrases et un tableau, période écrite |
+  | Chargement, vide | squelettes pulsants, illustration générique | agents qui pointent, bâtiment vide, image figée et grisée |
+  | Projets | kanban ou barre de progression | caisse sur le convoyeur, frise en liste ordonnée |
+- **Notes** : la grille 1 reste à 8/30 et la grille 2 à 12/30 (palette 1, composition 3). Les ajustements (tailles, positions de
+  bulles et de plaques) ne changent ni la composition ni la palette. **Accepté.**
+- **Reste à faire** : passage du gardien-originalite lui-même, avec la capture de référence, sur le premier rendu de l'Ingénierie.
+
 ## Proposition pour `da-anti-template`, version 3 (par pull request relue, skill `retrospective`)
 Ajouter aux clichés à surveiller : « QG d'agents en pixel art isométrique sur île flottante (ciel pastel, pièces en damier
 de couleurs vives) ». Ajouter à la méthode : « Quand le client envoie une référence, la noter comme point de comparaison

@@ -10,7 +10,8 @@ description: À utiliser par la Direction quand Anthony décrit une nouvelle app
 - Web, mobile, desktop ?
 - Données personnelles traitées ? Paiement ? Comptes utilisateurs ?
 - Délai ou date clé ? Budget de tokens indicatif ?
-- Références visuelles aimées ou détestées ?
+- Goûts visuels (obligatoire, ne jamais deviner) : 2 ou 3 images ou sites aimés, 2 ou 3 détestés, et le ton voulu
+  (sobre, ludique, cartoon…). Demander une image dès que possible : un mot comme « cartoon » ne suffit pas.
 
 ## 2. Niveau de risque
 | Niveau | Critère | Conséquence |
@@ -20,7 +21,8 @@ description: À utiliser par la Direction quand Anthony décrit une nouvelle app
 | Élevé | Paiement, données sensibles, client | Tout le moyen + test d'intrusion avant mise en ligne |
 
 ## 3. Livrables
-- `projets/<projet>/cadrage.md` : réponses, périmètre, hors périmètre, risque, délai.
+- `projets/<projet>/cadrage.md` : réponses, périmètre, hors périmètre, risque, délai, et une section
+  **Goûts visuels** (aimé, détesté, références) que le Produit et le Design doivent respecter.
 - Tickets Linear : un par étape du circuit (brief, DA, maquettes, menaces, construction, contrôle, mise en ligne).
 - Une décision dans `memoire/decisions/` si le projet s'écarte de la stack de référence.
 

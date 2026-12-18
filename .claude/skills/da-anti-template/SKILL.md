@@ -8,6 +8,7 @@ description: À utiliser par le pôle Design pour créer les directions artistiq
 ## Entrées
 - `projets/<projet>/brief.md` (cible, ton, contraintes).
 - Benchmark du pôle Produit et sa liste « à éviter ».
+- Section « Goûts visuels » du cadrage : elle l'emporte sur « à éviter » en cas de conflit.
 
 ## Méthode
 0. **Lire le skill `frontend-design`** (Anthropic) : sa méthode en deux passes et sa liste de calibration
@@ -25,6 +26,9 @@ description: À utiliser par le pôle Design pour créer les directions artistiq
 4. **Passer chaque piste au `gardien-originalite`**. Une piste renvoyée est retravaillée ou remplacée.
 5. **Livrer** `projets/<projet>/design/da.md` : les 3 pistes, une planche HTML par piste,
    et la recommandation du directeur artistique.
+6. **Si toutes les pistes sont refusées** : ne pas relancer de pistes à l'aveugle. Demander d'abord une image
+   de référence, puis la noter comme point de comparaison dans le contrôle d'originalité, avec un plafond
+   de ressemblance sur palette et composition (inspirer, jamais copier).
 
 ## Clichés interdits (liste vivante : la rétrospective l'enrichit)
 - Héros centré sur dégradé violet-bleu, titre géant + sous-titre gris + deux boutons.
@@ -34,7 +38,15 @@ description: À utiliser par le pôle Design pour créer les directions artistiq
 - Carrousel de témoignages, logos clients en gris, « Trusted by ».
 - Ombres douces partout et rayons de 12 px sur tout.
 - Mode sombre néon par défaut pour faire « tech ».
+- Organigramme ou équipe d'agents dessiné en arbre ou en graphe de nœuds reliés, même sous une métaphore
+  hors secteur (synoptique, circuit, arbre généalogique).
+- Cartoon par défaut : BD à trame et onomatopées, Corporate Memphis, animaux-mascottes à métier,
+  avatars ronds, robots 3D.
+
+## Clichés à surveiller (genres qui se répandent)
+- QG d'agents en pixel art isométrique sur île flottante : ciel pastel, pièces en damier de couleurs vives.
 
 ## Garde-fous
 - L'originalité ne passe jamais avant l'accessibilité : contraste AA, focus visible, tailles lisibles.
 - Une piste doit rester réalisable avec la stack de référence et sans dégrader la performance.
+- Une source célèbre (ligne claire, studio connu) : emprunter la grammaire, jamais un personnage ou un signe reconnaissable.

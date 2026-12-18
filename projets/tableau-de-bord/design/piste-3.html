@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piste 3, Tableau d'ombres : tableau de bord des agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --isorel:#C8AA80; --blanc:#FFFFFF; --graphite:#22262A; --rouge:#B0261A;
+  --jaune:#F0C040; --brun:#6A5030; --gris:#55606A;
+  --pochoir:"Big Shoulders Stencil","Big Shoulders Stencil Display",Impact,sans-serif;
+  --texte:"Atkinson Hyperlegible",Verdana,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--isorel)}
+body{margin:0;color:var(--graphite);font:400 16px/1.5 var(--texte);font-variant-numeric:tabular-nums}
+a{color:var(--graphite);text-underline-offset:3px;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--graphite);outline-offset:2px;box-shadow:0 0 0 7px var(--blanc)}
+h1,h2,h3{margin:0;line-height:1.1}
+button,select{font:inherit;color:inherit}
+.saut{position:absolute;left:-9999px}
+.saut:focus{left:1rem;top:1rem;z-index:20;background:var(--blanc);padding:.5rem 1rem}
+.bouton{background:var(--blanc);border:2px solid var(--graphite);padding:.35rem .9rem;font-weight:700;cursor:pointer}
+.bouton[aria-pressed="true"]{background:var(--graphite);color:var(--blanc)}
+
+.entete{display:flex;flex-wrap:wrap;align-items:end;gap:1rem 2.5rem;padding:1.5rem 2rem 1rem}
+.entete h1{font-family:var(--pochoir);font-weight:800;font-size:48px;letter-spacing:.01em}
+.entete .flux{margin:0;font-weight:700}
+
+/* Panneau perforé */
+.etabli{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,3fr);gap:2rem;padding:0 2rem 2rem}
+.panneau{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border:3px solid var(--brun);
+  background:var(--isorel) radial-gradient(circle at 12px 12px,var(--brun) 2px,transparent 2.6px) 0 0/24px 24px}
+.zone{padding:.75rem .75rem 2.5rem;border-right:3px solid var(--brun);border-bottom:3px solid var(--brun)}
+.z4{grid-column:span 4}.z2{grid-column:span 2}.z3{grid-column:span 3}.z6{grid-column:span 6}
+.zone:nth-child(4),.zone:last-child{border-right:0}
+.zone:nth-child(n+5){border-bottom:0}
+.zone h3{display:inline-block;font-family:var(--pochoir);font-weight:800;font-size:36px;background:var(--isorel);padding:0 .3rem}
+.outils{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:.75rem}
+
+.outil{position:relative;display:grid;justify-items:center;width:9.5rem;background:none;border:0;padding:.25rem 0 0;cursor:pointer;text-align:center}
+.crochets{display:flex;gap:3.5rem;height:10px}
+.crochets i{width:8px;height:10px;background:var(--graphite)}
+.outil svg{width:8.5rem;height:5.6rem;overflow:visible}
+.ombre{fill:url(#hachure);stroke:var(--graphite);stroke-width:2;stroke-dasharray:5 3}
+.corps{fill:var(--graphite);transition:transform .45s cubic-bezier(.3,.7,.2,1),opacity .45s}
+.outil:not(.repos) .corps{opacity:0;transform:translateY(-14px)}
+.nom{display:block;font-weight:700;font-size:15px;background:var(--isorel);padding:0 .25rem;overflow-wrap:anywhere;line-height:1.25;margin-top:.2rem}
+.en-place{display:block;font-size:15px;background:var(--isorel);padding:0 .25rem}
+.outil[aria-expanded="true"] .nom{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+
+/* Étiquettes : la rupture de grille, elles pendent par-dessus les filets */
+.etiquette{position:relative;display:block;margin:.9rem auto -3.2rem;width:8.6rem;transform-origin:50% -14px;text-align:left;font-size:15px;line-height:1.3;z-index:1}
+.etiquette::before{content:"";position:absolute;left:50%;top:-14px;width:2px;height:14px;background:var(--graphite)}
+.etiquette b{display:block}
+.e-sorti{background:var(--blanc);border:2px solid var(--graphite);padding:.35rem .5rem}
+.e-signer{filter:drop-shadow(2px 0 0 var(--graphite)) drop-shadow(-2px 0 0 var(--graphite)) drop-shadow(0 2px 0 var(--graphite)) drop-shadow(0 -2px 0 var(--graphite))}
+.e-signer span{display:block;background:var(--jaune);padding:.35rem .5rem 1rem;clip-path:polygon(0 0,100% 0,100% 78%,84% 100%,16% 100%,0 78%)}
+.e-consigne{background:var(--rouge);color:var(--blanc);padding:.4rem .5rem 1.4rem;margin-top:2rem}
+.e-consigne::before{top:-2rem;height:2rem}
+.cadenas{position:absolute;left:50%;top:-1.7rem;width:22px;height:16px;margin-left:-11px;background:var(--graphite)}
+.cadenas::before{content:"";position:absolute;left:4px;top:-11px;width:14px;height:12px;border:3px solid var(--graphite);border-bottom:0;border-radius:7px 7px 0 0}
+.balance{animation:balance .6s ease-out 1}
+@keyframes balance{0%{transform:rotate(8deg)}45%{transform:rotate(-4deg)}75%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+
+/* Fiche de l'outil (détail) */
+.fiche{margin-top:2rem;background:var(--blanc);border:2px solid var(--graphite);padding:1.25rem 1.5rem;max-width:52rem}
+.fiche[hidden]{display:none}
+.fiche h2{font-size:24px}
+.fiche dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem 1.25rem;margin:.75rem 0}
+.fiche dt{font-weight:700}.fiche dd{margin:0}
+.fiche ol{margin:.25rem 0 1rem;padding:0;list-style:none;columns:2;column-gap:2rem;font-size:15px}
+.fiche li{break-inside:avoid;border-bottom:1px solid #D9DDE0;padding:.15rem 0}
+.fiche time{font-weight:700;margin-right:.5rem}
+.fiche .aide{color:var(--gris)}
+
+/* Planchette des bons à signer */
+.planchette{position:relative;background:var(--blanc);border:2px solid var(--graphite);padding:2.5rem 1.1rem 1.1rem;align-self:start}
+.planchette::before{content:"";position:absolute;left:25%;right:25%;top:-12px;height:28px;background:var(--graphite);border-radius:4px 4px 0 0}
+.planchette h2{font-size:21px;margin-bottom:.75rem}
+.bon{border-top:2px solid var(--graphite);padding:.75rem 0}
+.bon .sorte{display:inline-block;font-weight:700;font-size:15px;background:var(--jaune);padding:0 .4rem;border:2px solid var(--graphite)}
+.bon h3{font-size:18px;margin:.4rem 0 .2rem}
+.bon p{margin:.2rem 0;font-size:15px}
+.aide{font-size:15px;color:var(--gris);margin:.5rem 0 0}
+
+/* Cahier d'atelier */
+.cahier{margin:0 2rem 2rem;background:var(--blanc);border:2px solid var(--graphite);padding:1.25rem 1.5rem}
+.cahier-tete{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:end;justify-content:space-between}
+.cahier h2{font-size:24px}
+.filtres{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:end;border:0;padding:0;margin:0}
+.filtres legend{position:absolute;left:-9999px}
+.filtres label{display:grid;font-size:15px;font-weight:700}
+.filtres select{border:2px solid var(--graphite);background:var(--blanc);padding:.2rem .4rem;border-radius:0}
+.attente-fil{font-weight:700;margin:.5rem 0 0}
+.attente-fil[hidden]{display:none}
+.pages{columns:2;column-gap:3rem;margin-top:.75rem}
+.groupe{font-size:15px;font-weight:700;color:var(--gris);margin:.75rem 0 .25rem;break-after:avoid}
+.lignes{list-style:none;margin:0;padding:0}
+.lignes li{break-inside:avoid;padding:.35rem 0;border-bottom:1px solid #C9D4DC;font-size:15px}
+.lignes time{font-weight:700;margin-right:.5rem}
+.tampon{display:inline-block;border:2px solid var(--graphite);padding:0 .35rem;margin-right:.4rem;font-weight:700;font-size:14px;line-height:1.4}
+.tampon.alerte{border-color:var(--rouge);color:var(--rouge)}
+.lignes .raison{display:block;padding-left:3.6rem;color:var(--gris)}
+.l-outil{color:var(--gris)}
+.compte{font-size:15px;color:var(--gris);margin:.5rem 0 0}
+
+.limites{padding:0 2rem 2rem}
+.limites h2{font-family:var(--pochoir);font-size:36px;font-weight:800;margin-bottom:.75rem}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.cas{background:var(--blanc);border:2px solid var(--graphite);padding:1rem}
+.cas h3{font-size:18px;margin-bottom:.4rem}
+.cas p{margin:.3rem 0;font-size:15px}
+.cas svg{width:7rem;height:4.5rem}
+.cas-erreur{border-left:8px solid var(--rouge)}
+.pied{padding:0 2rem 2rem;font-size:15px;display:flex;gap:1rem;flex-wrap:wrap;align-items:center;font-weight:700}
+
+@media (max-width:1100px){.etabli{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .panneau{grid-template-columns:1fr}
+  .zone{grid-column:auto!important;border-right:0!important;border-bottom:3px solid var(--brun)!important}
+  .pages,.fiche ol{columns:1}
+  .trois{grid-template-columns:1fr}
+  .etabli,.limites,.pied,.entete{padding-left:1rem;padding-right:1rem}
+  .cahier{margin:0 1rem 1.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .outil:not(.repos) .corps{transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hachure" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="7" fill="#6A5030"/></pattern>
+    <path id="o-molette" d="M8 36h70v12H8a6 6 0 0 1 0-12zM76 22h26a6 6 0 0 1 6 6v8H94v12h14v8a6 6 0 0 1-6 6H76z"/>
+    <path id="o-rabot" d="M8 60h104l-8-18H16zM62 42q10-26 32-20l-6 20zM22 42a8 8 0 1 1 16 0z"/>
+    <path id="o-metre" d="M6 64l26-48 9 5-26 48zM32 16l26 48 9-5-26-48zM58 64l26-48 9 5-26 48zM84 16l26 48 9-5-26-48z"/>
+    <path id="o-compas" d="M54 18L28 74l7 3 25-52 25 52 7-3-26-56zM60 4a8 8 0 1 1 0 16a8 8 0 1 1 0-16z"/>
+    <path id="o-loupe" fill-rule="evenodd" d="M42 8a24 24 0 1 1 0 48a24 24 0 1 1 0-48zM42 18a14 14 0 1 0 0 28a14 14 0 1 0 0-28zM60 48l8-8 40 32-8 8z"/>
+    <path id="o-marteau" d="M22 8h56v20H22zM44 28h12v50H44z"/>
+    <path id="o-cle" fill-rule="evenodd" d="M24 22a18 18 0 1 1 0 36a18 18 0 1 1 0-36zM24 32a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM42 36h70v8H42zM92 44h7v12h-7zM104 44h7v16h-7z"/>
+    <path id="o-coulisse" d="M6 16h108v12H6zM10 28h12v40L10 56zM60 28h14v44L60 58z"/>
+    <path id="o-niveau" fill-rule="evenodd" d="M6 28h108v24H6zM48 34v12h24V34z"/>
+    <path id="o-equerre" d="M14 6h16v52h84v16H14z"/>
+    <path id="o-tournevis" d="M6 30h42a8 8 0 0 1 8 8v4a8 8 0 0 1-8 8H6a6 6 0 0 1-6-6v-8a6 6 0 0 1 6-6zM56 37h46v6H56zM102 35l14 5-14 5z"/>
+  </defs>
+</svg>
+<a class="saut" href="#panneau">Aller au tableau des outils</a>
+
+<header class="entete">
+  <h1>L'atelier des agents</h1>
+  <p class="flux">En direct. Dernier mouvement reçu à 15 h 41.</p>
+</header>
+
+<main>
+  <div class="etabli">
+    <section aria-labelledby="t-pan">
+      <h2 id="t-pan" style="font-size:21px;margin-bottom:.75rem;max-width:44rem">Tableau d'ombres : un outil par agent. Outil en place, agent au repos ; ombre vide, agent sorti.</h2>
+      <div class="panneau" id="panneau" tabindex="-1"></div>
+      <section class="fiche" id="fiche" hidden aria-labelledby="t-fiche" tabindex="-1"></section>
+    </section>
+
+    <section class="planchette" aria-labelledby="t-bons">
+      <h2 id="t-bons">Bons à signer : 2</h2>
+      <article class="bon">
+        <span class="sorte">Point d'étape</span>
+        <h3>Choix de la direction artistique</h3>
+        <p>Projet tableau-de-bord. Demandé par directeur-general le 18 déc. à 15 h 20, en attente depuis 22 min.</p>
+        <p><a href="#">Lire le point d'étape USI-14</a></p>
+      </article>
+      <article class="bon">
+        <span class="sorte">Mise en ligne</span>
+        <h3>Aperçu privé des planches de DA</h3>
+        <p>Projet tableau-de-bord. Demandé par responsable-ops le 18 déc. à 14 h 55, en attente depuis 47 min.</p>
+        <p><a href="#">Ouvrir la PR n° 4</a></p>
+      </article>
+      <p class="aide">Vous signez dans la PR ou par écrit. Le bon quitte la planchette dès que la signature arrive.</p>
+    </section>
+  </div>
+
+  <section class="cahier" aria-labelledby="t-cahier">
+    <div class="cahier-tete">
+      <h2 id="t-cahier">Cahier d'atelier</h2>
+      <fieldset class="filtres">
+        <legend>Filtrer le cahier</legend>
+        <label>Pôle<select id="f-pole"><option value="">Tous</option><option>Direction</option><option>Produit</option><option>Design</option><option>Ingénierie</option><option>Sécurité</option><option>Qualité</option><option>Mise en ligne</option></select></label>
+        <label>Projet<select id="f-projet"><option value="">Tous</option><option>tableau-de-bord</option><option>usine</option></select></label>
+        <label>Type<select id="f-type"><option value="">Tous</option><option value="demarrage">Tâche démarrée</option><option value="outil">Outils</option><option value="livrable">Livrable</option><option value="veto">Veto ou renvoi</option><option value="blocage">Blocage</option><option value="lecon">Leçon ou procédure</option><option value="validation">Validation demandée</option></select></label>
+        <button class="bouton" type="button" id="f-effacer">Effacer</button>
+        <button class="bouton" type="button" id="pause" aria-pressed="false">Mettre en pause</button>
+      </fieldset>
+    </div>
+    <p class="attente-fil" id="attente" hidden aria-live="polite"></p>
+    <div class="pages" role="log" aria-label="Cahier d'atelier">
+      <h3 class="groupe">Dernier quart d'heure</h3>
+      <ol class="lignes" id="recents">
+        <li class="l-outil" data-pole="Design" data-projet="tableau-de-bord" data-type="outil"><time>15 h 41</time><span class="tampon">Outils</span>directeur-artistique : 6 lectures, 2 recherches, 1 écriture depuis 15 h 36.</li>
+        <li data-pole="Design" data-projet="tableau-de-bord" data-type="livrable"><time>15 h 38</time><span class="tampon">Livrable</span>directeur-artistique a écrit design/da.md.</li>
+        <li data-pole="Design" data-projet="usine" data-type="lecon"><time>15 h 35</time><span class="tampon">Leçon</span>directeur-artistique : une métaphore hors secteur peut ramener un cliché.</li>
+        <li data-pole="Design" data-projet="tableau-de-bord" data-type="veto"><time>15 h 31</time><span class="tampon alerte">Renvoi</span>gardien-originalite renvoie la piste 2, version 1.<span class="raison">Raison : organigramme en arbre de nœuds reliés, cliché à éviter.</span></li>
+      </ol>
+      <h3 class="groupe">Cet après-midi</h3>
+      <ol class="lignes">
+        <li data-pole="Direction" data-projet="tableau-de-bord" data-type="validation"><time>15 h 20</time><span class="tampon">À signer</span>directeur-general : point d'étape USI-14.</li>
+        <li data-pole="Mise en ligne" data-projet="tableau-de-bord" data-type="validation"><time>14 h 55</time><span class="tampon">À signer</span>responsable-ops : mise en ligne, PR n° 4.</li>
+        <li data-pole="Design" data-projet="tableau-de-bord" data-type="demarrage"><time>14 h 35</time><span class="tampon">Sorti</span>directeur-artistique : 3 directions artistiques.</li>
+        <li data-pole="Sécurité" data-projet="tableau-de-bord" data-type="blocage"><time>14 h 10</time><span class="tampon alerte">Consigné</span>responsable-conformite, registre des traitements.<span class="raison">Raison : un titre de PR peut contenir un nom de client ; décision de la Sécurité attendue.</span></li>
+        <li data-pole="Sécurité" data-projet="tableau-de-bord" data-type="demarrage"><time>13 h 02</time><span class="tampon">Sorti</span>responsable-securite : modèle de menaces du flux.</li>
+        <li data-pole="Produit" data-projet="tableau-de-bord" data-type="livrable"><time>12 h 48</time><span class="tampon">Livrable</span>chef-produit a écrit brief.md et benchmark.md.</li>
+      </ol>
+    </div>
+    <p class="compte" id="compte" aria-live="polite">10 mouvements affichés.</p>
+  </section>
+
+  <section class="limites" aria-labelledby="t-lim">
+    <h2 id="t-lim">Cas limites</h2>
+    <div class="trois">
+      <div class="cas"><h3>Planchette vide</h3><p>Aucun bon à signer. Les points d'étape et les mises en ligne arriveront sur cette planchette.</p></div>
+      <div class="cas"><h3>Accrochage des outils</h3><svg viewBox="0 0 120 80" aria-hidden="true"><use href="#o-equerre" class="ombre"/></svg><p>Lecture des états : 4 outils sur 11. Les ombres se remplissent dès que l'état d'un agent est connu.</p></div>
+      <div class="cas cas-erreur"><h3>Flux coupé</h3><p>Le flux en direct est coupé depuis 15 h 39 ; le tableau montre l'état de 15 h 39.</p><p>Nouvelle tentative dans 20 s.</p><button class="bouton" type="button">Réessayer maintenant</button></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <span>Planche de direction artistique, piste 3. Données fictives du 18 déc. 2026 à 15 h 42.</span>
+  <button class="bouton" type="button" id="demo">Démonstration : responsable-qualite démarre une tâche</button>
+</footer>
+
+<script>
+const ZONES=[["Direction","z4"],["Produit","z2"],["Design","z4"],["Ingénierie","z2"],["Sécurité","z6"],["Qualité","z3"],["Mise en ligne","z3"]];
+const AGENTS=[
+ ["Direction","directeur-general","molette","attente","Point d'étape : choix de la DA","depuis 15 h 20","64 200",["15 h 20 Validation demandée : USI-14","15 h 18 Lecture de da.md","12 h 50 Brief transmis au Design","11 h 02 Cadrage écrit"]],
+ ["Direction","responsable-amelioration-continue","rabot","repos","Index de la mémoire relu","depuis 11 h 05","9 100",["11 h 05 memoire/INDEX.md relu","10 h 40 Passations du jour classées"]],
+ ["Produit","chef-produit","metre","repos","Brief livré","depuis 12 h 48","96 400",["12 h 48 brief.md écrit","12 h 10 benchmark.md écrit","11 h 20 12 pages de référence lues"]],
+ ["Design","directeur-artistique","compas","travail","3 directions artistiques","depuis 14 h 35","182 400",["15 h 41 Planche piste 3 écrite","15 h 38 da.md écrit","15 h 35 Leçon écrite","15 h 31 Piste 2 v1 renvoyée","15 h 24 Planche piste 2 écrite","15 h 12 Planche piste 1 écrite","14 h 58 Contrastes calculés","14 h 40 benchmark.md lu","14 h 37 brief.md lu","14 h 35 Tâche démarrée"]],
+ ["Design","gardien-originalite","loupe","repos","Piste 2 v2 acceptée","depuis 15 h 33","41 000",["15 h 33 Piste 2 v2 acceptée, 8 sur 30","15 h 31 Piste 2 v1 renvoyée, 13 sur 30","15 h 20 Pistes 1 et 3 acceptées"]],
+ ["Ingénierie","directeur-technique","marteau","repos","Attend le choix de la DA","depuis 12 h 00","7 300",["12 h 00 Stack de référence relue"]],
+ ["Sécurité","responsable-securite","cle","travail","Modèle de menaces du flux","depuis 13 h 02","38 600",["15 h 30 Menace de rejeu ajoutée","14 h 12 Question de la conformité reçue","13 h 02 Tâche démarrée"]],
+ ["Sécurité","auditeur-code","coulisse","repos","Attend la première PR de code","aucune tâche aujourd'hui","0",[]],
+ ["Sécurité","responsable-conformite","niveau","bloque","Titres de PR : décision Sécurité attendue","depuis 14 h 10","12 300",["14 h 10 Blocage déclaré","13 h 40 Brief §6 relu"]],
+ ["Qualité","responsable-qualite","equerre","repos","Rien à tester avant la PR de code","aucune tâche aujourd'hui","0",[]],
+ ["Mise en ligne","responsable-ops","tournevis","attente","Mise en ligne : PR n° 4","depuis 14 h 55","15 200",["14 h 55 Validation demandée : PR n° 4","14 h 30 Aperçu local construit"]]
+];
+const MOT={repos:"Au repos",travail:"Au travail",attente:"En attente de votre accord",bloque:"Bloqué"};
+const PAR={};
+function etiquette(a){
+  const [,,,etat,tache,depuis]=a;
+  if(etat==="repos")return '<span class="en-place">En place : au repos</span>';
+  if(etat==="travail")return '<span class="etiquette e-sorti"><b>Sorti : au travail</b>'+tache+', '+depuis+'</span>';
+  if(etat==="attente")return '<span class="etiquette e-signer"><span><b>À signer : en attente</b>'+tache+', '+depuis+'</span></span>';
+  return '<span class="etiquette e-consigne"><span class="cadenas" aria-hidden="true"></span><b>Consigné : bloqué</b>'+tache+', '+depuis+'</span>';
+}
+function outil(a){
+  PAR[a[1]]=a;const b=document.createElement("button");b.type="button";b.className="outil "+a[3];b.id="o-"+a[1];
+  b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","fiche");
+  b.innerHTML='<span class="crochets" aria-hidden="true"><i></i><i></i></span><svg viewBox="0 0 120 80" aria-hidden="true"><use href="#o-'+a[2]+'" class="ombre"/><use href="#o-'+a[2]+'" class="corps"/></svg><span class="nom">'+a[1].replace(/-/g,"-<wbr>")+'</span>'+etiquette(a);
+  return b;
+}
+const pan=document.getElementById("panneau");
+ZONES.forEach(([p,c])=>{const z=document.createElement("div");z.className="zone "+c;z.setAttribute("role","group");z.setAttribute("aria-label","Pôle "+p);
+  z.innerHTML='<h3>'+p+'</h3><div class="outils"></div>';AGENTS.filter(a=>a[0]===p).forEach(a=>z.querySelector(".outils").appendChild(outil(a)));pan.appendChild(z);});
+
+const fiche=document.getElementById("fiche");let ouvert=null;
+function ouvrir(nom){fermer(false);const a=PAR[nom];ouvert=document.getElementById("o-"+nom);ouvert.setAttribute("aria-expanded","true");
+  const act=a[7].length?'<ol>'+a[7].map(x=>{const m=x.match(/^(\d+ h \d+) (.*)$/);return '<li><time>'+m[1]+'</time>'+m[2]+'</li>'}).join("")+'</ol>':'<p class="aide">Aucune action aujourd\'hui.</p>';
+  fiche.innerHTML='<h2 id="t-fiche">Fiche de '+nom+'</h2><dl><dt>État</dt><dd>'+MOT[a[3]]+', '+a[5]+'</dd><dt>Pôle</dt><dd>'+a[0]+'</dd><dt>Tâche</dt><dd>'+a[4]+'</dd><dt>Projet</dt><dd>tableau-de-bord</dd><dt>Tokens</dt><dd>'+a[6]+' sur ce projet aujourd\'hui</dd></dl><h3>Dernières actions</h3>'+act+'<button class="bouton" type="button" id="raccrocher">Fermer la fiche</button>';
+  fiche.hidden=false;fiche.focus();document.getElementById("raccrocher").onclick=()=>fermer(true);}
+function fermer(r){if(!ouvert)return;ouvert.setAttribute("aria-expanded","false");fiche.hidden=true;if(r)ouvert.focus();ouvert=null;}
+pan.addEventListener("click",e=>{const b=e.target.closest(".outil");if(!b)return;if(ouvert===b)fermer(true);else ouvrir(b.id.slice(2));});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")fermer(true)});
+
+const fs=["f-pole","f-projet","f-type"].map(i=>document.getElementById(i));
+function filtrer(){let n=0;document.querySelectorAll(".lignes li").forEach(l=>{const ok=(!fs[0].value||l.dataset.pole===fs[0].value)&&(!fs[1].value||l.dataset.projet===fs[1].value)&&(!fs[2].value||l.dataset.type===fs[2].value);l.hidden=!ok;if(ok)n++;});
+  document.getElementById("compte").textContent=n?n+(n>1?" mouvements affichés.":" mouvement affiché."):"Aucun mouvement pour ces filtres. Retirez un filtre pour élargir.";}
+fs.forEach(s=>s.addEventListener("change",filtrer));
+document.getElementById("f-effacer").onclick=()=>{fs.forEach(s=>s.value="");filtrer()};
+
+const pause=document.getElementById("pause"),att=document.getElementById("attente");let file=[],minu=null;
+const A_VENIR=['<li class="l-outil" data-pole="Sécurité" data-projet="tableau-de-bord" data-type="outil"><time>15 h 43</time><span class="tampon">Outils</span>responsable-securite : 3 lectures.</li>',
+ '<li data-pole="Qualité" data-projet="tableau-de-bord" data-type="demarrage"><time>15 h 44</time><span class="tampon">Sorti</span>responsable-qualite : plan de test d\'accessibilité.</li>'];
+pause.onclick=()=>{const p=pause.getAttribute("aria-pressed")!=="true";pause.setAttribute("aria-pressed",String(p));pause.textContent=p?"Reprendre le cahier":"Mettre en pause";
+  if(p){att.hidden=false;att.textContent="Cahier en pause. Aucun nouveau mouvement pour l'instant.";minu=setInterval(()=>{if(file.length<A_VENIR.length){file.push(A_VENIR[file.length]);att.textContent="Cahier en pause. "+file.length+(file.length>1?" nouveaux mouvements attendent.":" nouveau mouvement attend.");}},3000);}
+  else{clearInterval(minu);const ol=document.getElementById("recents");file.slice().reverse().forEach(h=>ol.insertAdjacentHTML("afterbegin",h));file=[];att.hidden=true;filtrer();}};
+
+document.getElementById("demo").onclick=()=>{
+  const a=PAR["responsable-qualite"];if(a[3]!=="repos")return;
+  a[3]="travail";a[4]="Plan de test d'accessibilité";a[5]="depuis 15 h 44";
+  const b=document.getElementById("o-responsable-qualite");b.classList.remove("repos");b.classList.add("travail");
+  b.querySelector(".en-place").remove();
+  setTimeout(()=>{b.insertAdjacentHTML("beforeend",etiquette(a));b.querySelector(".etiquette").classList.add("balance");},450);
+};
+</script>
+</body>
+</html>

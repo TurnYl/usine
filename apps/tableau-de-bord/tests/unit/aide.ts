@@ -1,4 +1,4 @@
-import { generateKeyPairSync, randomUUID, type KeyObject } from "node:crypto";
+import { generateKeyPairSync, randomBytes, randomUUID, type KeyObject } from "node:crypto";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -52,7 +52,7 @@ export async function monterBanc(): Promise<Banc> {
   );
   Object.assign(process.env, {
     DATABASE_URL: "pglite:memoire",
-    BETTER_AUTH_SECRET: "secret-de-test-uniquement-0123456789abcdef",
+    BETTER_AUTH_SECRET: randomBytes(32).toString("hex"),
     BETTER_AUTH_URL: "http://localhost:3000",
     CHEMIN_CLES_PUBLIQUES: path.join(dossier, "cles.json"),
     DEPOTS_GITHUB: "usine-exemple/tableau-de-bord",

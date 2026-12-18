@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { Base } from "@/db/client";
 import { evenement, validation } from "@/db/schema";
 import { deriver } from "@/lib/etat";
+import { projetsDepuis } from "@/lib/projets";
 import type { EvenementVu, Instantane, ValidationVue } from "@/lib/types";
 import { IDS_AGENTS, POLES, TYPES_EVENEMENT, type AgentId } from "@/lib/usine";
 import { anomaliesOuvertes } from "./anomalies";
@@ -63,6 +64,7 @@ export async function lireInstantane(db: Base): Promise<Instantane> {
   const vus = historique.map(versEvenementVu);
   const fil = await lireFil(db, {}, 200);
   return {
+    projets: projetsDepuis(vus),
     genereLe: new Date().toISOString(),
     evenements: fil.evenements,
     plusAnciens: fil.plusAnciens,
@@ -71,6 +73,8 @@ export async function lireInstantane(db: Base): Promise<Instantane> {
     anomalies: await anomaliesOuvertes(db),
   };
 }
+
+/** Étape de chaque projet : pôle du circuit de sa dernière tâche démarrée. Partagé avec le navigateur. */
 
 const totalTokens = sql<number>`coalesce(sum(coalesce(${evenement.tokensEntree},0) + coalesce(${evenement.tokensSortie},0) + coalesce(${evenement.tokensCache},0)),0)::bigint`;
 

@@ -78,12 +78,6 @@ function scenario() {
   o("chef-produit", "Read", 2);
   o("chef-produit", "Edit");
   declarer("chef-produit", "tokens", { "tokens-entree": 9800, "tokens-sortie": 2500 });
-  t("directeur-artistique", "Dessiner la piste 6");
-  o("directeur-artistique", "Write");
-  declarer("directeur-artistique", "livrable_produit", { objet: "Planche de la piste 6" });
-  declarer("directeur-artistique", "tokens", { "tokens-entree": 31000, "tokens-sortie": 8200 });
-  t("gardien-originalite", "Contrôler la piste 6");
-  o("gardien-originalite", "Read", 2);
   t("directeur-technique", "Préparer le squelette de l'application");
   declarer("directeur-technique", "tache_terminee");
   t("responsable-securite", "Tracer le modèle de menaces du flux");
@@ -100,6 +94,12 @@ function scenario() {
   declarer("responsable-ops", "validation_demandee", { reference: "github:usine-exemple/tableau-de-bord#5", objet: "Aperçu privé des planches" });
   t("directeur-general", "Point d'étape du pilote");
   declarer("directeur-general", "validation_demandee", { reference: "linear:USI-15", objet: "Choix de la piste 6" });
+  t("directeur-artistique", "Dessiner la piste 6");
+  o("directeur-artistique", "Write");
+  declarer("directeur-artistique", "livrable_produit", { objet: "Planche de la piste 6" });
+  declarer("directeur-artistique", "tokens", { "tokens-entree": 31000, "tokens-sortie": 8200 });
+  t("gardien-originalite", "Contrôler la piste 6");
+  o("gardien-originalite", "Read", 2);
   if (args.has("--anomalie")) declarer("chef-produit", "veto");
 }
 

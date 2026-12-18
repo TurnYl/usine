@@ -59,7 +59,16 @@ export interface EtatAgent {
 
 export type EtatsAgents = Record<AgentId, EtatAgent>;
 
+export interface ProjetVu {
+  id: string;
+  /** Pôle du circuit où le projet se trouve (dernière tâche démarrée d'un pôle 1 à 6). */
+  etape: string;
+  depuis: string;
+  tokensJour: number;
+}
+
 export interface Instantane {
+  projets: ProjetVu[];
   genereLe: string;
   evenements: EvenementVu[];
   etats: EtatsAgents;

@@ -1,0 +1,8 @@
+# Passation : directeur-artistique — pistes cartoon du tableau de bord (version 2)
+
+- **Fait** : 2 pistes cartoon, avec un personnage par agent (11), tous construits sur une base SVG commune (4 poses, coiffe ou tête, objet et couleur par rôle ; l'état est une classe `e-*`). Piste 4 : Planche de ligne claire (BD franco-belge). Piste 5 : Décor de Zagreb (école de Zagreb). J'ai fait le contrôle d'originalité moi-même : 9/30 pour chacune, les deux acceptées. Je recommande la piste 4.
+- **Livrable** : `projets/tableau-de-bord/design/da.md` (section Version 2, pistes 1 à 3 marquées non retenues), `design/piste-4.html`, `design/piste-5.html`, `design/originalite.md` (section Version 2).
+- **Reste à faire** : choix d'Anthony par l'orchestrateur ; vérifier les planches dans un navigateur (pas de capture possible ici) ; faire repasser la piste retenue au gardien-originalite avant toute maquette ; le Produit doit mettre à jour le §3 du brief (« ludique » est encore listé dans « À fuir »).
+- **Points d'attention** : piste 4, risque de pastiche d'un héros d'album (garde-fou écrit) et bulles à tenir à 2 lignes. Piste 5, risque de glisser vers le Corporate Memphis si l'on perd la grosse tête ou le hors-registre. Contrastes les plus serrés : 4,80 (bleu sur bleu de case ; ardoise sur plateau) ; le rouge de mur ne tient sur l'ocre et le bleu que grâce à son contour encre.
+- **Fichiers touchés** : les 4 livrables, `benchmark.md` (note sous « À éviter »), la leçon, `memoire/lecons/INDEX.md`, cette passation. Aucun commit.
+- **Leçon ou procédure écrite** : oui, `memoire/lecons/2026-12-18-produit-gout-classe-a-eviter.md`. J'ai aussi proposé un ajout à `da-anti-template` dans `originalite.md` (clichés cartoon), la PR reste à faire.

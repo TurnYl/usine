@@ -4,6 +4,8 @@
 - **Skills appliqués** : `da-anti-template`, `frontend-design` (deux passes : plan, revue contre le brief, puis code), `controle-originalite`
 - **Planches** : `design/piste-1.html`, `design/piste-2.html`, `design/piste-3.html` (données fictives du 18 déc. 2026, 15 h 42)
 - **Contrôle** : `design/originalite.md` (la piste 2 a été renvoyée au stade du plan, puis retravaillée)
+- **Statut** : pistes 1 à 3 **non retenues** par Anthony le 18 décembre. Voir « Version 2 : pistes cartoon » en fin de document
+  (pistes 4 et 5, planches `design/piste-4.html` et `design/piste-5.html`).
 
 ## ADN
 - **À évoquer** : atelier, sérénité, précision.
@@ -29,7 +31,7 @@ ratio (L1 + 0,05) / (L2 + 0,05). Seuils : texte 4,5:1, grand texte et éléments
 
 ---
 
-## Piste 1 : Fichier à fiches visibles
+## Piste 1 : Fichier à fiches visibles (non retenue)
 
 **Source non numérique** : le meuble de fiches à bandes visibles (type Kardex, bureaux d'atelier des années
 1930 à 1970). Les fiches sont empilées en tiroirs, seule leur bande basse dépasse ; un cavalier métallique
@@ -80,7 +82,7 @@ Aucune illustration, aucune icône : la matière (bord de fiche, rivet, cavalier
 
 ---
 
-## Piste 2 : Poste d'aiguillage (version 2, après renvoi)
+## Piste 2 : Poste d'aiguillage (version 2, après renvoi ; non retenue)
 
 **Source non numérique** : le tableau de contrôle optique d'un poste d'aiguillage ferroviaire (TCO, postes
 à relais des années 1950 à 1980) : panneau émaillé, voies tracées, cantons qui s'allument quand un itinéraire
@@ -141,7 +143,7 @@ Aucune illustration : la voie, les aiguilles, le carré et le heurtoir sont des 
 
 ---
 
-## Piste 3 : Tableau d'ombres
+## Piste 3 : Tableau d'ombres (non retenue)
 
 **Source non numérique** : le tableau d'ombres de l'atelier (panneau perforé où la silhouette de chaque outil
 est peinte, méthode 5S) et l'étiquette de consignation des machines (cadenas et étiquette accrochés avant
@@ -193,9 +195,9 @@ seule fois (600 ms). En mouvement réduit : changement direct, pas de balancemen
 
 ---
 
-## Recommandation du directeur artistique
+## Recommandation du directeur artistique (version 1, non retenue)
 
-**Je recommande la piste 2, Poste d'aiguillage.** C'est la seule des trois qui montre en un seul dessin deux
+**Je recommandais la piste 2, Poste d'aiguillage.** C'est la seule des trois qui montre en un seul dessin deux
 choses dont Anthony a besoin : l'état de chaque agent et l'avancée du projet dans le circuit (ce qui bloque
 la Sécurité retient tout ce qui est à droite). Le test du masque est le plus net : sans le nom, personne n'y
 voit un tableau de bord SaaS. Le registre en sérif donne la revue du soir posée que demande P3.
@@ -209,3 +211,226 @@ d'une liste. **Piste 3** : la plus mémorable, mais 11 silhouettes à maintenir 
 ludique si l'on ajoute des agents.
 
 Le choix revient à Anthony, par l'orchestrateur.
+
+---
+
+# Version 2 : pistes cartoon (demande d'Anthony du 18 décembre)
+
+**Retour d'Anthony** sur les pistes 1 à 3 : aucune retenue. Ses mots : « Moi je verrai plus un truc en mode
+cartoon avec des personnages ». Ce choix l'emporte sur la ligne « Mascotte, ton ludique » de la liste « À éviter »
+du benchmark (note ajoutée dans `benchmark.md`). Le reste de « À éviter » et tout « À garder » restent valables.
+
+## ADN révisé
+- **À évoquer** : atelier, sérénité, précision, **et des personnages** (un par agent, chacun reconnaissable).
+- **À ne jamais évoquer** : cockpit SaaS, néon, **cartoon générique** (gag, confettis, mascotte unique).
+  « Ludique » quitte la liste : les personnages sont voulus, mais ils travaillent, ils ne font pas le spectacle.
+- **Travail principal de l'écran** (inchangé) : dire en moins de 2 s qui travaille, qui bloque et ce qui attend Anthony.
+
+## Clichés cartoon écartés pour les deux pistes
+Style « Corporate Memphis » (bras longs, têtes minuscules, violet et corail), robots 3D brillants, avatars ronds
+générés, emoji, mascotte unique façon SaaS. Écartés aussi en revue du plan (deuxième passe de `frontend-design`) :
+- **bande dessinée américaine à trame (points Ben-Day, « POW! »)** : premier réflexe pour « cartoon » sur le web,
+  donc refusé. Remplacé par la ligne claire, sans trame ni onomatopée (piste 4) ;
+- **animaux à métier façon livre d'images** : 11 animaux auraient glissé vers 11 mascottes et vers la symbolique
+  attendue (chouette sage, renard rusé). Remplacé par des humains caricaturés par la forme de la tête (piste 5).
+
+## Règles communes aux pistes 4 et 5
+- **Un personnage par agent, une seule base dessinée.** Corps commun en 4 poses ; ce qui change par rôle :
+  coiffe ou forme de tête, objet tenu, couleur de vêtement par pôle (jamais une couleur aléatoire par agent).
+- **L'état se lit par la pose**, puis par le mot écrit sous le personnage, puis par la forme de l'étiquette.
+  La couleur n'est que le quatrième porteur. Aucune pastille.
+  | État | Pose | Décor de pose |
+  | --- | --- | --- |
+  | Au repos | assis, outil posé au sol, yeux fermés | tabouret ou caisse, tasse |
+  | Au travail | penché en avant, outil du rôle en main | établi ou pupitre |
+  | En attente de validation | debout, bras levé vers la zone « Attend votre accord » | feuille ou pancarte à case vide |
+  | Bloqué | arrêté net devant un obstacle, outil tombé, sourcils froncés | barrière baissée ou mur |
+- **Rôles et attributs** (mêmes attributs dans les deux pistes, pour qu'Anthony reconnaisse ses agents) :
+  | Agent | Objet tenu au travail | Piste 4 : coiffe | Piste 5 : forme de tête |
+  | --- | --- | --- | --- |
+  | directeur-general | baguette (4) ou porte-voix (5) | lunettes rondes, nœud papillon, cheveux gris | rectangle haut |
+  | responsable-amelioration-continue | burette d'huile | bandeau, crayon sur l'oreille | hexagone d'écrou |
+  | chef-produit | rouleau de plan | casquette souple | poire |
+  | directeur-artistique | pinceau | chignon traversé d'un crayon | triangle renversé |
+  | gardien-originalite | loupe | loupe d'horloger vissée à l'œil, crâne nu | œuf |
+  | directeur-technique | clé à molette | casque de chantier | carré à visière |
+  | responsable-securite | cadenas (4) ou grosse clé (5) | casquette de gardien à badge | écusson |
+  | auditeur-code | liasse annotée (4) ou tampon (5) | visière verte de comptable | losange |
+  | responsable-conformite | registre | demi-lunes, cheveux longs | cloche |
+  | responsable-qualite | planchette à cocher (4) ou niveau à bulle (5) | casque antibruit | rectangle large |
+  | responsable-ops | drapeau de départ | képi à bandeau | trapèze |
+- **Technique pour l'Ingénierie** : SVG inline, aucune image externe. Une bibliothèque `<defs>` en tête de page
+  (4 poses, tête, expressions, coiffes ou têtes, objets). Chaque personnage est un `<svg>` qui réutilise ces formes
+  par `<use>` ; ses couleurs passent par des propriétés CSS (`--veste`, `--peau`, `--cheveux`, `--pantalon`).
+  **L'état est une seule classe** sur le bouton (`e-repos`, `e-travail`, `e-attente`, `e-bloque`) : le CSS
+  affiche la bonne pose et place la tête et la main par `transform`. Changer d'état = changer une classe.
+- **Qualité plancher** (reprise de la version 1) : chaque personnage est un bouton natif dont le nom accessible
+  est le texte (nom, état, tâche) ; le dessin est `aria-hidden`. Focus visible 3 px, lien d'évitement, détail en
+  `<dialog>` fermable par Échap avec retour du focus, fil en `role="log"`, pause avec compteur, filtres
+  combinables, heure absolue sur chaque ligne, annonce `aria-live` des changements d'état.
+  `prefers-reduced-motion` coupe toute transition. États vides, chargement et erreur dessinés. Repli sous 900 px.
+- **Absents volontaires** (inchangés) : barre latérale, cartes KPI, courbes, Cmd+K, pastilles, spinner,
+  squelettes pulsants, avatars ronds, emoji, flèches « → », capitales espacées, chasse fixe, séparateurs « · ».
+
+Calcul des contrastes : même méthode que la version 1 (luminance relative WCAG 2.x). L = luminance relative.
+
+---
+
+## Piste 4 : Planche de ligne claire
+
+**Source non numérique** : la **ligne claire** de la bande dessinée franco-belge, école de Bruxelles (Hergé,
+Edgar P. Jacobs, Bob de Moor ; le terme est de Joost Swarte, 1977). On en prend la grammaire, pas les personnages :
+trait noir d'épaisseur constante, aplats sans dégradé ni hachure, décor aussi net que les personnages, page
+en **gaufrier** (strips réguliers de cases), **récitatif** (cartouche rectangulaire jaune qui donne le lieu et l'heure)
+et **bulle**. Aucun personnage ni signe reconnaissable d'un album existant (pas de houppe, pas de chapeau melon,
+pas de casquette de marin) : c'est un garde-fou d'originalité et de droit d'auteur.
+
+**Idée** : l'écran est la planche du jour. Un strip par niveau, une case par pôle, de largeur proportionnelle à son
+nombre d'agents. Le récitatif de la case dit le pôle et son résumé (« Sécurité. 3 agents : 1 au travail, 1 bloqué,
+1 au repos. »). **Seuls ceux qui ont quelque chose à dire parlent** : un agent au travail dit sa tâche à la première
+personne dans une bulle, un agent bloqué dit pourquoi, un agent en attente dit quoi ; un agent au repos se tait.
+Le silence de la planche est l'état normal ; une bulle attire l'œil (principe Solari du benchmark).
+
+### Palette
+| Nom | Hex | Rôle | Contrastes calculés |
+| --- | --- | --- | --- |
+| Papier | `#FFFFFF` | fond de page, cartouches de nom, bulles, fil | L = 1 |
+| Encre | `#000000` | trait, texte | 21:1 sur papier ; 12,62 sur bleu de case ; 15,11 sur jaune |
+| Bleu de case | `#A9CDEB` | fond des cases (aplat de mur) | L = 0,581 |
+| Jaune récitatif | `#FFE066` | récitatifs, état « attend votre accord », lignes veto et blocage du fil | encre dessus 15,11 ; **1,30 sur papier : toujours cerné d'encre** |
+| Rouge barrière | `#C62828` | état « bloqué », barrière, liseré de la bulle bloquée | papier dessus 5,62 ; 5,62 sur papier ; 3,38 sur bleu de case (graphique seulement) |
+| Bleu de chauffe | `#1F4E9C` | état « au travail », liens, focus | papier dessus 7,99 ; 4,80 sur bleu de case ; 6,13 sur jaune |
+| Gris d'encre | `#4D4D4D` | texte secondaire | 8,45 sur papier ; 5,08 sur bleu de case ; 6,48 sur jaune |
+
+Couleurs de dessin, sans texte dessus : vert `#2E7D32` (papier dessus 5,13 si besoin), bois `#C99A5B` (encre
+dessus 8,26), vert-de-gris `#2C6E6A`, et 4 teintes de peau variées. Toutes sont cernées d'encre.
+
+### Typographie
+- **Delius** (Natalia Raices, Google Fonts) : tout le texte, bulles comprises. Lettrage manuscrit en bas de casse,
+  plus lisible qu'un lettrage tout en capitales de BD. **Delius Swash Caps** pour le seul titre de couverture et le
+  titre du gros plan, comme un titre d'album.
+- Échelle : 14 / 15 / 18 / 20 / 28 / 40 px. Interlignage 1,5 pour le texte, 1,35 dans les bulles.
+
+### Grille
+- 1440 px : planche de 940 px à gauche, fil de 420 px à droite, gouttières blanches de 14 px.
+- Strip 1 : Direction (2 parts) et case « Attend votre accord » (3 parts), voisines : le directeur-general qui
+  tend sa feuille regarde la case des demandes. Strip 2 : Produit 1, Design 2, Ingénierie 1. Strip 3 :
+  Sécurité 3, Qualité 1, Mise en ligne 1.
+- **Rupture assumée** : la bulle d'un agent bloqué est plus large et franchit le bord de sa case et la gouttière,
+  comme une bulle qui déborde dans une BD quand le personnage crie.
+
+### Personnages
+- **Silhouette de base** : proportions d'environ 4,5 têtes, tête ovale de profil trois-quarts, yeux en points,
+  bras en tubes cernés (deux traits superposés), mains rondes, chaussures noires. Trait 2 px partout.
+- **Par rôle** : une coiffe, un objet, une couleur de veste par pôle (Direction gris, Produit vert, Design jaune,
+  Ingénierie bleu de chauffe, Sécurité vert-de-gris, Qualité blouse blanche, Mise en ligne camel).
+- **Les 4 poses** : repos assis sur un tabouret, tasse en main, yeux fermés, outil posé au sol ; travail penché sur
+  l'établi, outil en main, tête inclinée ; attente debout, feuille brandie au-dessus de la tête ; bloqué bras croisés
+  devant une barrière rouge et blanche baissée, gouttes de sueur, sourcils froncés, outil tombé à ses pieds.
+
+### Composants signature
+- **Case** : cadre noir 2,5 px, aplat bleu, récitatif jaune collé dans l'angle haut gauche.
+- **Cartouche de nom** sous chaque personnage : nom, mot d'état (encadré tireté pour repos, plein bleu pour travail,
+  jaune pour attente, plein rouge pour bloqué), puis heure ou dernière action.
+- **Bulle** : blanche, cerne 2 px, queue vers la bouche ; bulle bloquée cerclée de rouge.
+- **Lettre** (demande à valider) dans la case « Attend votre accord » : type, objet, projet, demandeur, date, durée
+  d'attente, lien vers la PR ou le ticket ; jamais de titre complet de PR.
+- **Fil en récitatifs** : un cadre par événement, format constant (heure en gras, agent, type, objet, raison) ;
+  outils en cadre tireté gris, veto et blocage en récitatif jaune à cerne épais, validation demandée à marge noire.
+- **Gros plan** (détail d'un agent) : `<dialog>` qui reprend le personnage en grand dans une case, à côté de sa fiche.
+
+### Micro-interaction signature
+**La bulle s'ouvre** : quand un agent change d'état, sa tête et sa main glissent vers la nouvelle pose (400 ms),
+puis la bulle naît de la bouche (mise à l'échelle depuis la pointe de la queue, 300 ms, léger rebond) ; le récitatif
+du pôle note « changé à 15 h 44 ». Rien ne bouge tant que rien ne change. En mouvement réduit : pose et bulle
+apparaissent sans transition. Démonstration en pied de planche.
+
+---
+
+## Piste 5 : Décor de Zagreb
+
+**Source non numérique** : l'**école de Zagreb** du dessin animé (studio Zagreb Film, années 1950 à 1970 : Dušan
+Vukotić, dont *Surogat* reçut l'Oscar du court métrage d'animation en 1962 ; Zlatko Grgić, série *Professeur
+Balthazar*). On en retient : l'**animation réduite** (on passe d'une pose à l'autre sans dessiner l'entre-deux),
+des **personnages géométriques à grosse tête**, des **décors faits de champs de couleur** découpés, et la
+**couleur posée hors registre** : l'aplat est décalé du trait, comme deux passages d'impression mal calés.
+
+**Idée** : l'écran est un plan large fixe, la coupe d'un bâtiment à deux niveaux qui occupe toute la largeur
+de la fenêtre. À l'étage, la Direction et le **guichet** où arrivent les demandes pour Anthony ; au rez-de-chaussée,
+les 6 pôles dans l'ordre du circuit. Chaque pôle a son champ de couleur découpé, légèrement de travers.
+
+### Palette
+| Nom | Hex | Rôle | Contrastes calculés |
+| --- | --- | --- | --- |
+| Plateau | `#DCE6DE` | fond général, figure du carton | L = 0,771 |
+| Encre de nuit | `#1C2B4A` | trait, texte, planchers, focus, état « au travail » | 10,99 sur plateau ; 14,06 sur cellulo ; 7,43 sur ocre ; 5,49 sur bleu de champ ; cellulo dessus 14,06 |
+| Ocre de décor | `#E8B53D` | champs de pôle, état « attend votre accord », colonne Heure de la feuille | encre dessus 7,43 |
+| Bleu de champ | `#7FA6C9` | champs de pôle alternés, filets de la feuille | encre dessus 5,49 ; **cellulo dessus 2,56 : interdit en texte** |
+| Rouge de mur | `#C0392B` | état « bloqué », mur, marque des veto et blocages | cellulo dessus 5,44 ; 4,25 sur plateau (graphique) ; **2,88 sur ocre et 2,12 sur bleu : le mur porte toujours un contour encre de 3 px, c'est lui qui assure le 3:1** |
+| Cellulo | `#FFFFFF` | étiquettes, pancartes, feuille d'exposition | L = 1 |
+| Ardoise | `#56627A` | texte secondaire | 6,13 sur cellulo ; 4,80 sur plateau |
+
+Les visages ne sont pas couleur chair : ils prennent le cellulo, l'ocre ou le bleu de champ, comme dans les films
+de Zagreb, ce qui évite aussi de figer des teintes de peau.
+
+### Typographie
+- **Grandstander** (Tyler Finck, Google Fonts), graisses 600 et 800 : titres de zone, titre de page, cartons. Lettres
+  charnues et irrégulières, proches des génériques découpés à la main de ces films.
+- **Andika** (SIL, conçue pour l'apprentissage de la lecture) : tout le reste, très lisible en petit.
+- Échelle : 14 / 15 / 19 / 22 / 28 / 32 / 48 px. Interlignage 1,55.
+
+### Grille
+- **Décor pleine largeur, bord à bord** (rupture assumée), planchers en traits d'encre de 10 px.
+  Étage : Direction 2 parts, guichet 7 parts. Rez-de-chaussée : Produit 1, Design 2, Ingénierie 1, Sécurité 3,
+  Qualité 1, Mise en ligne 1 (une part par agent).
+- Les champs de couleur ne remplissent pas leur zone : hauteur de départ et rotation propres à chaque pôle
+  (de -1,3° à 1,4°), alternance ocre et bleu.
+- Sous le décor, 2 colonnes : feuille d'exposition (8/12) et états de l'écran (4/12).
+
+### Personnages
+- **Silhouette de base** : grosse tête (près de 40 % de la hauteur, l'inverse du Corporate Memphis), petit tronc
+  trapézoïdal, bras et jambes en simples traits raides, mains en mitaines rondes. Yeux en boutons, long nez.
+- **Par rôle** : la **forme de la tête** (rectangle, hexagone, poire, triangle, œuf, carré, écusson, losange,
+  cloche, rectangle large, trapèze : on reconnaît l'agent à sa silhouette seule), un objet, et une couleur de
+  veste par pôle tirée de la palette.
+- **Hors registre** : chaque forme est dessinée deux fois, une fois en aplat décalé de 4 et 3 px, une fois en trait.
+- **Les 4 poses** : repos assis sur une caisse, yeux fermés, tasse posée, outil au sol ; travail penché sur un
+  pupitre, outil en main ; attente sur la pointe des pieds, brandissant une pancarte à case vide vers le guichet ;
+  bloqué planté devant un mur rouge, bras ballants, tête penchée, gribouillis noir au-dessus de la tête, outil tombé.
+
+### Composants signature
+- **Étiquette** sous chaque personnage : nom, mot d'état (cadre pointillé pour repos, plein encre pour travail,
+  ocre à coin coupé pour attente, plein rouge à cerne épais pour bloqué), tâche, heure.
+- **Pancarte** (demande à valider) : planche blanche cernée de 3 px, de travers, sur un piquet ; type, objet,
+  projet, demandeur, date, durée d'attente, lien vers la PR ou le ticket.
+- **Feuille d'exposition** (le fil) : reprise de la feuille de l'animateur, un vrai tableau (Heure, Agent, Action,
+  Raison), colonne Heure en ocre fermée par un filet épais, filets bleus entre les lignes ; veto et blocages
+  marqués d'un trait rouge vertical dans la colonne Action.
+- **Carton** (détail d'un agent) : `<dialog>` en encre de nuit, texte blanc, comme un intertitre, avec le
+  personnage en grand sur le plateau.
+
+### Micro-interaction signature
+**Le recalage** : quand un agent change d'état, il saute directement à sa nouvelle pose (pas d'interpolation,
+fidèle à l'animation réduite), puis son aplat de couleur rejoint le trait et reprend son décalage en 3 images
+(360 ms, `steps(3)`), comme un calage d'impression qui se fait et se défait. En mouvement réduit : saut de pose seul.
+
+---
+
+## Recommandation du directeur artistique (version 2)
+
+**Je recommande la piste 4, Planche de ligne claire.** C'est celle où la grammaire de la source porte le plus
+directement les données : la case est le pôle, le récitatif donne le lieu et l'heure, la bulle dit la tâche ou le
+blocage avec les mots de l'agent, et le silence des agents au repos laisse ressortir ce qui demande un regard.
+Le trait régulier et les aplats calmes tiennent l'ADN « précision, sérénité » sans perdre le cartoon demandé, et
+le texte reste du texte HTML lisible, hors du dessin.
+
+Réserves à traiter en maquette : vérifier à l'écran qu'aucun personnage n'évoque un héros d'album connu ; tenir
+les bulles à 2 lignes (une bulle de 4 lignes par case et la planche devient bavarde) ; mesurer la lecture en 2 s avec
+11 personnages, et prévoir le cas de 20 agents (cases plus hautes, ou un strip de plus par niveau).
+
+**Deuxième choix : piste 5, Décor de Zagreb**, la plus originale et la plus simple à animer (l'animation réduite
+est déjà un système d'états), mais la plus « dessin animé » des deux : la grosse tête et le hors-registre amusent
+davantage et lisent moins bien en petit, et les visages non réalistes peuvent déplaire. À choisir si Anthony veut
+un écran franchement drôle plutôt qu'un atelier qui travaille.
+
+Le choix revient à Anthony, par l'orchestrateur. La piste retenue repasse au gardien-originalite avant toute maquette.

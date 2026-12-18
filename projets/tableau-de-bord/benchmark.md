@@ -43,6 +43,8 @@ Ce que tous font et que le tableau de bord ne doit pas reproduire :
 - Avatars ronds générés et illustrations 3D de robots pour représenter les agents.
 - Squelettes gris pulsants pendant le chargement.
 
+> **Note** : Mascotte / ton ludique : levé par Anthony le 18 décembre (il veut du cartoon avec des personnages).
+
 ## À garder (conventions d'usage que la DA ne doit pas casser)
 - L'état d'un agent se lit sans la couleur : texte, forme ou position en plus (HSE, accessibilité).
 - Un événement affiche sa raison au format constant (salle de contrôle) ; une alerte disparaît quand la cause disparaît.

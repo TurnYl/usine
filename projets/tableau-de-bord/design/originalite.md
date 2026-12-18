@@ -87,6 +87,89 @@ fond vert presque noir (`#0F1F1A`), lampes ambre comme seul accent.
 - Contrôle fait par l'auteur des pistes, non par le gardien-originalite : la piste retenue repasse au gardien
   avant toute maquette.
 
+---
+
+# Version 2 : pistes cartoon (contrôle du 18 décembre)
+
+- **Contrôle appliqué par** : directeur-artistique, skill `controle-originalite`, sans sous-agent (consigne de la Direction).
+- **Références** : `benchmark.md` « À éviter » (la ligne « Mascotte, ton ludique » est levée par Anthony, voir la
+  note), clichés de `da-anti-template`, calibration de `frontend-design`, et les **clichés cartoon** fixés par la
+  Direction : Corporate Memphis (bras longs, têtes minuscules, violet et corail), robots 3D brillants, avatars ronds
+  générés, emoji, mascotte unique façon SaaS.
+- **Méthode** : plan d'abord (deux réflexes écartés avant le code, voir ci-dessous), puis lecture du code des
+  planches `piste-4.html` et `piste-5.html`. Pas de capture possible ici : rendu à vérifier dans un navigateur.
+
+## Écartés au stade du plan (non notés, jamais codés)
+- **BD américaine à trame** (points Ben-Day, onomatopées, cadres de travers) : le premier réflexe « site cartoon ».
+  Aurait eu 4 en images : c'est un gabarit de page d'accueil courant. Remplacé par la ligne claire.
+- **Animaux à métier façon livre d'images** : 11 animaux = 11 mascottes, et une symbolique attendue (chouette pour le
+  gardien, renard, etc.). Aurait eu 4 en images et échoué au test du masque (mascotte façon SaaS). Remplacé par des
+  humains caricaturés par la forme de la tête.
+
+## Synthèse
+| Piste | Mise en page | Typo | Palette | Composants | Images, icônes | Mouvement, texte | Total | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4 Planche de ligne claire | 2 | 2 | 1 | 1 | 2 | 1 | **9** | Accepté |
+| 5 Décor de Zagreb | 1 | 2 | 2 | 1 | 2 | 1 | **9** | Accepté |
+
+## Piste 4 : Planche de ligne claire — acceptée (9/30)
+- **Mise en page 2** : une planche de cases rectangulaires peut être lue comme une grille de cartes. Ce qui l'en
+  sépare : largeurs inégales qui suivent le nombre d'agents, cadres noirs sans rayon ni ombre, récitatifs collés
+  dans l'angle, bulle bloquée qui franchit la gouttière. Pas de barre latérale, pas de KPI, pas de kanban, pas d'arbre.
+- **Typo 2** : un lettrage manuscrit est le choix attendu pour « BD ». Delius en bas de casse évite les capitales
+  de BD et la Comic Sans ; Swash Caps réservée au titre. Pas de géométrique fine ni de chasse fixe.
+- **Palette 1** : papier blanc, encre noire franche (pas un quasi-noir teinté), bleu de case, jaune de récitatif,
+  rouge de barrière. Ni indigo néon, ni crème et terracotta, ni violet et corail.
+- **Composants 1** : case, récitatif, bulle, cartouche, lettre, gros plan ; tous viennent de la source.
+- **Images 2** : 11 personnages dessinés pour le projet sur une base commune, poses lisibles. Risque réel :
+  la ligne claire est célèbre, un personnage peut évoquer un héros d'album. Garde-fou écrit dans `da.md`
+  (pas de houppe, de melon, de casquette de marin) ; à revérifier à l'écran.
+- **Mouvement, texte 1** : un seul mouvement, déclenché par un vrai changement (la bulle s'ouvre). Bulles à la
+  première personne, concrètes (« Je trace le modèle de menaces du flux. »), sans gag ni exclamation.
+- **Clichés cartoon** : proportions de 4,5 têtes et têtes pleines (pas Memphis), aucun volume 3D, personnages
+  en pied et non avatars ronds, aucun emoji, 11 personnages distincts et non une mascotte. Réussi.
+- **Test du masque** : réussi. Sans le nom, on lit une planche de BD qui raconte une journée d'atelier ; personne
+  ne la confond avec un moniteur d'agents, ni avec une page d'accueil « comic ».
+
+## Piste 5 : Décor de Zagreb — acceptée (9/30)
+- **Mise en page 1** : coupe d'un bâtiment à deux niveaux, bord à bord, champs de couleur découpés et de travers ;
+  rien de comparable dans le benchmark.
+- **Typo 2** : Grandstander a un ton enfantin, à tenir aux titres ; Andika pour tout le reste.
+- **Palette 2** : ocre et bleu moyen rappellent la mode « rétro années 60 » des illustrations vectorielles. Ce qui
+  la tient : encre de nuit franchement bleue, plateau vert-de-gris, rouge réservé au blocage, aucun violet ni corail.
+  À ne pas réchauffer vers l'orange.
+- **Composants 1** : étiquette, pancarte sur piquet, feuille d'exposition, carton d'intertitre.
+- **Images 2** : l'aplat sans contour est le terrain du Corporate Memphis. Ce qui l'en sépare : grosse tête
+  (environ 40 % de la hauteur) et membres courts et raides, trait encre présent, couleur hors registre, visages
+  aux couleurs de la palette. Tenir ces quatre règles, sinon la piste bascule.
+- **Mouvement, texte 1** : un seul mouvement (le recalage), pose à pose, déclenché par un changement réel.
+- **Clichés cartoon** : réussi sur les cinq points ; le risque Memphis est le seul à surveiller.
+- **Test du masque** : réussi. On lit un décor de dessin animé d'auteur, une usine en coupe ; pas un SaaS.
+
+## Accessibilité vérifiée sur les 2 planches (garde-fou du skill)
+- Contrastes calculés dans `da.md` : textes ≥ 4,5:1, formes d'état ≥ 3:1. Les plus serrés : bleu de chauffe sur
+  bleu de case 4,80 (piste 4, liens et focus) ; ardoise sur plateau 4,80 et rouge sur plateau 4,25, graphique
+  seulement (piste 5). Interdits écrits : jaune sur papier sans cerne (piste 4), texte blanc sur bleu de champ et
+  mur rouge sans contour encre sur l'ocre ou le bleu (piste 5).
+- L'état est porté par la pose, le mot écrit et la forme de l'étiquette ; le dessin est `aria-hidden`, le nom
+  accessible du bouton est le texte. Aucune information par la seule couleur, aucune par le seul dessin.
+- Focus visible 3 px, lien d'évitement, boutons natifs, `<dialog>` fermable par Échap avec retour du focus,
+  `role="log"`, pause avec compteur, filtres combinables, annonce `aria-live` des changements d'état.
+- `prefers-reduced-motion` coupe transitions et animations. Aucun spinner, aucun squelette pulsant : le chargement
+  se dessine en cases (piste 4) ou en morceaux de décor (piste 5) qui se remplissent.
+- « À garder » respecté : raison au format constant, lien direct PR ou ticket, retour à la vue d'ensemble sans
+  perdre les filtres, heure absolue sur chaque ligne.
+
+## Limites du contrôle (version 2)
+- Pas de rendu à l'écran : position des têtes et des objets, débordement de la bulle bloquée (piste 4) et
+  lisibilité du hors-registre à 120 px (piste 5) à vérifier dans un navigateur.
+- Contrôle fait par l'auteur : la piste retenue repasse au gardien-originalite avant toute maquette.
+
 ## Proposition pour `da-anti-template` (par pull request relue, skill `retrospective`)
+Ajouter aux clichés interdits : « Cartoon par défaut : BD à trame et onomatopées, Corporate Memphis, animaux-mascottes
+à métier, avatars ronds, robots 3D ». Ajouter aux garde-fous : « Une source célèbre (ligne claire, studio connu) :
+emprunter la grammaire, jamais un personnage ou un signe reconnaissable. »
+
+## Proposition pour `da-anti-template`, version 1 (par pull request relue, skill `retrospective`)
 Ajouter aux clichés interdits : « Organigramme ou équipe d'agents dessiné en arbre ou en graphe de nœuds
 reliés, y compris sous une métaphore hors secteur (synoptique, circuit, arbre généalogique). »

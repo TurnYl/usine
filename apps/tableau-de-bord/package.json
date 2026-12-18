@@ -23,7 +23,8 @@
     "purge": "node --env-file-if-exists=.env.local --import tsx scripts/purger.ts",
     "cle": "node --env-file-if-exists=.env.local --import tsx scripts/cles.ts",
     "relais": "node relais/relais.mjs",
-    "demo": "node --env-file-if-exists=.env.local scripts/demo.mjs"
+    "demo": "node --env-file-if-exists=.env.local scripts/demo.mjs",
+    "lighthouse": "lhci autorun"
   },
   "dependencies": {
     "@fontsource/overpass": "5.3.1",
@@ -39,6 +40,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@electric-sql/pglite": "0.6.3",
+    "@lhci/cli": "^0.18.0",
     "@playwright/test": "1.66.1",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "22.20.8",

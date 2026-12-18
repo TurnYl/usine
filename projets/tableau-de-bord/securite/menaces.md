@@ -31,7 +31,7 @@ Révision 2 : le poste est découpé en **trois comptes système**. Les agents n
  └────────┼───────────────────────────────────────────────────────────────┘
           │ F1 HTTP 127.0.0.1 (v1) / HTTPS (OVHcloud), signature Ed25519  [T1]
  ┌────────▼─ compte système usine-tableau (service) ─────────────────── [T5]┐
- │ Next.js : POST /api/ingestion (signature, nonce, Zod, cohérence,       │
+ │ Next.js : POST /api/evenements (signature, nonce, Zod, cohérence,      │
  │           quotas, anomalies) — CLÉS PUBLIQUES seulement                │
  │ PostgreSQL (rôle appli sans DDL, identifiants lisibles par ce compte)  │
  │ Better Auth (mot de passe + TOTP) ; pages + GET /api/* + /api/flux SSE │

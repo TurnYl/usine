@@ -4,6 +4,7 @@
 - **Révision 2 (2026-12-18)** : durcissement de T0 après refus d'Anthony (`menaces.md` §4(e)) : SEC-06, SEC-07, SEC-08,
   SEC-09, SEC-12, SEC-14, SEC-15 modifiées ; SEC-21 à SEC-31 ajoutées. Ordre de construction : SEC-26 et SEC-21 à
   SEC-25 avant le premier événement réel.
+- **Révision 2.1 (2026-12-18, audit v1)** : interprétations tranchées dans `audit.md` §3 : SEC-03, la limite par IP compte les tentatives **échouées** ; SEC-07, la fraîcheur ±300 s porte sur la requête signée, l'instant de l'événement (posé par le relais) est accepté jusqu'à la durée de file du relais + 1 h (25 h) et jamais au-delà de +300 s dans le futur ; route d'ingestion : `POST /api/evenements`.
 - **Justification** : `menaces.md` (menaces M01 à M37). Chaque exigence a un test ; un test en échec sur une
   exigence marquée **[bloquante]** empêche la fusion (veto Sécurité).
 

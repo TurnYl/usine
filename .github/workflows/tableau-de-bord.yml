@@ -48,6 +48,11 @@ jobs:
         run: pnpm exec playwright test
         env:
           CI: "1"
+      - name: Lighthouse CI (mobile, /connexion)
+        run: pnpm lighthouse
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          NEXT_TELEMETRY_DISABLED: "1"
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

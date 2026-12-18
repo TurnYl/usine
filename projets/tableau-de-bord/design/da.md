@@ -5,7 +5,8 @@
 - **Planches** : `design/piste-1.html`, `design/piste-2.html`, `design/piste-3.html` (données fictives du 18 déc. 2026, 15 h 42)
 - **Contrôle** : `design/originalite.md` (la piste 2 a été renvoyée au stade du plan, puis retravaillée)
 - **Statut** : pistes 1 à 3 **non retenues** par Anthony le 18 décembre. Voir « Version 2 : pistes cartoon » en fin de document
-  (pistes 4 et 5, planches `design/piste-4.html` et `design/piste-5.html`).
+  (pistes 4 et 5, planches `design/piste-4.html` et `design/piste-5.html`). Pistes 4 et 5 **non retenues** non plus :
+  Anthony a envoyé une référence (« Plus dans ce style »). Voir « Version 3 : bureau isométrique » (piste 6, `design/piste-6.html`).
 
 ## ADN
 - **À évoquer** : atelier, sérénité, précision.
@@ -276,7 +277,7 @@ Calcul des contrastes : même méthode que la version 1 (luminance relative WCAG
 
 ---
 
-## Piste 4 : Planche de ligne claire
+## Piste 4 : Planche de ligne claire (non retenue)
 
 **Source non numérique** : la **ligne claire** de la bande dessinée franco-belge, école de Bruxelles (Hergé,
 Edgar P. Jacobs, Bob de Moor ; le terme est de Joost Swarte, 1977). On en prend la grammaire, pas les personnages :
@@ -347,7 +348,7 @@ apparaissent sans transition. Démonstration en pied de planche.
 
 ---
 
-## Piste 5 : Décor de Zagreb
+## Piste 5 : Décor de Zagreb (non retenue)
 
 **Source non numérique** : l'**école de Zagreb** du dessin animé (studio Zagreb Film, années 1950 à 1970 : Dušan
 Vukotić, dont *Surogat* reçut l'Oscar du court métrage d'animation en 1962 ; Zlatko Grgić, série *Professeur
@@ -416,7 +417,7 @@ fidèle à l'animation réduite), puis son aplat de couleur rejoint le trait et 
 
 ---
 
-## Recommandation du directeur artistique (version 2)
+## Recommandation du directeur artistique (version 2, non retenue)
 
 **Je recommande la piste 4, Planche de ligne claire.** C'est celle où la grammaire de la source porte le plus
 directement les données : la case est le pôle, le récitatif donne le lieu et l'heure, la bulle dit la tâche ou le
@@ -434,3 +435,141 @@ davantage et lisent moins bien en petit, et les visages non réalistes peuvent d
 un écran franchement drôle plutôt qu'un atelier qui travaille.
 
 Le choix revient à Anthony, par l'orchestrateur. La piste retenue repasse au gardien-originalite avant toute maquette.
+
+---
+
+# Version 3 : bureau isométrique (référence d'Anthony du 18 décembre)
+
+**Retour d'Anthony** sur les pistes 4 et 5 : aucune retenue. Il a envoyé une référence, une capture de la vidéo d'un autre
+créateur (non versée au dépôt), avec ces mots : « Plus dans ce style ». Elle montre un bureau en isométrie et en pixel art,
+posé comme une île flottante dans un ciel lavande ; une pièce de couleur vive par service, avec de petits personnages
+assis à leur poste ; des étiquettes de pièce ; des bulles qui disent ce que fait un agent ; un café, une salle de réunion,
+des arbres autour. Le choix d'Anthony l'emporte sur l'ADN révisé là où ils se contredisent (« ludique » était déjà levé).
+
+## Piste 6 : L'usine en coupe
+
+**Idée** : l'usine est dessinée comme une **vraie usine**, un hall de brique en coupe, dont le plan suit le circuit
+d'un projet. Les pièces des 6 pôles sont rangées **dans l'ordre du circuit**, en U autour d'un **convoyeur** qui court
+dans l'allée centrale : Produit, Design, Ingénierie sur la rangée du fond, puis Sécurité, Qualité, Mise en ligne sur la
+rangée de devant, en revenant. La **caisse du projet** posée sur le convoyeur montre l'étape en cours (aujourd'hui :
+devant le Design). Le quai de Mise en ligne débouche sur la cour, où un **chemin peint en jaune** mène au **bureau
+d'Anthony**, une guérite à guichet : c'est là que les agents viennent faire la queue, dossier en main, pour une validation.
+La **Direction** est dans une **tour de contrôle** vitrée, sur pilotis, au-dessus de l'entrée : elle voit tout le hall.
+
+**Pourquoi ce choix** : de toutes les idées possibles (sol qui change selon le projet, Direction en mezzanine, bureau
+d'Anthony), c'est la seule qui donne un sens à la position de chaque chose. Le plan raconte le fonctionnement réel de
+l'usine (le circuit, la Direction qui surplombe, rien ne sort sans passer au guichet d'Anthony) au lieu de ranger
+des pièces en damier. La caisse remplace l'idée du « sol qui change » : un sol ne montre qu'un projet à la fois, alors que
+plusieurs caisses peuvent rouler sur le même convoyeur (réponse à la réserve « plusieurs projets en parallèle » de la
+piste 2). La piste reprend aussi le meilleur des pistes refusées : le circuit de la piste 2, la coupe de bâtiment de la piste 5,
+le principe « seuls ceux qui ont quelque chose à dire parlent » de la piste 4.
+
+### Ce qu'on garde de la référence, ce qu'on change
+| Gardé (ce qu'Anthony aime) | Changé | Pourquoi |
+| --- | --- | --- |
+| Isométrie 2:1, pixel art net | Rien | C'est le style demandé. |
+| Une pièce par pôle | La pièce se reconnaît à sa **matière de sol** (parquet, papier millimétré, tôle striée, carrelage, résine, béton de quai, carreaux de ciment), pas à une couleur vive | Libère la couleur pour les états ; s'écarte des aplats pastel de la référence. |
+| Pièces en damier | Pièces **dans l'ordre du circuit**, en U autour du convoyeur, numérotées de 1 à 6 | La position porte une information ; la numérotation est justifiée, c'est une vraie séquence. |
+| Personnages à leur poste | 11 personnages reconnaissables (accessoire et couleur de pôle), **l'état se lit au lieu et à la pose** | La référence ne montre pas d'état ; c'est le travail principal de l'écran. |
+| Bulles d'action | Bulles à la première personne, seulement pour qui travaille, attend ou bute ; bulle du blocage cernée de rouge | Le silence des agents au repos laisse ressortir ce qui compte. |
+| Café, salle de réunion | **Cantine** d'usine (comptoir, table) ; la réunion devient la **tour de contrôle** de la Direction | Vocabulaire de l'usine, et un lieu qui sert l'état « au repos ». |
+| Étiquettes de pièce | **Plaques émaillées** fixées au-dessus des murs ou devant la façade, avec le résumé du pôle | Elles disent l'état du pôle, pas seulement son nom. |
+| Île flottante dans le ciel | **Aucune île, aucun ciel** : le bâtiment est posé dans une cour dallée qui déborde jusqu'aux bords de l'écran et devient le fond de la page | L'élément le plus reconnaissable de la référence ; on le retire entièrement. |
+| Palette lavande, rose, pastels | Brique, dalles gris-vert, matières naturelles ; 3 couleurs de signal seulement | Voir la palette. |
+| Arbres autour | 4 platanes (écorce tachetée), au bord de la cour | Lieux de vie conservés, sans le gazon de l'île. |
+| (absent) | **Bureau d'Anthony** dehors, au bout du chemin jaune, file d'attente devant le guichet, voyant allumé quand une demande attend | Rend visible la règle « rien ne part sans l'accord écrit d'Anthony ». |
+
+### Palette
+| Nom | Hex | Rôle | Contrastes calculés |
+| --- | --- | --- | --- |
+| Dalle de cour | `#5E6A63` | fond de la scène et de la page (la cour continue sous les panneaux) | L = 0,136 |
+| Papier de pointage | `#F4EFE2` | panneaux, plaques, bulles, texte sur la cour | L = 0,865 ; **4,92 sur dalle** |
+| Noir de fonte | `#1E2424` | trait, texte, contours, focus | 13,72 sur papier ; **2,79 sur dalle : jamais seul porteur d'information sur la cour** |
+| Ardoise | `#4E5A56` | texte secondaire, résumés de plaque, nom dans la bulle | 6,26 sur papier |
+| Jaune de quai | `#E8B21E` | état « attend votre accord » : dossier, chemin et file, voyant, marque du fil | fonte dessus 8,12 ; 1,69 sur papier et 2,91 sur dalle : **toujours cerné de fonte et doublé d'un texte** |
+| Rouge de signal | `#B3261E` | état « bloqué » : écran, panneau, bulle, marque du fil | 5,69 sur papier (texte « Bloqué » en rouge sur papier) ; papier dessus 5,69 |
+| Vert d'écran | `#A8E6C8` | état « au travail » : écran allumé | 11,1 contre la fonte du cadre ; 3,98 sur dalle |
+| Brique | `#A24B32` (ombre `#873C26`) | murs, décor seulement | papier dessus 5,09 ; 1,04 sur dalle (décor, le contour fonte détache le bâtiment) |
+
+Couleurs de dessin, jamais porteuses de texte : matières de sol (parquet `#C9A06A`, millimétré `#9DBDC6`, tôle `#8C959B`,
+carrelage `#7FAE98`, résine `#E2E5DC`, béton de quai `#B3ADA0`, ciment `#E1D2AE`, béton du hall `#BDB7A9`), cloisons
+enduites `#D8D2C2` et `#BDB6A4`, vestes par pôle (Direction anthracite `#3C4447`, Produit vert bouteille `#2F6B4F`, Design
+bleu pétrole `#1F6F84`, Ingénierie bleu de travail `#2B4C8C`, Sécurité kaki `#6B6A2E`, Qualité blouse `#ECECE4`, Mise en
+ligne orange haute visibilité `#E2701D`), 5 teintes de peau, feuillage `#3F6E43`. **Règle** : le jaune, le rouge et le vert
+d'écran ne servent qu'aux états, nulle part ailleurs dans le décor.
+
+### Typographie
+- **Pixelify Sans** (Stefie Justprince, Google Fonts) : titres seulement (titre de page 40 px, titres de panneau 26 px,
+  plaques 16 px, intertitres de la pointeuse). Police pixel avec bas de casse, plus lisible que Press Start 2P, le choix
+  réflexe du genre, qu'on écarte.
+- **Overpass** (Delve Withrington, d'après la Highway Gothic de la signalisation routière) : tout le texte courant, bulles
+  comprises (13 px, gras 600), pointeuse, fil, fiches. Une grotesque de panneau, à sa place dans une usine.
+- Échelle : 11 / 13 / 15 / 16 / 18 / 26 / 40 px. Interlignage 1,5. Chiffres tabulaires.
+
+### Grille
+- 1440 px : bandeau (titre, heure, résumé avec lien vers les demandes) ; **scène pleine largeur** (viewBox 1440 × 720,
+  bord à bord, la cour se confond avec le fond de page) ; légende « Lire la scène » ; puis 2 colonnes 7/12 et 5/12 :
+  Pointeuse et Bureau d'Anthony, puis Fil de la journée et États de l'écran.
+- **Rupture assumée** : la scène n'a pas de cadre, elle déborde dans la page ; les bulles et les plaques passent par-dessus
+  les murs.
+- Sous 900 px : la scène garde 1100 px et défile horizontalement, les panneaux s'empilent.
+
+### Personnages
+- **Base commune** de 20 × 30 px, pixel de 2 px, contour fonte. Couleurs par propriétés CSS (`--veste`, `--peau`,
+  `--cheveux`, `--pantalon`) ; veste à la couleur du pôle.
+- **Accessoire par agent** (repris des pistes 4 et 5, pour qu'Anthony reconnaisse ses agents) : directeur-general cheveux
+  gris, lunettes rondes, nœud papillon ; amelioration-continue bandeau et crayon sur l'oreille ; chef-produit casquette
+  souple ; directeur-artistique chignon traversé d'un crayon ; gardien-originalite crâne nu et loupe d'horloger ;
+  directeur-technique casque de chantier ; responsable-securite casquette de gardien à badge ; auditeur-code visière
+  verte ; responsable-conformite cheveux longs et demi-lunes ; responsable-qualite casque antibruit ; responsable-ops képi.
+- **Les états, lus au lieu, à la pose, au signal, puis au mot** :
+  | État | Lieu | Pose | Signal | Texte |
+  | --- | --- | --- | --- | --- |
+  | Au travail | à son poste | assis de dos, léger hochement (frappe) | écran vert allumé ; bulle | pointeuse, nom accessible, bulle |
+  | Au repos | à la cantine | assis de face, tasse en main, yeux mi-clos | écran de son poste éteint ; pas de bulle | pointeuse, nom accessible, plaque |
+  | Attend votre accord | dans la file jaune devant le bureau d'Anthony | debout, dossier jaune contre la poitrine | voyant du bureau allumé ; bulle | pointeuse, bulle, Bureau d'Anthony |
+  | Bloqué | à son poste | debout, bras croisés, sourcils froncés | écran rouge, panneau « Bloqué » planté, bulle cernée de rouge | pointeuse, panneau, bulle |
+
+### Structure pour l'Ingénierie (animer depuis les données)
+- Calques dans l'ordre de peinture : `#decor` (cour, sols `#sol-<pôle>`, murs du fond), `#cloisons-fond`, `#piece-direction`,
+  `#piece-produit`, `#piece-design`, `#piece-ingenierie`, `#cloison-allee-fond`, `#convoyeur`, `#caisse-<projet>`,
+  `#cloisons-devant`, `#piece-cantine`, `#piece-mise-en-ligne`, `#piece-qualite`, `#piece-securite`, `#facades`,
+  `#bureau-anthony` (avec `#file-validations` et `#voyant-anthony`), `#calque-trajets`, `#plaques`, `#bulles`.
+- Un agent = `<g id="agent-<id>" class="agent" data-agent data-pole data-etat data-pose tabindex="0" role="button" aria-label>`.
+  Position par `style="transform:translate(x,y)"` (animable), pose par le `href` du `<use class="pose">` (`#pose-dos`,
+  `#pose-cantine`, `#pose-attente`, `#pose-bloque`, `#pose-marche`), accessoires dans `.tete` (`#acc-<agent>`, `#visage-<agent>`).
+- Un poste = `#poste-<id>` avec son écran `#ecran-<id>` (classes `allume`, `bloque`). Une bulle = `#bulle-<id>`.
+  Une plaque = `#plaque-<lieu>` avec son résumé `#resume-<lieu>`. Le panneau de blocage = `#panneau-<id>`.
+- Changer d'état = choisir le lieu (poste, place libre de la cantine, place libre de la file), la pose, l'écran, la bulle.
+  Les places de la cantine et de la file sont des emplacements fixes à lister dans les données ; au-delà de 4 personnes
+  à la cantine ou 3 dans la file, la plaque écrit « et 2 autres ».
+
+### Composants signature
+- **Plaque émaillée** : papier, contour fonte 2 px, ombre dure de 3 px, titre pixel, résumé du pôle.
+- **Bulle** : papier, coins entaillés de 2 px, queue en escalier vers la tête (vers le haut pour la file d'attente),
+  nom de l'agent en petit, action à la première personne, 2 lignes au plus ; 3 lignes et contour rouge pour un blocage.
+- **Panneaux HTML** : bord pixel crénelé (4 ombres dures, coins entaillés), sans rayon ni ombre floue.
+- **Pointeuse** : vrai tableau groupé par pôle dans l'ordre du circuit ; glyphe d'état en 4 formes (écran, tasse, dossier
+  à onglet, panneau) puis le mot. Le nom ouvre la fiche et montre l'agent dans la scène (cadre pointillé).
+- **Bureau d'Anthony** : une fiche par demande, onglet jaune cerné de fonte, type, objet, projet, demandeur, heure, durée
+  d'attente, lien vers la PR ou le ticket. Aucun bouton « Valider ».
+- **Fil** : heure absolue, agent, type, objet, raison ; marques jaune (validation) et rouge (blocage, veto) cernées de fonte ;
+  filtres combinables, pause avec compteur.
+- **États de l'écran** : aucune demande (voyant éteint, file vide), chargement (cartons de pointage poinçonnés, 4 sur 11,
+  pas de spinner), liaison coupée (scène grisée figée à l'heure de la coupure, nouvelle tentative, bouton).
+
+### Micro-interaction signature
+**Le trajet** : quand un agent change d'état, il quitte son lieu, marche case par case (`steps(9)` par tronçon, 900 ms,
+avec un petit pas de 2 px), suit l'allée jusqu'à son nouveau lieu, s'assoit, son écran s'allume, puis sa bulle s'ouvre en
+3 images depuis la pointe de la queue. La ligne de la pointeuse note « changé à 15 h 44 », le fil reçoit l'événement,
+`aria-live` l'annonce. Au repos de la page, seul un hochement de 2 px anime les agents au travail.
+En mouvement réduit : l'agent apparaît directement à sa place, sans pas, sans hochement, sans animation de bulle.
+Démonstration en pied de planche (responsable-qualite quitte la cantine pour son poste).
+
+## Recommandation du directeur artistique (version 3)
+**Je propose la piste 6 seule**, parce qu'Anthony a fixé le style. Elle garde ce qu'il a montré (isométrie, pixel art,
+une pièce par pôle, personnages à leur poste, bulles, lieux de vie) et s'en sépare par le plan (le circuit et le guichet
+d'Anthony), la cour à la place de l'île et une palette sans lavande ni pastels.
+Réserves à vérifier dans un navigateur : lisibilité des personnages de 20 × 30 px (passer à un pixel de 3 px si besoin),
+chevauchement des bulles quand plus de 8 agents parlent, et tenue de la scène à 20 agents (une seconde rangée de postes
+par pièce). Le choix revient à Anthony, par l'orchestrateur ; la piste repasse au gardien-originalite avant la maquette.

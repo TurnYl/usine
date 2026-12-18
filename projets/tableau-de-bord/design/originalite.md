@@ -165,7 +165,85 @@ fond vert presque noir (`#0F1F1A`), lampes ambre comme seul accent.
   lisibilité du hors-registre à 120 px (piste 5) à vérifier dans un navigateur.
 - Contrôle fait par l'auteur : la piste retenue repasse au gardien-originalite avant toute maquette.
 
-## Proposition pour `da-anti-template` (par pull request relue, skill `retrospective`)
+---
+
+# Version 3 : piste 6, L'usine en coupe (contrôle du 18 décembre)
+
+- **Contrôle appliqué par** : directeur-artistique, skill `controle-originalite`, sans sous-agent (consigne de la Direction).
+- **Références** : `benchmark.md` « À éviter », clichés de `da-anti-template`, calibration de `frontend-design`, et
+  **la référence d'Anthony** (capture d'une vidéo d'un autre créateur : bureau isométrique en pixel art sur une île
+  flottante, ciel lavande et rose, pièces pastel en damier, étiquettes en pastille, bulles blanches arrondies, café,
+  salle de réunion, arbres sur gazon). Capture non versée au dépôt.
+- **Méthode** : plan d'abord, puis lecture du code de `piste-6.html`. Pas de capture possible ici : rendu à vérifier
+  dans un navigateur.
+
+## Écartés au stade du plan (non notés, jamais codés)
+- **Île flottante, nuages, ciel en dégradé** : c'est la signature de la référence ; la garder aurait donné 4 en mise en page.
+  Remplacée par une cour dallée qui déborde de la scène et devient le fond de la page.
+- **Pièces en damier de couleurs vives** : l'organisation et la palette de la référence. Remplacées par le circuit en U
+  autour d'un convoyeur et par des matières de sol.
+- **Press Start 2P** pour tout le texte : réflexe du genre « pixel », illisible en petit. Remplacée par Pixelify Sans en
+  titres seulement et Overpass pour le texte.
+- **Sol qui change de couleur selon le projet** (idée proposée par la Direction) : ne montre qu'un projet à la fois et
+  reprendrait des aplats colorés. Remplacé par la caisse du projet sur le convoyeur.
+
+## Grille 1 : contre le benchmark et les clichés (seuil habituel)
+| Axe | Note | Justification |
+| --- | --- | --- |
+| Mise en page | 1 | Scène bord à bord sans cadre, plan en U qui suit le circuit ; ni barre latérale, ni KPI, ni kanban, ni arbre. |
+| Typographie | 2 | Une police pixel pour les titres est le choix attendu du genre ; on a écarté Press Start 2P, on ne l'utilise qu'en titre, et Overpass (signalisation routière) porte le texte. |
+| Palette | 1 | Dalle gris-vert, brique, papier ; 3 couleurs de signal réservées aux états. Ni fond quasi noir et accent unique, ni crème et terracotta, ni violet. |
+| Composants | 1 | Plaques émaillées, bulles entaillées, pointeuse, guichet, convoyeur et caisse, bords pixel crénelés. |
+| Images, icônes | 2 | 11 personnages et le décor dessinés pour le projet ; le pixel art isométrique reste un genre connu (jeux de gestion). |
+| Mouvement, texte | 1 | Un seul mouvement signature (le trajet), déclenché par un vrai changement ; un hochement de 2 px au travail. Textes concrets. |
+| **Total** | **8/30** | **Accepté** |
+
+## Grille 2 : contre la référence d'Anthony (règle de la Direction : palette et composition ≤ 3)
+| Axe | Note | Ce qui est commun | Ce qui sépare |
+| --- | --- | --- | --- |
+| **Composition** (mise en page) | **3** | Vue isométrique plongeante d'un bâtiment en coupe à murs bas, pièces par service, personnages à leur poste, plaques de nom, bulles. C'est le style demandé. | Pas d'île ni de ciel : le bâtiment est posé dans une cour qui déborde de l'écran. Plan en U dans l'ordre du circuit, numéroté, autour d'un convoyeur et de la caisse du projet. Tour de contrôle sur pilotis. Bureau d'Anthony dehors avec chemin jaune et file d'attente. Panneaux d'information sous la scène dans le même langage pixel. |
+| **Palette** | **1** | Des arbres verts. | Aucune lavande, aucun rose, aucun pastel ; pas de ciel. Pièces distinguées par la matière, pas par la couleur. Couleur réservée aux 3 états. Brique et dalles au lieu des murs blancs et du gazon. |
+| Typographie | 2 | Petites étiquettes de nom de pièce. | Police pixel en titre, grotesque de signalisation en texte ; aucun sérif (la vidéo en superpose un). |
+| Composants | 2 | Bulle d'action avec nom de l'agent ; étiquette de pièce. | Bulle entaillée à queue en escalier, rouge pour le blocage ; plaque avec résumé d'état ; pointeuse, guichet, voyant, caisse. |
+| Images | 3 | Pixel art, petits personnages à leur bureau, arbres. | Accessoire et couleur de pôle par agent, poses par état, cantine, tour, guérite, convoyeur. |
+| Mouvement, texte | 1 | (Inconnu sur la capture.) | Le trajet case par case ; bulles à la première personne. |
+| **Total** | **12/30** | | **Conforme** : palette 1 et composition 3, sous le plafond de 3 fixé par la Direction. Le total dépasse 10 et c'est attendu : Anthony a demandé ce style. |
+
+**Test du masque** : réussi. Sans le nom, on lit une usine de brique, avec une chaîne, une cantine, une tour de
+contrôle et une guérite au bout d'un chemin jaune ; on devine l'avancée d'un projet. Personne ne la prend pour un
+moniteur d'agents SaaS. Mis côte à côte avec la référence, on voit le même genre (bureau pixel isométrique) mais pas
+le même lieu : ni île, ni ciel, ni damier pastel.
+
+**Cliché émergent à surveiller** : le « QG d'agents IA en pixel art isométrique » devient un genre à part entière (la
+référence en est un exemple). Ce qui tient la piste hors du gabarit, et ne doit pas être perdu en maquette : le plan
+qui suit le circuit, la caisse, le bureau d'Anthony et sa file, la palette sans pastels, la cour sans île.
+
+## Accessibilité vérifiée sur la planche (garde-fou du skill)
+- Contrastes calculés dans `da.md` : textes ≥ 4,5:1 (le plus serré : papier sur dalle 4,92 pour le bandeau et la légende).
+  La fonte sur la dalle (2,79) et le jaune sur la dalle (2,91) ne portent jamais seuls une information : chaque état a son mot
+  écrit sur papier (plaque, bulle, pointeuse, panneau « Bloqué » rouge sur papier à 5,69).
+- L'état est porté par le lieu, la pose, le signal (écran, dossier, panneau) et le texte ; la couleur vient en dernier.
+- Chaque personnage est un élément focusable (`tabindex="0"`, `role="button"`, nom accessible complet : nom, pôle, état,
+  heure, tâche), ouvrable par Entrée ou Espace ; anneau de focus fonte 3 px doublé de papier 6 px. Le décor est `aria-hidden`.
+  La pointeuse donne le même contenu en tableau, avec des boutons natifs.
+- Lien d'évitement vers les demandes, `<dialog>` fermable par Échap avec retour du focus, `role="log"`, pause avec compteur,
+  filtres combinables, annonce `aria-live` des changements, heure absolue sur chaque ligne.
+- `prefers-reduced-motion` coupe le trajet (saut direct), le hochement et l'ouverture de bulle. Ni spinner ni squelette.
+- « À garder » respecté : raison au format constant, lien direct PR ou ticket, aucun bouton « Valider », retour à la vue
+  d'ensemble sans perdre les filtres.
+
+## Limites du contrôle (version 3)
+- Pas de rendu à l'écran : positions des bulles et des plaques calculées à la main sur la grille isométrique, à vérifier
+  dans un navigateur (chevauchements, taille réelle de Pixelify Sans dans les plaques, lisibilité des personnages).
+- Contrôle fait par l'auteur, sans sous-agent : la piste repasse au gardien-originalite avant toute maquette, avec la
+  capture de référence sous les yeux.
+
+## Proposition pour `da-anti-template`, version 3 (par pull request relue, skill `retrospective`)
+Ajouter aux clichés à surveiller : « QG d'agents en pixel art isométrique sur île flottante (ciel pastel, pièces en damier
+de couleurs vives) ». Ajouter à la méthode : « Quand le client envoie une référence, la noter comme point de comparaison
+dans le contrôle d'originalité, avec un plafond sur palette et composition. »
+
+## Proposition pour `da-anti-template`, version 2 (par pull request relue, skill `retrospective`)
 Ajouter aux clichés interdits : « Cartoon par défaut : BD à trame et onomatopées, Corporate Memphis, animaux-mascottes
 à métier, avatars ronds, robots 3D ». Ajouter aux garde-fous : « Une source célèbre (ligne claire, studio connu) :
 emprunter la grammaire, jamais un personnage ou un signe reconnaissable. »

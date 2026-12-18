@@ -60,6 +60,10 @@ export function Connexion({ retour, expire }: { retour: string; expire: boolean 
   useEffect(() => {
     if (erreurEnvoi) titreErreur.current?.focus();
   }, [erreurEnvoi]);
+  // Le changement d'étape place le focus sur le titre de l'étape 2 (maquettes § 1).
+  useEffect(() => {
+    if (etape === "code") titreEtape2.current?.focus();
+  }, [etape]);
 
   async function poster(chemin: string, corps: unknown): Promise<{ statut: number; json: Record<string, unknown> | null }> {
     const r = await fetch(`/api/auth${chemin}`, {
@@ -107,7 +111,6 @@ export function Connexion({ retour, expire }: { retour: string; expire: boolean 
           setEtape("code");
           setMdp("");
           setAnnonce("Étape 2 sur 2 : second facteur.");
-          setTimeout(() => titreEtape2.current?.focus(), 0);
         } else if (r.statut >= 500) setIndisponible(true);
         else {
           setErreurs({ mdp: MESSAGES.identifiants });

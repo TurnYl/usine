@@ -22,6 +22,12 @@ export class FenetreGlissante {
     return true;
   }
 
+  /** Vrai si la limite est atteinte, sans compter l'appel. */
+  atteint(cle: string, maintenant: number): boolean {
+    const debut = maintenant - this.dureeMs;
+    return (this.instants.get(cle) ?? []).filter((t) => t > debut).length >= this.max;
+  }
+
   vider(): void {
     this.instants.clear();
   }

@@ -98,7 +98,7 @@ describe("verrouillage progressif (SEC-03)", () => {
     const minutes = Math.round(((v?.bloqueJusqua?.getTime() ?? 0) - Date.now()) / 60_000);
     expect(minutes).toBe(30);
   });
-  it("10 tentatives par IP en 15 min", async () => {
+  it("10 tentatives échouées par IP en 15 min", async () => {
     for (let i = 0; i < 10; i++) await appel("/sign-in/email", { email: `x${i}@exemple.test`, password: "abcdefghijkl" });
     expect((await connexionMdp()).statut).toBe(429);
   });

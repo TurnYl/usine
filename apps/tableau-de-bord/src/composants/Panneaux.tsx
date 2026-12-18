@@ -449,7 +449,8 @@ export function Fil(p: PropsFil) {
           <p>Rien encore aujourd&apos;hui. Le premier événement apparaîtra ici.</p>
         )
       ) : null}
-      <ol role="log" aria-label="Fil de la journée" aria-live={p.pause ? "off" : "polite"} aria-relevant="additions">
+      <div role="log" aria-label="Fil de la journée" aria-live={p.pause ? "off" : "polite"} aria-relevant="additions">
+      <ol>
         {lignes.map((l, i) => {
           const e = l.principal;
           const titre = titres[i];
@@ -483,6 +484,7 @@ export function Fil(p: PropsFil) {
           );
         })}
       </ol>
+      </div>
       <p className="compte" role="status">{`${visibles.length} événement${visibles.length > 1 ? "s" : ""} affiché${visibles.length > 1 ? "s" : ""}.`}</p>
       {p.plusAnciens ? (
         <button

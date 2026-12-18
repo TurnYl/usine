@@ -130,7 +130,8 @@ export function creerAuth(db: Base) {
         if (!ROUTES_SURVEILLEES.has(ctx.path)) return;
         const headers = ctx.request?.headers ?? ctx.headers;
         const ip = ipDe(headers);
-        if (!parIp.accepter(ip, Date.now())) {
+        // 10 tentatives échouées par IP en 15 min (les connexions réussies ne comptent pas).
+        if (parIp.atteint(ip, Date.now())) {
           await journaliser(db, "blocage_ip", headers);
           throw new APIError("TOO_MANY_REQUESTS", { message: "Trop de tentatives. Réessayez dans 15 min.", code: "BLOQUE_15" });
         }
@@ -155,6 +156,7 @@ export function creerAuth(db: Base) {
         const echec = retour instanceof APIError || (retour instanceof Response && retour.status >= 400);
         if (echec) {
           if (retour instanceof APIError && retour.status === "TOO_MANY_REQUESTS") return;
+          parIp.accepter(ipDe(headers), Date.now());
           const jusqua = await enregistrerEchec(db, cle);
           await journaliser(db, ctx.path === "/sign-in/email" ? "echec_mot_de_passe" : "echec_second_facteur", headers);
           if (jusqua) {
@@ -196,5 +198,8 @@ export async function sessionValide(headers: Headers) {
 /** SEC-05 : une écriture (POST) doit venir de l'origine de l'application. */
 export function origineAutorisee(headers: Headers): boolean {
   const origine = headers.get("origin");
-  return origine === new URL(env().BETTER_AUTH_URL).origin;
+  if (origine === new URL(env().BETTER_AUTH_URL).origin) return true;
+  // Formulaire de même origine avec Referrer-Policy no-referrer : le navigateur envoie « Origin: null ».
+  // Sec-Fetch-Site ne peut pas être posé par une page : « same-origin » prouve la provenance.
+  return (origine === null || origine === "null") && headers.get("sec-fetch-site") === "same-origin";
 }

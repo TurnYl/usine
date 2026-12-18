@@ -14,7 +14,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test",
+    "test:e2e": "next build && playwright test",
     "tokens": "node scripts/generer-tokens.mjs",
     "scene": "node scripts/extraire-scene.mjs",
     "db:generer": "drizzle-kit generate",

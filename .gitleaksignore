@@ -1,0 +1,5 @@
+# Faux secrets de test, vérifiés par la Sécurité le 2026-12-18 (aucun n'est réel).
+# relais.test.ts : liste de pièges que le relais doit masquer (jeton JWT d'exemple public de jwt.io).
+92601ed01066b41f584f60d5e5dfa86d8f720fb7:apps/tableau-de-bord/tests/unit/relais.test.ts:jwt:21
+# aide.ts : secret de test historique, remplacé depuis par une valeur aléatoire.
+9e641ad9c8f34dac89f1a2d90c8e4ed3ee4b2a44:apps/tableau-de-bord/tests/unit/aide.ts:generic-api-key:55

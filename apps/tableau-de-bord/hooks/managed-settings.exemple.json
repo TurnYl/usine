@@ -1,0 +1,8 @@
+{
+  "allowManagedHooksOnly": true,
+  "hooks": {
+    "PostToolUse": [{ "matcher": "*", "hooks": [{ "type": "command", "command": "node /opt/usine/hooks/envoyer-evenement.mjs", "timeout": 3 }] }],
+    "SubagentStop": [{ "hooks": [{ "type": "command", "command": "node /opt/usine/hooks/envoyer-evenement.mjs", "timeout": 3 }] }],
+    "Stop": [{ "hooks": [{ "type": "command", "command": "node /opt/usine/hooks/envoyer-evenement.mjs", "timeout": 3 }] }]
+  }
+}

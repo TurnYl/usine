@@ -1,0 +1,83 @@
+# CI du pilote « tableau de bord » : limitée à apps/tableau-de-bord. Aucun déploiement ici (pôle Mise en ligne).
+name: tableau-de-bord
+
+on:
+  pull_request:
+    paths: ["apps/tableau-de-bord/**", ".github/workflows/tableau-de-bord.yml"]
+  push:
+    branches: [main]
+    paths: ["apps/tableau-de-bord/**", ".github/workflows/tableau-de-bord.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tableau-de-bord-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: apps/tableau-de-bord
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: corepack enable && corepack prepare pnpm@10.28.0 --activate
+      - run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Types
+        run: pnpm typecheck
+      - name: Tests Vitest
+        run: pnpm test
+      - name: Build
+        run: pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Navigateur Playwright
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Tests Playwright (données fictives)
+        run: pnpm exec playwright test
+        env:
+          CI: "1"
+      - name: Lighthouse CI (mobile, /connexion)
+        run: pnpm lighthouse
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          NEXT_TELEMETRY_DISABLED: "1"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: rapport-playwright
+          path: apps/tableau-de-bord/playwright-report
+          retention-days: 7
+
+  securite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: OSV-Scanner
+        run: |
+          curl -sSfL -o /tmp/osv-scanner https://github.com/google/osv-scanner/releases/download/v2.2.2/osv-scanner_linux_amd64
+          chmod +x /tmp/osv-scanner
+          /tmp/osv-scanner scan --lockfile=pnpm-lock.yaml
+      - name: Semgrep
+        run: |
+          python3 -m pip install --quiet semgrep
+          semgrep scan --error --config p/typescript --config p/react --config p/nextjs --config p/secrets --config p/command-injection .

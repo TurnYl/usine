@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Piste 4, Planche de ligne claire : tableau de bord des agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Delius&family=Delius+Swash+Caps&display=swap" rel="stylesheet">
+<style>
+/* Tokens de la piste 4 (propres au projet) */
+:root{
+  --papier:#FFFFFF; --encre:#000000; --case:#A9CDEB; --recit:#FFE066; --rouge:#C62828;
+  --bleu:#1F4E9C; --vert:#2E7D32; --gris:#4D4D4D; --bois:#C99A5B;
+  --lettrage:"Delius","Trebuchet MS",sans-serif;
+  --titre:"Delius Swash Caps","Delius","Trebuchet MS",sans-serif;
+  --gouttiere:14px; --trait-case:2.5px;
+}
+*{box-sizing:border-box}
+html{background:var(--papier)}
+body{margin:0;color:var(--encre);font:400 16px/1.5 var(--lettrage);font-variant-numeric:tabular-nums}
+a{color:var(--bleu);text-underline-offset:3px;font-weight:700}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:400}
+button,select{font:inherit;color:inherit}
+.saut{position:absolute;left:-9999px}
+.saut:focus{left:1rem;top:1rem;z-index:30;background:#fff;border:3px solid #000;padding:.5rem 1rem}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.page{max-width:1440px;margin:0 auto;padding:28px 40px 40px}
+
+/* Dessin : trait uniforme noir, aplats sans dégradé ni hachure */
+.k{stroke:#000;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.f1{stroke-width:1.4}
+.ve{fill:var(--veste)} .pe{fill:var(--peau)} .ch{fill:var(--cheveux)} .pa{fill:var(--pantalon)}
+.no{fill:#000} .bl{fill:#fff} .nf{fill:none} .bo{fill:var(--bois)} .ro{fill:var(--rouge)}
+.ja{fill:var(--recit)} .bc{fill:var(--case)} .vt{fill:var(--vert)} .bv{fill:var(--bleu)} .gr{fill:var(--gris)}
+.tb1{fill:none;stroke:#000;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.tb2{fill:none;stroke:var(--veste);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+
+/* Personnage : une base, 4 poses. L'état est une classe e-* sur le parent. */
+.pose,.x{display:none}
+.e-repos .p-repos,.e-travail .p-travail,.e-attente .p-attente,.e-bloque .p-bloque,
+.e-repos .x-repos,.e-bloque .x-bloque{display:inline}
+.tete,.main{transform-box:view-box;transform-origin:0 0;transition:transform .4s cubic-bezier(.3,.7,.4,1)}
+.e-repos .tete{transform:translate(48px,31px) rotate(-8deg)}
+.e-travail .tete{transform:translate(56px,34px) rotate(14deg)}
+.e-attente .tete{transform:translate(59px,30px) rotate(-6deg)}
+.e-bloque .tete{transform:translate(56px,31px) rotate(6deg)}
+.e-repos .main{transform:translate(92px,130px) rotate(45deg)}
+.e-travail .main{transform:translate(84px,82px)}
+.e-bloque .main{transform:translate(12px,131px) rotate(45deg)}
+.e-attente .main{display:none}
+
+/* Couverture d'album */
+.couverture{display:grid;grid-template-columns:1fr auto;gap:12px 32px;align-items:end;border:3px solid #000;background:var(--case);padding:20px 24px;margin-bottom:var(--gouttiere)}
+.couverture h1{font-family:var(--titre);font-size:40px}
+.recit{display:inline-block;background:var(--recit);border:2px solid #000;padding:4px 12px;margin:10px 0 0;font-size:18px}
+.pour-vous{display:inline-block;background:#fff;border:3px solid #000;padding:8px 16px;font-size:18px;color:#000;text-decoration:none}
+.pour-vous:hover{background:var(--recit)}
+
+/* Planche : un strip par niveau, cases de largeur proportionnelle au nombre d'agents */
+.corps{display:grid;grid-template-columns:940px minmax(0,1fr);gap:28px;align-items:start}
+.planche{display:grid;gap:var(--gouttiere)}
+.strip{display:grid;gap:var(--gouttiere)}
+.s1{grid-template-columns:2fr 3fr}
+.s2{grid-template-columns:1fr 2fr 1fr}
+.s3{grid-template-columns:3fr 1fr 1fr}
+.case{position:relative;border:var(--trait-case) solid #000;background:var(--case);min-height:340px;display:flex;flex-direction:column}
+.recit-case{align-self:flex-start;background:var(--recit);border-right:2px solid #000;border-bottom:2px solid #000;padding:4px 12px 6px;max-width:92%;position:relative;z-index:3}
+.recit-case h2{font-size:20px}
+.recit-case p{margin:0;font-size:14px}
+.acteurs{display:flex;justify-content:space-around;align-items:flex-end;flex:1;padding:104px 6px 12px;gap:4px}
+
+.agent{position:relative;display:flex;flex-direction:column;align-items:center;width:168px;background:none;border:0;padding:0;text-align:center;cursor:pointer}
+.figure{order:-1;position:relative;display:block}
+.figure svg{display:block;width:132px;height:154px}
+.agent:hover .cartouche{background:var(--recit)}
+.cartouche{display:block;width:100%;background:#fff;border:2px solid #000;padding:4px 6px 6px;margin-top:-2px}
+.nom{display:block;font-size:15px;line-height:1.2;overflow-wrap:anywhere}
+.etat{display:inline-block;margin-top:4px;padding:0 6px;font-size:15px;border:2px solid #000}
+.e-travail .etat{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+.e-attente .etat{background:var(--recit)}
+.e-bloque .etat{background:var(--rouge);color:#fff;border-color:var(--rouge)}
+.e-repos .etat{border-style:dashed}
+.depuis{display:block;font-size:14px;color:var(--gris);line-height:1.3;margin-top:2px}
+.agent[aria-expanded="true"] .cartouche{outline:3px solid var(--bleu)}
+
+/* Bulles : seuls ceux qui ont quelque chose à dire parlent */
+.bulle{position:absolute;left:50%;bottom:calc(100% - 14px);width:184px;margin-left:-62px;background:#fff;border:2px solid #000;border-radius:22px;padding:8px 12px;font-size:15px;line-height:1.35;text-align:left;z-index:4;transform-origin:52px calc(100% + 14px)}
+.bulle::before{content:"";position:absolute;left:44px;top:100%;border-style:solid;border-width:16px 12px 0 0;border-color:#000 transparent transparent transparent}
+.bulle::after{content:"";position:absolute;left:46.5px;top:calc(100% - 3px);border-style:solid;border-width:13px 9px 0 0;border-color:#fff transparent transparent transparent}
+.e-bloque .bulle{width:236px;border-width:3px;box-shadow:0 0 0 3px var(--rouge)}
+.e-bloque .bulle::before{left:43px;top:calc(100% + 3px)}
+.bulle.ouvre{animation:bulle .3s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes bulle{from{transform:scale(.15);opacity:0}}
+
+/* Case des demandes */
+.demandes .liste{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 14px 0}
+.lettre{background:#fff;border:2px solid #000;padding:10px 12px}
+.lettre .type{display:inline-block;background:var(--recit);border:2px solid #000;padding:0 8px;font-size:14px}
+.lettre h3{font-size:18px;margin:6px 0 4px}
+.lettre p{margin:4px 0;font-size:15px}
+.aide{margin:10px 14px 14px;font-size:14px}
+
+/* Fil : les récitatifs */
+.fil{border:var(--trait-case) solid #000;background:#fff}
+.fil-tete{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--recit);border-bottom:2px solid #000;padding:8px 14px}
+.fil-tete h2{font-size:22px}
+.bouton{background:#fff;border:2px solid #000;padding:4px 12px;cursor:pointer}
+.bouton:hover{background:var(--case)}
+.bouton[aria-pressed="true"]{background:#000;color:#fff}
+.filtres{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;border:0;border-bottom:2px solid #000;margin:0;padding:10px 14px}
+.filtres legend{position:absolute;left:-9999px}
+.filtres label{display:grid;font-size:14px}
+.filtres select{background:#fff;border:2px solid #000;border-radius:0;padding:2px 4px}
+.en-pause{margin:0;padding:8px 14px;background:var(--case);border-bottom:2px solid #000}
+.en-pause[hidden]{display:none}
+.fil h3{font-size:15px;color:var(--gris);padding:12px 14px 4px}
+.fil ol{list-style:none;margin:0;padding:0 14px}
+.fil li{border:2px solid #000;margin:0 0 8px;padding:6px 10px;font-size:15px;line-height:1.4}
+.fil li[hidden]{display:none}
+.fil time{font-weight:700;margin-right:6px}
+.fil .type{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.fil .raison{display:block;color:var(--gris);font-size:14px}
+.fil li.t-outil{border-style:dashed;color:var(--gris)}
+.fil li.t-veto,.fil li.t-blocage{background:var(--recit);border-width:3px}
+.fil li.t-veto .raison,.fil li.t-blocage .raison{color:#000}
+.fil li.t-validation{border-left:8px solid #000}
+.compte{margin:4px 14px 14px;font-size:14px;color:var(--gris)}
+
+/* Gros plan (détail d'un agent) */
+dialog{border:3px solid #000;padding:0;width:min(760px,92vw);background:var(--case);color:#000}
+dialog::backdrop{background:rgba(255,255,255,.8)}
+.gp{display:grid;grid-template-columns:220px 1fr}
+.gp-figure{display:flex;align-items:flex-end;justify-content:center;padding:20px 10px;border-right:2.5px solid #000}
+.gp-figure svg{width:200px;height:233px}
+.gp-texte{background:#fff;padding:16px 20px}
+.gp-texte h2{font-family:var(--titre);font-size:28px}
+.gp-texte dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:10px 0}
+.gp-texte dd{margin:0}
+.gp-texte h3{font-size:18px;margin-top:6px}
+.gp-texte ol{margin:4px 0 14px;padding:0;list-style:none}
+.gp-texte li{border-bottom:1px solid var(--gris);padding:2px 0}
+.gp-texte time{font-weight:700;margin-right:8px}
+
+/* États de l'écran */
+.etats{margin-top:28px}
+.etats > h2{font-family:var(--titre);font-size:28px;margin-bottom:10px}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gouttiere)}
+.trois .case{min-height:0;padding-bottom:14px}
+.trois p{margin:10px 14px 0}
+.vignettes{display:flex;gap:6px;margin:14px 14px 0}
+.vignettes span{flex:1;height:34px;border:2px dashed #000;background:#fff}
+.vignettes span.ok{border-style:solid;background:var(--recit)}
+.case-erreur{box-shadow:0 0 0 3px var(--rouge)}
+.pied{margin-top:28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--gris)}
+
+@media (max-width:1200px){.corps{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .page{padding:16px}
+  .s1,.s2,.s3,.trois,.demandes .liste{grid-template-columns:1fr}
+  .couverture{grid-template-columns:1fr}
+  .acteurs{flex-wrap:wrap}
+  .gp{grid-template-columns:1fr}.gp-figure{border-right:0;border-bottom:2.5px solid #000}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="saut" href="#planche">Aller à la planche des agents</a>
+
+<!-- Bibliothèque de dessin : base du personnage (4 poses), tête, expressions, coiffes et objets par rôle -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <!-- Pose : au repos (assis sur un tabouret, tasse à la main, outil posé au sol) -->
+  <g id="c-repos">
+    <path class="k bo" d="M34 98h34v6H34z"/>
+    <path class="k nf" style="stroke-width:3" d="M39 104l-4 30M63 104l4 30"/>
+    <path class="k no" d="M72 134q0-6 7-6h8q6 0 6 6z"/>
+    <path class="k pa" d="M40 86q-2 14 6 16h28l1 27h11l-1-32q0-9-10-9z"/>
+    <path class="k ve" d="M36 50q12-6 24-2l6 42H40z"/>
+    <path class="k bl" d="M45 47l5 8 5-9z"/>
+    <path class="tb1" d="M42 56l8 30 20 10"/><path class="tb2" d="M42 56l8 30 20 10"/>
+    <circle class="k pe" cx="72" cy="97" r="4.5"/>
+    <path class="tb1" d="M56 54l14 18-4-12"/><path class="tb2" d="M56 54l14 18-4-12"/>
+    <path class="k bl" d="M60 46h11l-1 11h-9z"/><path class="k nf" d="M71 49q5 2 0 6"/>
+    <circle class="k pe" cx="66" cy="58" r="4.5"/>
+  </g>
+  <!-- Pose : au travail (penché sur l'établi, outil en main) -->
+  <g id="c-travail">
+    <path class="k bo" d="M66 92h50v8H66z"/>
+    <path class="k nf" style="stroke-width:3" d="M71 100v34M111 100v34"/>
+    <path class="k no" d="M31 134q0-6 7-6h9v6z"/><path class="k no" d="M53 128h9q7 0 7 6H53z"/>
+    <path class="k pa" d="M38 88l-2 41h11l3-30 3 30h11l-1-41z"/>
+    <path class="k ve" d="M38 50q13-7 26 1l2 40H36z"/>
+    <path class="k bl" d="M50 47l7 7 4-8z"/>
+    <path class="tb1" d="M46 56l24 28"/><path class="tb2" d="M46 56l24 28"/>
+    <circle class="k pe" cx="72" cy="86" r="4.5"/>
+    <path class="tb1" d="M60 56l22 24"/><path class="tb2" d="M60 56l22 24"/>
+    <circle class="k pe" cx="84" cy="82" r="4.5"/>
+  </g>
+  <!-- Pose : en attente de validation (debout, feuille tendue vers le haut, vers vos demandes) -->
+  <g id="c-attente">
+    <path class="k no" d="M41 134q0-6 7-6h9v6z"/><path class="k no" d="M64 128h9q7 0 7 6H64z"/>
+    <path class="k pa" d="M48 86l-2 43h11l3-30 3 30h11l-2-43z"/>
+    <path class="k ve" d="M46 47q14-5 28 0l2 41H44z"/>
+    <path class="k bl" d="M54 45l6 8 6-8z"/>
+    <path class="tb1" d="M49 52l-7 30"/><path class="tb2" d="M49 52l-7 30"/>
+    <circle class="k pe" cx="41" cy="85" r="4.5"/>
+    <path class="tb1" d="M71 52l13-24"/><path class="tb2" d="M71 52l13-24"/>
+    <path class="k bl" d="M80 4l20 3-3 22-20-3z"/>
+    <path class="k f1 nf" d="M83 11l11 2M82 16l11 2M82 21l7 1"/>
+    <circle class="k pe" cx="86" cy="25" r="4.5"/>
+  </g>
+  <!-- Pose : bloqué (bras croisés devant la barrière baissée, outil tombé, gouttes de sueur) -->
+  <g id="c-bloque">
+    <path class="k bl" d="M104 76h7v58h-7z"/>
+    <path class="bl" d="M70 80h46v8H70z"/>
+    <path class="ro" d="M74 80h7v8h-7zM88 80h7v8h-7zM102 80h7v8h-7z"/>
+    <path class="k nf" d="M70 80h46v8H70z"/>
+    <path class="k no" d="M37 134q0-6 7-6h9v6z"/><path class="k no" d="M59 128h9q7 0 7 6H59z"/>
+    <path class="k pa" d="M44 86l-2 43h11l3-30 3 30h11l-1-43z"/>
+    <path class="k ve" d="M42 48q14-5 28 0l1 42H41z"/>
+    <path class="k bl" d="M50 46l6 8 6-8z"/>
+    <path class="tb1" d="M45 54l7 18 16-4"/><path class="tb2" d="M45 54l7 18 16-4"/>
+    <circle class="k pe" cx="68" cy="68" r="4.5"/>
+    <path class="tb1" d="M67 54l-5 16-16 4"/><path class="tb2" d="M67 54l-5 16-16 4"/>
+    <circle class="k pe" cx="45" cy="74" r="4.5"/>
+    <path class="k bc" d="M76 14q4 6 0 9-4-3 0-9z"/><path class="k bc" d="M83 25q3 4 0 7-3-2 0-7z"/>
+  </g>
+
+  <!-- Tête commune (repère : centre de la tête) -->
+  <g id="c-tete">
+    <circle class="k pe" cx="-11" cy="2" r="3.5"/>
+    <ellipse class="k pe" rx="12" ry="13"/>
+    <path class="k ch" d="M-12-1q-2-13 11-14 13 0 13 10-7-5-14-3-6 2-10 7z"/>
+    <circle class="no" cx="-1" cy="-1" r="1.6"/><circle class="no" cx="6" cy="-1" r="1.6"/>
+    <path class="k nf" d="M9 2q4 2 0 4"/>
+    <path class="k nf" d="M1 8q3 2 6-1"/>
+  </g>
+  <g id="x-clos"><circle class="pe" cx="-1" cy="-1" r="2.4"/><circle class="pe" cx="6" cy="-1" r="2.4"/><path class="k f1 nf" d="M-3-1q2 2 4 0M4-1q2 2 4 0"/></g>
+  <g id="x-fache"><path class="k f1 nf" d="M-4-6l5 2M9-6l-5 2"/><path class="pe" d="M0 5h8v5H0z"/><path class="k f1 nf" d="M1 9q3-2 6 0"/></g>
+
+  <!-- Coiffes par rôle (repère : centre de la tête) -->
+  <g id="co-dg"><circle class="k f1 nf" cx="-1" cy="-1" r="4"/><circle class="k f1 nf" cx="7" cy="-1" r="4"/><path class="k bv" d="M-4 14l6 3 6-3v7l-6-3-6 3z"/></g>
+  <g id="co-ac"><path class="k vt" d="M-12-5q12-6 24 0v4q-12-6-24 0z"/><path class="k ja" d="M-18-7l10 10 2-2-10-10z"/></g>
+  <g id="co-cp"><path class="k vt" d="M-12-4q0-13 12-13t12 13z"/><path class="k vt" d="M10-5q9-1 12 3H10z"/></g>
+  <g id="co-da"><circle class="k ch" cx="-5" cy="-16" r="6"/><path style="stroke:#000;stroke-width:4.5;stroke-linecap:round" d="M-15-24L4-12"/><path style="stroke:#FFE066;stroke-width:2.2;stroke-linecap:round" d="M-15-24L4-12"/></g>
+  <g id="co-go"><path class="k no" d="M3-6h8v9H3z"/><circle class="bc" cx="7" cy="-1.5" r="2.5"/></g>
+  <g id="co-dt"><path class="k ja" d="M-13-5q0-15 13-15t13 15z"/><path class="k ja" d="M-16-7h32v4h-32z"/><path class="k f1 nf" d="M0-20v13"/></g>
+  <g id="co-rs"><path class="k gr" d="M-12-6v-8q12-6 24 0v8z"/><path class="k no" d="M8-7h13l-3 4H8z"/><circle class="k ja" cx="0" cy="-10" r="2.5"/></g>
+  <g id="co-au"><path class="k nf" style="stroke-width:2.5" d="M-12-8q12-5 24 0"/><path class="k vt" style="fill-opacity:.85" d="M1-10l22 5-20 2z"/></g>
+  <g id="co-rc"><path class="k ch" d="M-12-2q-4 12 0 18l4-2q-3-8 0-14z"/><path class="k f1 nf" d="M-5 1h8q0 4-4 4t-4-4zM5 1h8q0 4-4 4t-4-4z"/></g>
+  <g id="co-rq"><path class="k nf" style="stroke-width:3" d="M-13 0q-1-22 13-22t13 22"/><ellipse class="k vt" cx="-12" cy="1" rx="4" ry="6"/><ellipse class="k vt" cx="12" cy="1" rx="4" ry="6"/></g>
+  <g id="co-ro"><path class="k bv" d="M-11-6l-1-13h24l-1 13z"/><path class="k ja" d="M-11-10h22v3h-22z"/><path class="k no" d="M8-6h12l-3 3H8z"/></g>
+
+  <!-- Objets par rôle (repère : la main) -->
+  <g id="o-dg"><path style="stroke:#000;stroke-width:2.4;stroke-linecap:round" d="M-2 2l18-20"/><circle class="k f1 bl" cx="16" cy="-18" r="1.8"/></g>
+  <g id="o-ac"><path class="k ja" d="M-5-1h11l-2 10h-7z"/><path class="k nf" style="stroke-width:2.4" d="M5 0l11-10"/></g>
+  <g id="o-cp"><path class="k bl" d="M-8 2l20-16 4 5-20 16z"/><path class="nf" style="stroke:#1F4E9C;stroke-width:1.4" d="M-2 0l10-8"/></g>
+  <g id="o-da"><path style="stroke:#000;stroke-width:5;stroke-linecap:round" d="M0 0l14-16"/><path style="stroke:#C99A5B;stroke-width:2.6;stroke-linecap:round" d="M0 0l14-16"/><path class="k ja" d="M13-15l5-6 2 2-5 6z"/></g>
+  <g id="o-go"><path style="stroke:#000;stroke-width:4;stroke-linecap:round" d="M0 0l6-7"/><circle class="k bc" cx="11" cy="-12" r="7"/></g>
+  <g id="o-dt"><path style="stroke:#000;stroke-width:6;stroke-linecap:round" d="M-2 2l12-12"/><path style="stroke:#B8B8B8;stroke-width:3;stroke-linecap:round" d="M-2 2l12-12"/><path class="k gr" d="M9-19a6 6 0 1 0 9 8l-5-1-2-3z"/></g>
+  <g id="o-rs"><path class="k nf" style="stroke-width:2.4" d="M2-8v-4q5-7 10 0v4"/><path class="k ja" d="M-1-8h16v12H-1z"/><circle class="no" cx="7" cy="-2" r="1.6"/></g>
+  <g id="o-au"><path class="k bl" d="M-4-16h14v18H-4z"/><path class="k f1 nf" d="M-1-11h8M-1-7h8M-1-3h5"/></g>
+  <g id="o-rc"><path class="k vt" d="M-4-18h16v20H-4z"/><path class="k bl" d="M0-14h8v5H0z"/></g>
+  <g id="o-rq"><path class="k bo" d="M-4-20h16v22H-4z"/><path class="k bl" d="M-2-16h12v16H-2z"/><path class="k no" d="M1-22h6v4H1z"/><path class="k f1 nf" d="M0-12l2 2 3-4M0-5l2 2 3-4"/></g>
+  <g id="o-ro"><path style="stroke:#000;stroke-width:2.4;stroke-linecap:round" d="M0 4v-30"/><path class="k vt" d="M0-26h16v10H0z"/></g>
+</defs>
+</svg>
+
+<div class="page">
+<header class="couverture">
+  <div>
+    <h1>L'usine, en direct</h1>
+    <p class="recit">15 h 42. 3 agents au travail, 1 bloqué, 2 attendent votre accord, 5 au repos.</p>
+  </div>
+  <a class="pour-vous" href="#demandes">2 demandes attendent votre accord</a>
+</header>
+
+<div class="corps">
+<main class="planche" id="planche" tabindex="-1">
+
+  <div class="strip s1">
+    <section class="case" aria-labelledby="t-dir">
+      <div class="recit-case"><h2 id="t-dir">Direction</h2><p>2 agents : 1 attend votre accord, 1 au repos.</p></div>
+      <div class="acteurs">
+        <button type="button" class="agent e-attente" data-agent="directeur-general" aria-haspopup="dialog">
+          <span class="cartouche"><span class="nom">directeur-general</span><span class="etat">Attend votre accord</span><span class="depuis">depuis 15 h 20</span></span>
+          <span class="figure"><svg viewBox="0 0 120 140" aria-hidden="true" focusable="false" style="--veste:#4D4D4D;--peau:#F3CDA8;--cheveux:#B9B9B9;--pantalon:#4D4D4D">
+            <use class="pose p-repos" href="#c-repos"/><use class="pose p-travail" href="#c-travail"/><use class="pose p-attente" href="#c-attente"/><use class="pose p-bloque" href="#c-bloque"/>
+            <g class="main"><use href="#o-dg"/></g>
+            <g class="tete"><use href="#c-tete"/><use class="x x-repos" href="#x-clos"/><use class="x x-bloque" href="#x-fache"/><use href="#co-dg"/></g>
+          </svg><span class="bulle">J'attends votre accord sur le point d'étape USI-14.</span></span>
+        </button>
+        <button type="button" class="agent e-repos" data-agent="responsable-amelioration-continue" aria-haspopup="dialog">
+          <span class="cartouche"><span class="nom">responsable-<wbr>amelioration-<wbr>continue</span><span class="etat">Au repos</span><span class="depuis">Index de la mémoire relu à 11 h 05</span></span>
+          <span class="figure"><svg viewBox="0 0 120 140" aria-hidden="true" focusable="false" style="--veste:#4D4D4D;--peau:#8D5A3B;--cheveux:#3A2A1E;--pantalon:#1F4E9C">
+            <use class="pose p-repos" href="#c-repos"/><use class="pose p-travail" href="#c-travail"/><use class="pose p-attente" href="#c-attente"/><use class="pose p-bloque" href="#c-bloque"/>
+            <g class="main"><use href="#o-ac"/></g>
+            <g class="tete"><use href="#c-tete"/><use class="x x-repos" href="#x-clos"/><use class="x x-bloque" href="#x-fache"/><use href="#co-ac"/></g>
+          </svg></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="case demandes" id="demandes" aria-labelledby="t-dem" tabindex="-1">
+      <div class="recit-case"><h2 id="t-dem">Attend votre accord</h2><p>2 demandes, la plus ancienne depuis 47 min.</p></div>
+      <div class="liste">
+        <article class="lettre">
+          <span class="type">Point d'étape</span>
+          <h3>Choix entre les pistes cartoon</h3>
+          <p>Projet tableau-de-bord. Demandé par directeur-general le 18 déc. à 15 h 20, en attente depuis 22 min.</p>
+          <p><a href="#">Lire le point d'étape USI-14</a></p>
+        </article>
+        <article class="lettre">
+          <span class="type">Mise en ligne</span>
+          <h3>Aperçu privé des planches</h3>
+          <p>Projet tableau-de-bord. Demandé par responsable-ops le 18 déc. à 14 h 55, en attente depuis 47 min.</p>
+          <p><a href="#">Ouvrir la PR n° 4</a></p>
+        </article>
+      </div>
+      <p class="aide">Votre accord se donne dans la PR ou par écrit. La demande quitte cette case dès qu'il est reçu.</p>
+    </section>
+  </div>
+
+  <div class="strip s2">
+    <section class="case" aria-labelledby="t-pro">
+      <div class="recit-case"><h2 id="t-pro">Produit</h2><p>1 agent, au repos.</p></div>
+      <div class="acteurs">
+        <button type="button" class="agent e-repos" data-agent="chef-produit" aria-haspopup="dialog">
+          <span class="cartouche"><span class="nom">chef-produit</span><span class="etat">Au repos</span><span class="depuis">Brief livré à 12 h 48</span></span>
+          <span class="figure"><svg viewBox="0 0 120 140" aria-hidden="true" focusable="false" style="--veste:#2E7D32;--peau:#D9A272;--cheveux:#6B3E26;--pantalon:#1F4E9C">
+            <use class="pose p-repos" href="#c-repos"/><use class="pose p-travail" href="#c-travail"/><use class="pose p-attente" href="#c-attente"/><use class="pose p-bloque" href="#c-bloque"/>
+            <g class="main"><use href="#o-cp"/></g>
+            <g class="tete"><use href="#c-tete"/><use class="x x-repos" href="#x-clos"/><use class="x x-bloque" href="#x-fache"/><use href="#co-cp"/></g>
+          </svg></span>
+        </button>
+      </div>
+    </section>
+    <section class="case" aria-labelledby="t-des">
+      <div class="recit-case"><h2 id="t-des">Design</h2><p>2 agents, au travail.</p></div>
+      <div class="acteurs">
+        <button type="button" class="agent e-travail" data-agent="directeur-artistique" aria-haspopup="dialog">
+          <span class="cartouche"><span class="nom">directeur-artistique</span><span class="etat">Au travail</span><span class="depuis">depuis 15 h 05</span></span>
+          <span class="figure"><svg viewBox="0 0 120 140" aria-hidden="true" focusable="false" style="--veste:#FFE066;--peau:#F3CDA8;--cheveux:#3A2A1E;--pantalon:#4D4D4D">
+            <use class="pose p-repos" href="#c-repos"/><use class="pose p-travail" href="#c-travail"/><use class="pose p-attente" href="#c-attente"/><use class="pose p-bloque" href="#c-bloque"/>
+            <g class="main"><use href="#o-da"/></g>
+            <g class="tete"><use href="#c-tete"/><use class="x x-repos" href="#x-clos"/><use class="x x-bloque" href="#x-fache"/><use href="#co-da"/></g>
+          </svg><span class="bulle">Je dessine les deux pistes cartoon.</span></span>
+        </button>
+        <button type="button" class="agent e-travail" data-agent="gardien-originalite" aria-haspopup="dialog">
+          <span class="cartouche"><span class="nom">gardien-originalite</span><span class="etat">Au travail</span><span class="depuis">depuis 15 h 40</span></span>
+          <span class="figure"><svg viewBox="0 0 120 140" aria-hidden="true" focusable="false" style="--veste:#FFE066;--peau:#A86B45;--cheveux:#A86B45;--pantalon:#1F4E9C">
+            <use class="pose p-repos" href="#c-repos"/><use class="pose p-travail" href="#c-travail"/><use class="pose p-attente" href="#c-attente"/><use class="pose p-bloque" href="#c-bloque"/>
+            <g class="main"><use href="#o-go"/></g>
+            <g class="tete"><use href="#c-tete"/><use class="x x-repos" href="#x-clos"/><use class="x x-bloque" href="#x-fache"/><use href="#co-go"/></g>
+          </svg><span class="bulle">Je compare la piste 5 aux clichés du benchmark.</span></span>
+        </button>
+      </div>
+    </section>
+    <section class="case" aria-labelledby="t-ing">
+      <div class="recit-case"><h2 id="t-ing">Ingénierie</h2><p>1 agent, au repos.</p></div>
+      <div class="acteurs">
+        <button type="button" class="agent e-repos" data-agent="directeur-technique" aria-haspopup="dialog">
+          <span class="cartouche"><span class="nom">directeur-technique</span><span class="etat">Au repos</span><span class="depuis">Prêt dès le choix de la DA</span></span>
+          <span class="figure"><svg viewBox="0 0 120 140" aria-hidden="true" focusable="false" style="--veste:#1F4E9C;--peau:#F3CDA8;--cheveux:#D9A54A;--pantalon:#1F4E9C">
+            <use class="pose p-repos" href="#c-repos"/><use class="pose p-travail" href="#c-travail"/><use class="pose p-attente" href="#c-attente"/><use class="pose p-bloque" href="#c-bloque"/>
+            <g class="main"><use href="#o-dt"/></g>
+            <g class="tete"><use href="#c-tete"/><use class="x x-repos" href="#x-clos"/><use class="x x-bloque" href="#x-fache"/><use href="#co-dt"/></g>
+          </svg></span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div class="strip s3">
+    <section class="case" aria-labelledby="t-sec">
+      <div class="recit-case"><h2 id="t-sec">Sécurité</h2><p>3 agents : 1 au travail, 1 bloqué, 1 au repos.</p></div>
+      <div class="acteurs">
+        <button type="button" class="agent e-travail" data-agent="responsable-securite" aria-haspopup="dialog">
+          <span class="cartouche"><span class="nom">responsable-securite</span><span class="etat">Au travail</span><span class="depuis">depuis 13 h 02</span></span>
+          <span class="figure"><svg viewBox="0 0 120 140" aria-hidden="true" focusable="false" style="--veste:#2C6E6A;--peau:#7A4A2E;--cheveux:#000000;--pantalon:#4D4D4D">
+            <use class="pose p-repos" href="#c-repos"/><use class="pose p-travail" href="#c-travail"/><use class="pose p-attente" href="#c-attente"/><use class="pose p-bloque" href="#c-bloque"/>
+            <g class="main"><use href="#o-rs"/></g>
+            <g class="tete"><use href="#c-tete"/><use class="x x-repos" href="#x-clos"/><use class="x x-bloque" href="#x-fache"/><use href="#co-rs"/></g>
+          </svg><span class="bulle">Je trace le modèle de menaces du flux.</span></span>
+        </button>
+        <button type="button" class="agent e-repos" data-agent="auditeur-code" aria-haspopup="dialog">
+          <span class="cartouche"><span class="nom">auditeur-code</span><span class="etat">Au repos</span><span class="depuis">Prêt pour la première PR de code</span></span>
+          <span class="figure"><svg viewBox="0 0 120 140" aria-hidden="true" focusable="false" style="--veste:#2C6E6A;--peau:#F3CDA8;--cheveux:#6B3E26;--pantalon:#4D4D4D">
+            <use class="pose p-repos" href="#c-repos"/><use class="pose p-travail" href="#c-travail"/><use class="pose p-attente" href="#c-attente"/><use class="pose p-bloque" href="#c-bloque"/>
+            <g class="main"><use href="#o-au"/></g>
+            <g class="tete"><use href="#c-tete"/><use class="x x-repos" href="#x-clos"/><use class="x x-bloque" href="#x-fache"/><use href="#co-au"/></g>
+          </svg></span>
+        </button>
+        <button type="button" class="agent e-bloque" data-agent="responsable-conformite" aria-haspopup="dialog">
+          <span class="cartouche"><span class="nom">responsable-conformite</span><span class="etat">Bloqué</span><span class="depuis">depuis 14 h 10</span></span>
+          <span class="figure"><svg viewBox="0 0 120 140" aria-hidden="true" focusable="false" style="--veste:#2C6E6A;--peau:#D9A272;--cheveux:#000000;--pantalon:#4D4D4D">
+            <use class="pose p-repos" href="#c-repos"/><use class="pose p-travail" href="#c-travail"/><use class="pose p-attente" href="#c-attente"/><use class="pose p-bloque" href="#c-bloque"/>
+            <g class="main"><use href="#o-rc"/></g>
+            <g class="tete"><use href="#c-tete"/><use class="x x-repos" href="#x-clos"/><use class="x x-bloque" href="#x-fache"/><use href="#co-rc"/></g>
+          </svg><span class="bulle">Je ne peux pas avancer : un titre de PR peut contenir un nom de client. Il me faut la décision de la Sécurité.</span></span>
+        </button>
+      </div>
+    </section>
+    <section class="case" aria-labelledby="t-qua">
+      <div class="recit-case"><h2 id="t-qua">Qualité</h2><p id="r-qua">1 agent, au repos.</p></div>
+      <div class="acteurs">
+        <button type="button" class="agent e-repos" data-agent="responsable-qualite" aria-haspopup="dialog">
+          <span class="cartouche"><span class="nom">responsable-qualite</span><span class="etat">Au repos</span><span class="depuis">Rien à tester avant la PR de code</span></span>
+          <span class="figure"><svg viewBox="0 0 120 140" aria-hidden="true" focusable="false" style="--veste:#FFFFFF;--peau:#A86B45;--cheveux:#3A2A1E;--pantalon:#1F4E9C">
+            <use class="pose p-repos" href="#c-repos"/><use class="pose p-travail" href="#c-travail"/><use class="pose p-attente" href="#c-attente"/><use class="pose p-bloque" href="#c-bloque"/>
+            <g class="main"><use href="#o-rq"/></g>
+            <g class="tete"><use href="#c-tete"/><use class="x x-repos" href="#x-clos"/><use class="x x-bloque" href="#x-fache"/><use href="#co-rq"/></g>
+          </svg></span>
+        </button>
+      </div>
+    </section>
+    <section class="case" aria-labelledby="t-mel">
+      <div class="recit-case"><h2 id="t-mel">Mise en ligne</h2><p>1 agent, attend votre accord.</p></div>
+      <div class="acteurs">
+        <button type="button" class="agent e-attente" data-agent="responsable-ops" aria-haspopup="dialog">
+          <span class="cartouche"><span class="nom">responsable-ops</span><span class="etat">Attend votre accord</span><span class="depuis">depuis 14 h 55</span></span>
+          <span class="figure"><svg viewBox="0 0 120 140" aria-hidden="true" focusable="false" style="--veste:#C99A5B;--peau:#F3CDA8;--cheveux:#D9A54A;--pantalon:#4D4D4D">
+            <use class="pose p-repos" href="#c-repos"/><use class="pose p-travail" href="#c-travail"/><use class="pose p-attente" href="#c-attente"/><use class="pose p-bloque" href="#c-bloque"/>
+            <g class="main"><use href="#o-ro"/></g>
+            <g class="tete"><use href="#c-tete"/><use class="x x-repos" href="#x-clos"/><use class="x x-bloque" href="#x-fache"/><use href="#co-ro"/></g>
+          </svg><span class="bulle">J'attends votre accord sur la PR n° 4.</span></span>
+        </button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<aside class="fil" aria-labelledby="t-fil">
+  <div class="fil-tete"><h2 id="t-fil">Le fil de la journée</h2><button class="bouton" type="button" id="pause" aria-pressed="false">Mettre le fil en pause</button></div>
+  <fieldset class="filtres">
+    <legend>Filtrer le fil</legend>
+    <label>Pôle<select id="f-pole"><option value="">Tous</option><option>Direction</option><option>Produit</option><option>Design</option><option>Ingénierie</option><option>Sécurité</option><option>Qualité</option><option>Mise en ligne</option></select></label>
+    <label>Projet<select id="f-projet"><option value="">Tous</option><option>tableau-de-bord</option><option>usine</option></select></label>
+    <label>Type<select id="f-type"><option value="">Tous</option><option value="demarrage">Tâche démarrée</option><option value="outil">Outils</option><option value="livrable">Livrable</option><option value="veto">Veto ou renvoi</option><option value="blocage">Blocage</option><option value="lecon">Leçon ou procédure</option><option value="validation">Validation demandée</option></select></label>
+    <button class="bouton" type="button" id="f-effacer">Effacer les filtres</button>
+  </fieldset>
+  <p class="en-pause" id="en-pause" hidden aria-live="polite"></p>
+  <div role="log" aria-label="Fil de la journée">
+    <h3>Dernier quart d'heure</h3>
+    <ol id="recents">
+      <li class="t-outil" data-pole="Design" data-projet="tableau-de-bord" data-type="outil"><time>15 h 41</time>directeur-artistique, <span class="type">outils</span> : 6 lectures, 2 écritures.<span class="raison">Regroupés depuis 15 h 36.</span></li>
+      <li data-pole="Design" data-projet="tableau-de-bord" data-type="demarrage"><time>15 h 40</time>gardien-originalite, <span class="type">tâche démarrée</span> : contrôle de la piste 5.</li>
+      <li data-pole="Design" data-projet="tableau-de-bord" data-type="livrable"><time>15 h 38</time>directeur-artistique, <span class="type">livrable</span> : design/piste-4.html.</li>
+      <li data-pole="Design" data-projet="usine" data-type="lecon"><time>15 h 33</time>directeur-artistique, <span class="type">leçon écrite</span>.<span class="raison">Demander ses goûts visuels à Anthony dès le cadrage.</span></li>
+    </ol>
+    <h3>Cet après-midi</h3>
+    <ol>
+      <li class="t-validation" data-pole="Direction" data-projet="tableau-de-bord" data-type="validation"><time>15 h 20</time>directeur-general, <span class="type">validation demandée</span> : point d'étape USI-14.<span class="raison">Choix entre les pistes cartoon.</span></li>
+      <li class="t-validation" data-pole="Mise en ligne" data-projet="tableau-de-bord" data-type="validation"><time>14 h 55</time>responsable-ops, <span class="type">validation demandée</span> : PR n° 4.<span class="raison">Aperçu privé des planches.</span></li>
+      <li class="t-veto" data-pole="Design" data-projet="tableau-de-bord" data-type="veto"><time>14 h 31</time>gardien-originalite, <span class="type">renvoi</span> : piste 2, version 1.<span class="raison">Organigramme en arbre de nœuds reliés, cliché à éviter.</span></li>
+      <li class="t-blocage" data-pole="Sécurité" data-projet="tableau-de-bord" data-type="blocage"><time>14 h 10</time>responsable-conformite, <span class="type">blocage</span> : registre des traitements.<span class="raison">Un titre de PR peut contenir un nom de client ; décision de la Sécurité attendue.</span></li>
+      <li data-pole="Sécurité" data-projet="tableau-de-bord" data-type="demarrage"><time>13 h 02</time>responsable-securite, <span class="type">tâche démarrée</span> : modèle de menaces du flux.</li>
+      <li data-pole="Produit" data-projet="tableau-de-bord" data-type="livrable"><time>12 h 48</time>chef-produit, <span class="type">livrable</span> : brief.md, benchmark.md.</li>
+    </ol>
+  </div>
+  <p class="compte" id="compte" aria-live="polite">10 événements affichés.</p>
+</aside>
+</div>
+
+<section class="etats" aria-labelledby="t-etats">
+  <h2 id="t-etats">États de l'écran</h2>
+  <div class="trois">
+    <div class="case"><div class="recit-case"><h3>Aucune demande</h3></div><p>Rien n'attend votre accord. Les points d'étape et les mises en ligne arriveront dans cette case.</p></div>
+    <div class="case"><div class="recit-case"><h3>Chargement</h3></div>
+      <div class="vignettes" role="progressbar" aria-valuenow="4" aria-valuemin="0" aria-valuemax="11" aria-label="Agents chargés"><span class="ok"></span><span class="ok"></span><span class="ok"></span><span class="ok"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p>Les agents entrent en case : 4 sur 11. Les cases vides se remplissent dans l'ordre des pôles.</p></div>
+    <div class="case case-erreur"><div class="recit-case"><h3>Liaison coupée</h3></div><p>Le direct est coupé depuis 15 h 39. Les personnages montrent l'état de 15 h 39. Nouvelle tentative dans 20 s.</p><p><button class="bouton" type="button">Réessayer maintenant</button></p></div>
+  </div>
+</section>
+
+<footer class="pied">
+  <span>Planche de direction artistique, piste 4. Données fictives du 18 déc. 2026 à 15 h 42.</span>
+  <button class="bouton" type="button" id="demo">Démonstration : responsable-qualite démarre une tâche</button>
+</footer>
+</div>
+
+<dialog id="gros-plan" aria-labelledby="gp-titre">
+  <div class="gp"><div class="gp-figure" id="gp-figure"></div><div class="gp-texte" id="gp-texte"></div></div>
+</dialog>
+<p class="cache" id="annonce" aria-live="polite"></p>
+
+<script>
+const ETAT={"e-repos":"Au repos","e-travail":"Au travail","e-attente":"Attend votre accord","e-bloque":"Bloqué"};
+const DATA={
+ "directeur-general":["Direction","Point d'étape : choix entre les pistes cartoon","64 200",[["15 h 20","Validation demandée : USI-14"],["15 h 18","Lecture de da.md"],["12 h 50","Brief transmis au Design"],["11 h 02","Cadrage écrit"]]],
+ "responsable-amelioration-continue":["Direction","Index de la mémoire relu","9 100",[["11 h 05","memoire/INDEX.md relu"],["10 h 40","Passations du jour classées"]]],
+ "chef-produit":["Produit","Brief livré","96 400",[["12 h 48","brief.md écrit"],["12 h 10","benchmark.md écrit"],["11 h 20","12 pages de référence lues"]]],
+ "directeur-artistique":["Design","Deux pistes cartoon","182 400",[["15 h 41","6 lectures, 2 écritures"],["15 h 38","piste-4.html écrit"],["15 h 33","Leçon écrite"],["15 h 05","Tâche démarrée : pistes cartoon"]]],
+ "gardien-originalite":["Design","Contrôle de la piste 5","41 000",[["15 h 40","Tâche démarrée : contrôle de la piste 5"],["14 h 31","Piste 2 v1 renvoyée, 13 sur 30"]]],
+ "directeur-technique":["Ingénierie","Prêt dès le choix de la DA","7 300",[["12 h 00","Stack de référence relue"]]],
+ "responsable-securite":["Sécurité","Modèle de menaces du flux","38 600",[["15 h 30","Menace de rejeu ajoutée"],["14 h 12","Question de la conformité reçue"],["13 h 02","Tâche démarrée"]]],
+ "auditeur-code":["Sécurité","Prêt pour la première PR de code","0",[]],
+ "responsable-conformite":["Sécurité","Titres de PR : décision de la Sécurité nécessaire","12 300",[["14 h 10","Blocage déclaré"],["13 h 40","Brief §6 relu"]]],
+ "responsable-qualite":["Qualité","Rien à tester avant la PR de code","0",[]],
+ "responsable-ops":["Mise en ligne","Mise en ligne : PR n° 4","15 200",[["14 h 55","Validation demandée : PR n° 4"],["14 h 30","Aperçu local construit"]]]
+};
+const etatDe=b=>Object.keys(ETAT).find(c=>b.classList.contains(c));
+const dlg=document.getElementById("gros-plan");let source=null;
+function ouvrir(b){
+  source=b;const id=b.dataset.agent,d=DATA[id],e=etatDe(b);
+  const fig=document.getElementById("gp-figure");fig.className="gp-figure "+e;
+  fig.replaceChildren(b.querySelector("svg").cloneNode(true));
+  const act=d[3].length?"<ol>"+d[3].map(a=>"<li><time>"+a[0]+"</time>"+a[1]+"</li>").join("")+"</ol>":"<p>Aucune action aujourd'hui.</p>";
+  document.getElementById("gp-texte").innerHTML='<h2 id="gp-titre">'+id+'</h2><dl><dt>État</dt><dd>'+ETAT[e]+', '+b.querySelector(".depuis").textContent+'</dd><dt>Pôle</dt><dd>'+d[0]+'</dd><dt>Tâche</dt><dd>'+d[1]+'</dd><dt>Projet</dt><dd>tableau-de-bord</dd><dt>Tokens</dt><dd>'+d[2]+' sur ce projet aujourd\'hui</dd></dl><h3>Dernières actions</h3>'+act+'<button class="bouton" type="button" id="gp-fermer">Fermer le gros plan</button>';
+  document.getElementById("gp-fermer").onclick=()=>dlg.close();
+  b.setAttribute("aria-expanded","true");dlg.showModal();
+}
+dlg.addEventListener("close",()=>{if(source){source.setAttribute("aria-expanded","false");source.focus();source=null;}});
+document.querySelectorAll(".agent").forEach(b=>b.addEventListener("click",()=>ouvrir(b)));
+
+const fs=["f-pole","f-projet","f-type"].map(i=>document.getElementById(i));
+function filtrer(){let n=0;document.querySelectorAll(".fil li[data-type]").forEach(r=>{const ok=(!fs[0].value||r.dataset.pole===fs[0].value)&&(!fs[1].value||r.dataset.projet===fs[1].value)&&(!fs[2].value||r.dataset.type===fs[2].value);r.hidden=!ok;if(ok)n++;});
+  document.getElementById("compte").textContent=n?n+(n>1?" événements affichés.":" événement affiché."):"Aucun événement pour ces filtres. Retirez un filtre pour élargir.";}
+fs.forEach(s=>s.addEventListener("change",filtrer));
+document.getElementById("f-effacer").onclick=()=>{fs.forEach(s=>s.value="");filtrer();};
+
+const pause=document.getElementById("pause"),msg=document.getElementById("en-pause");let file=[];
+function insererFil(html){if(pause.getAttribute("aria-pressed")==="true"){file.push(html);msg.textContent="Fil en pause. "+file.length+(file.length>1?" nouveaux événements attendent.":" nouvel événement attend.");}else{document.getElementById("recents").insertAdjacentHTML("afterbegin",html);filtrer();}}
+pause.onclick=()=>{const p=pause.getAttribute("aria-pressed")!=="true";pause.setAttribute("aria-pressed",String(p));pause.textContent=p?"Reprendre le fil":"Mettre le fil en pause";
+  if(p){msg.hidden=false;msg.textContent="Fil en pause. Aucun nouvel événement pour l'instant.";}
+  else{file.forEach(h=>document.getElementById("recents").insertAdjacentHTML("afterbegin",h));file=[];msg.hidden=true;filtrer();}};
+
+document.getElementById("demo").onclick=function(){
+  const b=document.querySelector('[data-agent="responsable-qualite"]');if(b.classList.contains("e-travail"))return;
+  b.classList.replace("e-repos","e-travail");
+  b.querySelector(".etat").textContent="Au travail";b.querySelector(".depuis").textContent="depuis 15 h 44";
+  const bu=document.createElement("span");bu.className="bulle ouvre";bu.textContent="Je prépare le plan de test d'accessibilité.";b.querySelector(".figure").appendChild(bu);
+  document.getElementById("r-qua").textContent="1 agent, au travail. Changé à 15 h 44.";
+  DATA["responsable-qualite"][1]="Plan de test d'accessibilité";DATA["responsable-qualite"][3].unshift(["15 h 44","Tâche démarrée : plan de test d'accessibilité"]);
+  insererFil('<li data-pole="Qualité" data-projet="tableau-de-bord" data-type="demarrage"><time>15 h 44</time>responsable-qualite, <span class="type">tâche démarrée</span> : plan de test d\'accessibilité.</li>');
+  document.getElementById("annonce").textContent="15 h 44 : responsable-qualite passe au travail.";
+  this.disabled=true;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Piste 5, Décor de Zagreb : tableau de bord des agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Tokens de la piste 5 (propres au projet) */
+:root{
+  --plateau:#DCE6DE; --encre:#1C2B4A; --ocre:#E8B53D; --champ:#7FA6C9; --rouge:#C0392B;
+  --cellulo:#FFFFFF; --ardoise:#56627A;
+  --titre:"Grandstander","Trebuchet MS",sans-serif;
+  --texte:"Andika","Verdana",sans-serif;
+  --decalage-x:4px; --decalage-y:3px;
+}
+*{box-sizing:border-box}
+html{background:var(--plateau)}
+body{margin:0;color:var(--encre);font:400 16px/1.55 var(--texte);font-variant-numeric:tabular-nums}
+a{color:var(--encre);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px;box-shadow:0 0 0 6px var(--cellulo)}
+h1,h2,h3{margin:0;line-height:1.1}
+button,select{font:inherit;color:inherit}
+.saut{position:absolute;left:-9999px}
+.saut:focus{left:1rem;top:1rem;z-index:30;background:var(--cellulo);border:3px solid var(--encre);padding:.5rem 1rem}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.marge{max-width:1440px;margin:0 auto;padding:0 40px}
+
+/* Dessin : trait encre, aplats de couleur décalés du trait (hors registre) */
+.t{fill:none;stroke:var(--encre);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.m{fill:none}
+.ap-v{fill:var(--veste);stroke:none}
+.ap-p{fill:var(--peau);stroke:none}
+.zw{fill:#fff;stroke:var(--encre);stroke-width:2.2;stroke-linejoin:round}
+.zo{fill:var(--ocre);stroke:var(--encre);stroke-width:2.2;stroke-linejoin:round}
+.zb{fill:var(--champ);stroke:var(--encre);stroke-width:2.2;stroke-linejoin:round}
+.zr{fill:var(--rouge);stroke:var(--encre);stroke-width:3;stroke-linejoin:round}
+.zl{fill:none;stroke:var(--encre);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.zn{fill:var(--encre)}
+
+/* Personnage : une base, 4 poses, animation pose à pose (pas d'interpolation des membres) */
+.pose,.f{display:none}
+.e-repos .p-repos,.e-travail .p-travail,.e-attente .p-attente,.e-bloque .p-bloque,
+.e-travail .f-ouvert,.e-attente .f-ouvert,.e-repos .f-clos,.e-bloque .f-fache{display:inline}
+.tete,.main{transform-box:view-box;transform-origin:0 0}
+.e-repos .tete{transform:translate(48px,80px) rotate(-8deg)}
+.e-travail .tete{transform:translate(54px,78px) rotate(9deg)}
+.e-attente .tete{transform:translate(56px,76px) rotate(-5deg)}
+.e-bloque .tete{transform:translate(54px,76px) rotate(6deg)}
+.e-repos .main{transform:translate(90px,141px) rotate(45deg)}
+.e-travail .main{transform:translate(90px,99px)}
+.e-bloque .main{transform:translate(16px,141px) rotate(45deg)}
+.e-attente .main{display:none}
+.aplats{transform:translate(var(--decalage-x),var(--decalage-y));transition:transform .36s steps(3,end)}
+.recale .aplats{transform:translate(0,0)}
+
+/* En-tête */
+.entete{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-top:28px;padding-bottom:20px}
+.entete h1{font-family:var(--titre);font-weight:800;font-size:48px;letter-spacing:-.5px}
+.entete p{margin:6px 0 0;font-size:19px}
+.pour-vous{display:inline-block;background:var(--ocre);border:3px solid var(--encre);padding:8px 18px;font-size:19px;text-decoration:none;transform:rotate(-1.5deg)}
+.pour-vous:hover{background:var(--cellulo)}
+
+/* Le décor : coupe de l'usine en deux niveaux, pleine largeur */
+.decor{border-top:10px solid var(--encre);border-bottom:10px solid var(--encre);background:var(--plateau);overflow:hidden}
+.niveau{display:grid;max-width:1440px;margin:0 auto}
+.etage{grid-template-columns:2fr 7fr}
+.rdc{grid-template-columns:1fr 2fr 1fr 3fr 1fr 1fr}
+.plancher{height:10px;background:var(--encre)}
+.zone{position:relative;padding:18px 10px 18px;min-height:330px;display:flex;flex-direction:column}
+.zone::before{content:"";position:absolute;z-index:0;inset:var(--haut,22px) 8px 6px 8px;background:var(--fond-zone);transform:rotate(var(--rot,0deg))}
+.zone > *{position:relative;z-index:1}
+.zone.ocre{--fond-zone:var(--ocre)} .zone.champ{--fond-zone:var(--champ)}
+.zone h2{font-family:var(--titre);font-weight:800;font-size:32px;margin:14px 0 0 16px}
+.zone .resume{margin:0 0 0 16px;font-size:16px}
+.acteurs{display:flex;justify-content:space-around;align-items:flex-end;flex:1;gap:6px;padding-top:12px}
+
+.agent{display:flex;flex-direction:column;align-items:center;width:150px;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.agent svg{order:-1;display:block;width:120px;height:150px}
+.etiquette{display:block;width:100%;background:var(--cellulo);border:2.5px solid var(--encre);padding:4px 8px 6px;margin-top:-1px}
+.agent:hover .etiquette{transform:rotate(-1deg)}
+.nom{display:block;font-weight:700;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.etat{display:inline-block;margin-top:4px;padding:0 7px;font-size:15px;font-weight:700;border:2px solid var(--encre)}
+.e-travail .etat{background:var(--encre);color:#fff}
+.e-attente .etat{background:var(--ocre);clip-path:polygon(0 0,100% 0,100% 70%,88% 100%,0 100%)}
+.e-bloque .etat{background:var(--rouge);color:#fff;border-width:3px}
+.e-repos .etat{border-style:dotted}
+.tache{display:block;font-size:14px;line-height:1.35;margin-top:3px}
+.depuis{display:block;font-size:14px;color:var(--ardoise)}
+.agent[aria-expanded="true"] .etiquette{outline:3px solid var(--encre);outline-offset:2px}
+
+/* Le guichet : demandes en attente, pancartes */
+.guichet{padding:18px 40px 18px 24px}
+.guichet h2{font-family:var(--titre);font-weight:800;font-size:32px;margin-top:14px}
+.guichet .resume{margin:0 0 12px}
+.pancartes{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:28px;align-items:start}
+.pancarte{position:relative;background:var(--cellulo);border:3px solid var(--encre);padding:12px 16px 14px;margin-bottom:40px}
+.pancarte:nth-child(1){transform:rotate(-1deg)} .pancarte:nth-child(2){transform:rotate(1.2deg)}
+.pancarte::after{content:"";position:absolute;left:50%;top:100%;width:6px;height:40px;margin-left:-3px;background:var(--encre)}
+.pancarte .type{display:inline-block;background:var(--ocre);border:2px solid var(--encre);padding:0 8px;font-size:14px;font-weight:700}
+.pancarte h3{font-family:var(--titre);font-weight:600;font-size:22px;margin:8px 0 4px}
+.pancarte p{margin:4px 0;font-size:15px}
+.aide{margin:0;font-size:14px;color:var(--ardoise);max-width:60ch}
+
+/* Feuille d'exposition : le fil */
+.bas{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:32px;padding-top:32px;padding-bottom:40px}
+.feuille{background:var(--cellulo);border:3px solid var(--encre)}
+.feuille-tete{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;border-bottom:3px solid var(--encre)}
+.feuille-tete h2{font-family:var(--titre);font-weight:800;font-size:28px}
+.bouton{background:var(--cellulo);border:2.5px solid var(--encre);padding:4px 14px;cursor:pointer;font-weight:700}
+.bouton:hover{background:var(--ocre)}
+.bouton[aria-pressed="true"]{background:var(--encre);color:#fff}
+.filtres{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;margin:0;border:0;border-bottom:2px solid var(--encre);padding:10px 16px}
+.filtres legend{position:absolute;left:-9999px}
+.filtres label{display:grid;font-size:14px;font-weight:700}
+.filtres select{background:#fff;border:2px solid var(--encre);border-radius:0;padding:2px 6px}
+.en-pause{margin:0;padding:8px 16px;background:var(--ocre);border-bottom:2px solid var(--encre);font-weight:700}
+.en-pause[hidden]{display:none}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+caption{text-align:left;padding:8px 16px 4px;font-size:14px;color:var(--ardoise)}
+thead th{text-align:left;font-size:14px;padding:6px 10px;border-bottom:2.5px solid var(--encre);border-top:2px solid var(--encre)}
+td{padding:6px 10px;vertical-align:top;border-bottom:1px solid var(--champ)}
+td:first-child,thead th:first-child{background:var(--ocre);font-weight:700;white-space:nowrap;border-right:2.5px solid var(--encre);padding-left:16px}
+td:nth-child(2){border-right:1px solid var(--champ)}
+tr[hidden]{display:none}
+.groupe th{text-align:left;font-size:14px;font-weight:700;padding:12px 16px 4px;color:var(--ardoise);border-bottom:2px solid var(--encre)}
+.type-l{font-weight:700}
+.r-outil td{color:var(--ardoise);font-size:14px}
+.r-outil td:first-child{color:var(--encre)}
+.r-fort td:nth-child(3){box-shadow:inset 6px 0 0 var(--rouge)}
+.compte{margin:0;padding:8px 16px 12px;font-size:14px;color:var(--ardoise)}
+
+.etats h2{font-family:var(--titre);font-weight:800;font-size:28px;margin-bottom:12px}
+.cas{background:var(--cellulo);border:3px solid var(--encre);padding:12px 16px;margin-bottom:18px}
+.cas:nth-of-type(2){transform:rotate(.6deg)}
+.cas h3{font-family:var(--titre);font-weight:600;font-size:20px;margin-bottom:4px}
+.cas p{margin:4px 0;font-size:15px}
+.morceaux{display:flex;gap:5px;margin:8px 0}
+.morceaux span{flex:1;height:28px;border:2px dotted var(--encre)}
+.morceaux span.ok{border-style:solid;background:var(--champ)}
+.cas-erreur{border-color:var(--rouge);box-shadow:6px 5px 0 var(--rouge)}
+
+/* Carton (détail d'un agent), comme un intertitre de film */
+dialog{border:0;padding:0;width:min(780px,92vw);background:var(--encre);color:#fff}
+dialog::backdrop{background:rgba(220,230,222,.85)}
+.carton{display:grid;grid-template-columns:230px 1fr}
+.carton-figure{background:var(--plateau);display:flex;align-items:flex-end;justify-content:center;padding:20px 10px 10px}
+.carton-figure svg{width:184px;height:230px}
+.carton-texte{padding:20px 24px}
+.carton-texte h2{font-family:var(--titre);font-weight:800;font-size:30px}
+.carton-texte dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:12px 0}
+.carton-texte dt{font-weight:700}
+.carton-texte dd{margin:0}
+.carton-texte h3{font-size:18px}
+.carton-texte ol{list-style:none;margin:4px 0 16px;padding:0}
+.carton-texte li{border-bottom:1px solid var(--champ);padding:3px 0}
+.carton-texte time{font-weight:700;margin-right:8px}
+.carton-texte .bouton{background:#fff;color:var(--encre)}
+dialog :focus-visible{outline-color:#fff;box-shadow:none}
+
+.pied{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding-bottom:40px;font-size:14px;color:var(--ardoise)}
+
+@media (max-width:1100px){.bas{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .marge{padding:0 16px}
+  .entete{flex-direction:column;align-items:flex-start}
+  .etage,.rdc{grid-template-columns:1fr}
+  .acteurs{flex-wrap:wrap}
+  .pancartes{grid-template-columns:1fr}
+  .carton{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="saut" href="#decor">Aller au décor des agents</a>
+
+<!-- Bibliothèque de dessin : 4 poses du corps, 4 décors de pose, 11 têtes, 3 visages, 11 objets -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <!-- Corps (sans couleur : utilisés deux fois, une fois en aplat décalé, une fois en trait) -->
+  <g id="z-c-repos">
+    <path d="M40 80h16l6 36H36z"/>
+    <path class="m" d="M54 114l24 2v28M46 116l24 4 2 24"/>
+    <path class="m" style="stroke-width:4" d="M76 144h8M70 144h8"/>
+    <path class="m" d="M42 86l12 18 18 8"/><circle cx="73" cy="112" r="3.5"/>
+    <path class="m" d="M54 86l14 12"/><circle cx="69" cy="99" r="3.5"/>
+  </g>
+  <g id="z-c-travail">
+    <path d="M44 78l18-2 8 36H42z"/>
+    <path class="m" d="M48 112l-4 32M62 112l4 32"/>
+    <path class="m" style="stroke-width:4" d="M38 144h7M65 144h7"/>
+    <path class="m" d="M58 84l26 10"/><circle cx="86" cy="95" r="3.5"/>
+    <path class="m" d="M62 90l26 8"/><circle cx="90" cy="99" r="3.5"/>
+  </g>
+  <g id="z-c-attente">
+    <path d="M48 76h16l6 36H42z"/>
+    <path class="m" d="M50 112l1 30M62 112l1 30"/>
+    <path class="m" style="stroke-width:4" d="M49 144h5M61 144h5"/>
+    <path class="m" d="M49 82l-9 24"/><circle cx="40" cy="108" r="3.5"/>
+    <path class="m" d="M64 82l29-21"/><circle cx="95" cy="61" r="3.5"/>
+  </g>
+  <g id="z-c-bloque">
+    <path d="M48 76h16l6 36H42z"/>
+    <path class="m" d="M50 112l-1 32M62 112l1 32"/>
+    <path class="m" style="stroke-width:4" d="M43 144h7M62 144h7"/>
+    <path class="m" d="M48 82l-6 28M64 82l6 28"/><circle cx="42" cy="111" r="3.5"/><circle cx="70" cy="111" r="3.5"/>
+  </g>
+  <!-- Décors de pose : caisse et tasse, pupitre, pancarte à case vide, mur et gribouillis -->
+  <g id="z-d-repos"><path class="zo" d="M28 116h40v30H28z"/><path class="zl" d="M28 116l40 30M28 131h40"/><path class="zw" d="M66 88h10l-1 10h-8z"/></g>
+  <g id="z-d-travail"><path class="zw" d="M84 104h32v42H84z"/><path class="zb" d="M80 98h40v6H80z"/></g>
+  <g id="z-d-attente"><path class="zl" style="stroke-width:3" d="M96 66V34"/><path class="zw" d="M82 8h34v26H82z"/><path class="zl" d="M93 15h12v12H93z"/></g>
+  <g id="z-d-bloque"><path class="zr" d="M90 26h28v120H90z"/><path style="fill:none;stroke:#fff;stroke-width:1.6" d="M90 46h28M90 66h28M90 86h28M90 106h28M90 126h28M104 26v20M97 46v20M111 66v20M104 86v20M97 106v20M111 126v20"/><path class="zl" d="M30 12c4-9 10 5 14-2s8-8 12 0 8 6 12-2 6-4 8 2"/></g>
+
+  <!-- Têtes par rôle (repère : le cou). La forme de la tête est la signature du rôle. -->
+  <path id="z-h-dg" d="M-16-2V-56H18V-2z"/>
+  <path id="z-h-ac" d="M-22-29l11-23h22l11 23-11 25h-22z"/>
+  <path id="z-h-cp" d="M-4-55q13-1 14 13 15 14 7 36-17 7-34 0-8-22 7-36-1-12 6-13z"/>
+  <path id="z-h-da" d="M-25-54h50q-3 28-25 51-22-23-25-51z"/>
+  <path id="z-h-go" d="M0-58c21 0 20 55 0 55s-21-55 0-55z"/>
+  <path id="z-h-dt" d="M-22-48h44v44h-44zM-27-48h54"/>
+  <path id="z-h-rs" d="M-21-55h42v25q0 20-21 28-21-8-21-28z"/>
+  <path id="z-h-au" d="M0-60l22 29L0-2l-22-29z"/>
+  <path id="z-h-rc" d="M-22-4v-26q0-27 22-27t22 27v26z"/>
+  <path id="z-h-rq" d="M-28-42q0-6 6-6h44q6 0 6 6v32q0 6-6 6h-44q-6 0-6-6z"/>
+  <path id="z-h-ro" d="M-12-56h24l13 52h-50z"/>
+
+  <!-- Visages (repère : le cou) -->
+  <g id="z-f-ouvert"><circle class="zw" cx="-5" cy="-32" r="4.5"/><circle class="zw" cx="7" cy="-32" r="4.5"/><circle class="zn" cx="-4" cy="-32" r="1.8"/><circle class="zn" cx="8" cy="-32" r="1.8"/><path class="zl" d="M2-28q16 2 4 12"/><path class="zl" d="M-6-12q5 3 10 0"/></g>
+  <g id="z-f-clos"><path class="zl" d="M-9-32q4 3 8 0M3-32q4 3 8 0"/><path class="zl" d="M2-28q16 2 4 12"/><path class="zl" d="M-6-12q5 4 10 0"/></g>
+  <g id="z-f-fache"><circle class="zw" cx="-5" cy="-32" r="4.5"/><circle class="zw" cx="7" cy="-32" r="4.5"/><circle class="zn" cx="-4" cy="-31" r="1.8"/><circle class="zn" cx="8" cy="-31" r="1.8"/><path class="zl" d="M-11-41l8 4M13-41l-8 4"/><path class="zl" d="M2-28q16 2 4 12"/><path class="zl" d="M-6-9q5-4 10 0"/></g>
+
+  <!-- Objets par rôle (repère : la main) -->
+  <g id="z-o-dg"><path class="zo" d="M-2-4l18-9v24L-2 4z"/></g>
+  <g id="z-o-ac"><path class="zo" d="M-6 0h12l-3 12h-6z"/><path class="zl" style="stroke-width:2.4" d="M5 2l12-12"/></g>
+  <g id="z-o-cp"><path class="zw" d="M-6 4l22-18 4 5-22 18z"/></g>
+  <g id="z-o-da"><path class="zl" style="stroke-width:4" d="M0 0l15-17"/><path class="zo" d="M14-16l6-6 3 3-6 6z"/></g>
+  <g id="z-o-go"><path class="zl" style="stroke-width:4" d="M0 0l6-7"/><circle class="zw" cx="12" cy="-13" r="8"/></g>
+  <g id="z-o-dt"><path class="zl" style="stroke-width:5" d="M-2 2l13-13"/><path class="zb" d="M9-20a7 7 0 1 0 10 9l-5-1-2-3z"/></g>
+  <g id="z-o-rs"><circle class="zo" cx="4" cy="-16" r="6"/><path class="zl" style="stroke-width:3" d="M4-10v22M4 6h5M4 11h5"/></g>
+  <g id="z-o-au"><path class="zl" style="stroke-width:3" d="M0 0v-10"/><circle class="zb" cx="0" cy="-13" r="4"/><path class="zo" d="M-8 0h16v6H-8z"/></g>
+  <g id="z-o-rc"><path class="zb" d="M-6-18h18v22H-6z"/><path class="zw" d="M-2-14h10v5H-2z"/></g>
+  <g id="z-o-rq"><path class="zo" d="M-2-4h28v8H-2z"/><path class="zw" d="M9-2h8v4H9z"/></g>
+  <g id="z-o-ro"><path class="zl" style="stroke-width:3" d="M0 6v-34"/><path class="zo" d="M0-28h18v11H0z"/></g>
+</defs>
+</svg>
+
+<header class="marge entete">
+  <div>
+    <h1>L'usine, plan large</h1>
+    <p>15 h 42. 3 agents au travail, 1 bloqué, 2 attendent votre accord, 5 au repos.</p>
+  </div>
+  <a class="pour-vous" href="#guichet">2 demandes attendent votre accord</a>
+</header>
+
+<main>
+<div class="decor" id="decor" tabindex="-1">
+  <div class="niveau etage">
+    <section class="zone ocre" style="--haut:14px;--rot:-1.2deg" aria-labelledby="t-dir">
+      <h2 id="t-dir">Direction</h2><p class="resume">1 attend votre accord, 1 au repos.</p>
+      <div class="acteurs">
+        <button type="button" class="agent e-attente" data-agent="directeur-general" aria-haspopup="dialog">
+          <span class="etiquette"><span class="nom">directeur-general</span><span class="etat">Attend votre accord</span><span class="tache">Point d'étape USI-14</span><span class="depuis">depuis 15 h 20</span></span>
+          <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false" style="--veste:#1C2B4A;--peau:#FFFFFF">
+            <use class="pose p-repos" href="#z-d-repos"/><use class="pose p-travail" href="#z-d-travail"/><use class="pose p-attente" href="#z-d-attente"/><use class="pose p-bloque" href="#z-d-bloque"/>
+            <g class="aplats"><use class="pose p-repos ap-v" href="#z-c-repos"/><use class="pose p-travail ap-v" href="#z-c-travail"/><use class="pose p-attente ap-v" href="#z-c-attente"/><use class="pose p-bloque ap-v" href="#z-c-bloque"/><g class="tete"><use class="ap-p" href="#z-h-dg"/></g></g>
+            <g class="t"><use class="pose p-repos" href="#z-c-repos"/><use class="pose p-travail" href="#z-c-travail"/><use class="pose p-attente" href="#z-c-attente"/><use class="pose p-bloque" href="#z-c-bloque"/><g class="tete"><use href="#z-h-dg"/><use class="f f-ouvert" href="#z-f-ouvert"/><use class="f f-clos" href="#z-f-clos"/><use class="f f-fache" href="#z-f-fache"/></g><g class="main"><use href="#z-o-dg"/></g></g>
+          </svg>
+        </button>
+        <button type="button" class="agent e-repos" data-agent="responsable-amelioration-continue" aria-haspopup="dialog">
+          <span class="etiquette"><span class="nom">responsable-<wbr>amelioration-<wbr>continue</span><span class="etat">Au repos</span><span class="tache">Index de la mémoire relu</span><span class="depuis">à 11 h 05</span></span>
+          <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false" style="--veste:#1C2B4A;--peau:#7FA6C9">
+            <use class="pose p-repos" href="#z-d-repos"/><use class="pose p-travail" href="#z-d-travail"/><use class="pose p-attente" href="#z-d-attente"/><use class="pose p-bloque" href="#z-d-bloque"/>
+            <g class="aplats"><use class="pose p-repos ap-v" href="#z-c-repos"/><use class="pose p-travail ap-v" href="#z-c-travail"/><use class="pose p-attente ap-v" href="#z-c-attente"/><use class="pose p-bloque ap-v" href="#z-c-bloque"/><g class="tete"><use class="ap-p" href="#z-h-ac"/></g></g>
+            <g class="t"><use class="pose p-repos" href="#z-c-repos"/><use class="pose p-travail" href="#z-c-travail"/><use class="pose p-attente" href="#z-c-attente"/><use class="pose p-bloque" href="#z-c-bloque"/><g class="tete"><use href="#z-h-ac"/><use class="f f-ouvert" href="#z-f-ouvert"/><use class="f f-clos" href="#z-f-clos"/><use class="f f-fache" href="#z-f-fache"/></g><g class="main"><use href="#z-o-ac"/></g></g>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="guichet" id="guichet" tabindex="-1" aria-labelledby="t-gui">
+      <h2 id="t-gui">Attend votre accord</h2>
+      <p class="resume">2 demandes. La plus ancienne attend depuis 47 min.</p>
+      <div class="pancartes">
+        <article class="pancarte">
+          <span class="type">Point d'étape</span>
+          <h3>Choix entre les pistes cartoon</h3>
+          <p>Projet tableau-de-bord. Demandé par directeur-general le 18 déc. à 15 h 20, en attente depuis 22 min.</p>
+          <p><a href="#">Lire le point d'étape USI-14</a></p>
+        </article>
+        <article class="pancarte">
+          <span class="type">Mise en ligne</span>
+          <h3>Aperçu privé des planches</h3>
+          <p>Projet tableau-de-bord. Demandé par responsable-ops le 18 déc. à 14 h 55, en attente depuis 47 min.</p>
+          <p><a href="#">Ouvrir la PR n° 4</a></p>
+        </article>
+      </div>
+      <p class="aide">Votre accord se donne dans la PR ou par écrit. La pancarte tombe dès qu'il est reçu, et l'agent qui la tenait repasse au repos.</p>
+    </section>
+  </div>
+
+  <div class="plancher"></div>
+
+  <div class="niveau rdc">
+    <section class="zone champ" style="--haut:30px;--rot:1deg" aria-labelledby="t-pro">
+      <h2 id="t-pro">Produit</h2><p class="resume">1 au repos.</p>
+      <div class="acteurs">
+        <button type="button" class="agent e-repos" data-agent="chef-produit" aria-haspopup="dialog">
+          <span class="etiquette"><span class="nom">chef-produit</span><span class="etat">Au repos</span><span class="tache">Brief livré</span><span class="depuis">à 12 h 48</span></span>
+          <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false" style="--veste:#E8B53D;--peau:#FFFFFF">
+            <use class="pose p-repos" href="#z-d-repos"/><use class="pose p-travail" href="#z-d-travail"/><use class="pose p-attente" href="#z-d-attente"/><use class="pose p-bloque" href="#z-d-bloque"/>
+            <g class="aplats"><use class="pose p-repos ap-v" href="#z-c-repos"/><use class="pose p-travail ap-v" href="#z-c-travail"/><use class="pose p-attente ap-v" href="#z-c-attente"/><use class="pose p-bloque ap-v" href="#z-c-bloque"/><g class="tete"><use class="ap-p" href="#z-h-cp"/></g></g>
+            <g class="t"><use class="pose p-repos" href="#z-c-repos"/><use class="pose p-travail" href="#z-c-travail"/><use class="pose p-attente" href="#z-c-attente"/><use class="pose p-bloque" href="#z-c-bloque"/><g class="tete"><use href="#z-h-cp"/><use class="f f-ouvert" href="#z-f-ouvert"/><use class="f f-clos" href="#z-f-clos"/><use class="f f-fache" href="#z-f-fache"/></g><g class="main"><use href="#z-o-cp"/></g></g>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="zone ocre" style="--haut:12px;--rot:-.8deg" aria-labelledby="t-des">
+      <h2 id="t-des">Design</h2><p class="resume">2 au travail.</p>
+      <div class="acteurs">
+        <button type="button" class="agent e-travail" data-agent="directeur-artistique" aria-haspopup="dialog">
+          <span class="etiquette"><span class="nom">directeur-artistique</span><span class="etat">Au travail</span><span class="tache">Deux pistes cartoon</span><span class="depuis">depuis 15 h 05</span></span>
+          <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false" style="--veste:#7FA6C9;--peau:#E8B53D">
+            <use class="pose p-repos" href="#z-d-repos"/><use class="pose p-travail" href="#z-d-travail"/><use class="pose p-attente" href="#z-d-attente"/><use class="pose p-bloque" href="#z-d-bloque"/>
+            <g class="aplats"><use class="pose p-repos ap-v" href="#z-c-repos"/><use class="pose p-travail ap-v" href="#z-c-travail"/><use class="pose p-attente ap-v" href="#z-c-attente"/><use class="pose p-bloque ap-v" href="#z-c-bloque"/><g class="tete"><use class="ap-p" href="#z-h-da"/></g></g>
+            <g class="t"><use class="pose p-repos" href="#z-c-repos"/><use class="pose p-travail" href="#z-c-travail"/><use class="pose p-attente" href="#z-c-attente"/><use class="pose p-bloque" href="#z-c-bloque"/><g class="tete"><use href="#z-h-da"/><use class="f f-ouvert" href="#z-f-ouvert"/><use class="f f-clos" href="#z-f-clos"/><use class="f f-fache" href="#z-f-fache"/></g><g class="main"><use href="#z-o-da"/></g></g>
+          </svg>
+        </button>
+        <button type="button" class="agent e-travail" data-agent="gardien-originalite" aria-haspopup="dialog">
+          <span class="etiquette"><span class="nom">gardien-originalite</span><span class="etat">Au travail</span><span class="tache">Contrôle de la piste 5</span><span class="depuis">depuis 15 h 40</span></span>
+          <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false" style="--veste:#7FA6C9;--peau:#FFFFFF">
+            <use class="pose p-repos" href="#z-d-repos"/><use class="pose p-travail" href="#z-d-travail"/><use class="pose p-attente" href="#z-d-attente"/><use class="pose p-bloque" href="#z-d-bloque"/>
+            <g class="aplats"><use class="pose p-repos ap-v" href="#z-c-repos"/><use class="pose p-travail ap-v" href="#z-c-travail"/><use class="pose p-attente ap-v" href="#z-c-attente"/><use class="pose p-bloque ap-v" href="#z-c-bloque"/><g class="tete"><use class="ap-p" href="#z-h-go"/></g></g>
+            <g class="t"><use class="pose p-repos" href="#z-c-repos"/><use class="pose p-travail" href="#z-c-travail"/><use class="pose p-attente" href="#z-c-attente"/><use class="pose p-bloque" href="#z-c-bloque"/><g class="tete"><use href="#z-h-go"/><use class="f f-ouvert" href="#z-f-ouvert"/><use class="f f-clos" href="#z-f-clos"/><use class="f f-fache" href="#z-f-fache"/></g><g class="main"><use href="#z-o-go"/></g></g>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="zone champ" style="--haut:36px;--rot:1.4deg" aria-labelledby="t-ing">
+      <h2 id="t-ing">Ingénierie</h2><p class="resume">1 au repos.</p>
+      <div class="acteurs">
+        <button type="button" class="agent e-repos" data-agent="directeur-technique" aria-haspopup="dialog">
+          <span class="etiquette"><span class="nom">directeur-technique</span><span class="etat">Au repos</span><span class="tache">Prêt dès le choix de la DA</span><span class="depuis">depuis 12 h 00</span></span>
+          <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false" style="--veste:#E8B53D;--peau:#FFFFFF">
+            <use class="pose p-repos" href="#z-d-repos"/><use class="pose p-travail" href="#z-d-travail"/><use class="pose p-attente" href="#z-d-attente"/><use class="pose p-bloque" href="#z-d-bloque"/>
+            <g class="aplats"><use class="pose p-repos ap-v" href="#z-c-repos"/><use class="pose p-travail ap-v" href="#z-c-travail"/><use class="pose p-attente ap-v" href="#z-c-attente"/><use class="pose p-bloque ap-v" href="#z-c-bloque"/><g class="tete"><use class="ap-p" href="#z-h-dt"/></g></g>
+            <g class="t"><use class="pose p-repos" href="#z-c-repos"/><use class="pose p-travail" href="#z-c-travail"/><use class="pose p-attente" href="#z-c-attente"/><use class="pose p-bloque" href="#z-c-bloque"/><g class="tete"><use href="#z-h-dt"/><use class="f f-ouvert" href="#z-f-ouvert"/><use class="f f-clos" href="#z-f-clos"/><use class="f f-fache" href="#z-f-fache"/></g><g class="main"><use href="#z-o-dt"/></g></g>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="zone ocre" style="--haut:20px;--rot:-.6deg" aria-labelledby="t-sec">
+      <h2 id="t-sec">Sécurité</h2><p class="resume">1 au travail, 1 bloqué, 1 au repos.</p>
+      <div class="acteurs">
+        <button type="button" class="agent e-travail" data-agent="responsable-securite" aria-haspopup="dialog">
+          <span class="etiquette"><span class="nom">responsable-securite</span><span class="etat">Au travail</span><span class="tache">Modèle de menaces du flux</span><span class="depuis">depuis 13 h 02</span></span>
+          <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false" style="--veste:#FFFFFF;--peau:#7FA6C9">
+            <use class="pose p-repos" href="#z-d-repos"/><use class="pose p-travail" href="#z-d-travail"/><use class="pose p-attente" href="#z-d-attente"/><use class="pose p-bloque" href="#z-d-bloque"/>
+            <g class="aplats"><use class="pose p-repos ap-v" href="#z-c-repos"/><use class="pose p-travail ap-v" href="#z-c-travail"/><use class="pose p-attente ap-v" href="#z-c-attente"/><use class="pose p-bloque ap-v" href="#z-c-bloque"/><g class="tete"><use class="ap-p" href="#z-h-rs"/></g></g>
+            <g class="t"><use class="pose p-repos" href="#z-c-repos"/><use class="pose p-travail" href="#z-c-travail"/><use class="pose p-attente" href="#z-c-attente"/><use class="pose p-bloque" href="#z-c-bloque"/><g class="tete"><use href="#z-h-rs"/><use class="f f-ouvert" href="#z-f-ouvert"/><use class="f f-clos" href="#z-f-clos"/><use class="f f-fache" href="#z-f-fache"/></g><g class="main"><use href="#z-o-rs"/></g></g>
+          </svg>
+        </button>
+        <button type="button" class="agent e-repos" data-agent="auditeur-code" aria-haspopup="dialog">
+          <span class="etiquette"><span class="nom">auditeur-code</span><span class="etat">Au repos</span><span class="tache">Prêt pour la première PR de code</span></span>
+          <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false" style="--veste:#FFFFFF;--peau:#E8B53D">
+            <use class="pose p-repos" href="#z-d-repos"/><use class="pose p-travail" href="#z-d-travail"/><use class="pose p-attente" href="#z-d-attente"/><use class="pose p-bloque" href="#z-d-bloque"/>
+            <g class="aplats"><use class="pose p-repos ap-v" href="#z-c-repos"/><use class="pose p-travail ap-v" href="#z-c-travail"/><use class="pose p-attente ap-v" href="#z-c-attente"/><use class="pose p-bloque ap-v" href="#z-c-bloque"/><g class="tete"><use class="ap-p" href="#z-h-au"/></g></g>
+            <g class="t"><use class="pose p-repos" href="#z-c-repos"/><use class="pose p-travail" href="#z-c-travail"/><use class="pose p-attente" href="#z-c-attente"/><use class="pose p-bloque" href="#z-c-bloque"/><g class="tete"><use href="#z-h-au"/><use class="f f-ouvert" href="#z-f-ouvert"/><use class="f f-clos" href="#z-f-clos"/><use class="f f-fache" href="#z-f-fache"/></g><g class="main"><use href="#z-o-au"/></g></g>
+          </svg>
+        </button>
+        <button type="button" class="agent e-bloque" data-agent="responsable-conformite" aria-haspopup="dialog">
+          <span class="etiquette"><span class="nom">responsable-conformite</span><span class="etat">Bloqué</span><span class="tache">Un titre de PR peut contenir un nom de client : décision de la Sécurité nécessaire</span><span class="depuis">depuis 14 h 10</span></span>
+          <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false" style="--veste:#FFFFFF;--peau:#FFFFFF">
+            <use class="pose p-repos" href="#z-d-repos"/><use class="pose p-travail" href="#z-d-travail"/><use class="pose p-attente" href="#z-d-attente"/><use class="pose p-bloque" href="#z-d-bloque"/>
+            <g class="aplats"><use class="pose p-repos ap-v" href="#z-c-repos"/><use class="pose p-travail ap-v" href="#z-c-travail"/><use class="pose p-attente ap-v" href="#z-c-attente"/><use class="pose p-bloque ap-v" href="#z-c-bloque"/><g class="tete"><use class="ap-p" href="#z-h-rc"/></g></g>
+            <g class="t"><use class="pose p-repos" href="#z-c-repos"/><use class="pose p-travail" href="#z-c-travail"/><use class="pose p-attente" href="#z-c-attente"/><use class="pose p-bloque" href="#z-c-bloque"/><g class="tete"><use href="#z-h-rc"/><use class="f f-ouvert" href="#z-f-ouvert"/><use class="f f-clos" href="#z-f-clos"/><use class="f f-fache" href="#z-f-fache"/></g><g class="main"><use href="#z-o-rc"/></g></g>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="zone champ" style="--haut:26px;--rot:.9deg" aria-labelledby="t-qua">
+      <h2 id="t-qua">Qualité</h2><p class="resume" id="r-qua">1 au repos.</p>
+      <div class="acteurs">
+        <button type="button" class="agent e-repos" data-agent="responsable-qualite" aria-haspopup="dialog">
+          <span class="etiquette"><span class="nom">responsable-qualite</span><span class="etat">Au repos</span><span class="tache">Rien à tester avant la PR de code</span></span>
+          <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false" style="--veste:#E8B53D;--peau:#FFFFFF">
+            <use class="pose p-repos" href="#z-d-repos"/><use class="pose p-travail" href="#z-d-travail"/><use class="pose p-attente" href="#z-d-attente"/><use class="pose p-bloque" href="#z-d-bloque"/>
+            <g class="aplats"><use class="pose p-repos ap-v" href="#z-c-repos"/><use class="pose p-travail ap-v" href="#z-c-travail"/><use class="pose p-attente ap-v" href="#z-c-attente"/><use class="pose p-bloque ap-v" href="#z-c-bloque"/><g class="tete"><use class="ap-p" href="#z-h-rq"/></g></g>
+            <g class="t"><use class="pose p-repos" href="#z-c-repos"/><use class="pose p-travail" href="#z-c-travail"/><use class="pose p-attente" href="#z-c-attente"/><use class="pose p-bloque" href="#z-c-bloque"/><g class="tete"><use href="#z-h-rq"/><use class="f f-ouvert" href="#z-f-ouvert"/><use class="f f-clos" href="#z-f-clos"/><use class="f f-fache" href="#z-f-fache"/></g><g class="main"><use href="#z-o-rq"/></g></g>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="zone ocre" style="--haut:16px;--rot:-1.3deg" aria-labelledby="t-mel">
+      <h2 id="t-mel">Mise en ligne</h2><p class="resume">1 attend votre accord.</p>
+      <div class="acteurs">
+        <button type="button" class="agent e-attente" data-agent="responsable-ops" aria-haspopup="dialog">
+          <span class="etiquette"><span class="nom">responsable-ops</span><span class="etat">Attend votre accord</span><span class="tache">PR n° 4</span><span class="depuis">depuis 14 h 55</span></span>
+          <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false" style="--veste:#7FA6C9;--peau:#E8B53D">
+            <use class="pose p-repos" href="#z-d-repos"/><use class="pose p-travail" href="#z-d-travail"/><use class="pose p-attente" href="#z-d-attente"/><use class="pose p-bloque" href="#z-d-bloque"/>
+            <g class="aplats"><use class="pose p-repos ap-v" href="#z-c-repos"/><use class="pose p-travail ap-v" href="#z-c-travail"/><use class="pose p-attente ap-v" href="#z-c-attente"/><use class="pose p-bloque ap-v" href="#z-c-bloque"/><g class="tete"><use class="ap-p" href="#z-h-ro"/></g></g>
+            <g class="t"><use class="pose p-repos" href="#z-c-repos"/><use class="pose p-travail" href="#z-c-travail"/><use class="pose p-attente" href="#z-c-attente"/><use class="pose p-bloque" href="#z-c-bloque"/><g class="tete"><use href="#z-h-ro"/><use class="f f-ouvert" href="#z-f-ouvert"/><use class="f f-clos" href="#z-f-clos"/><use class="f f-fache" href="#z-f-fache"/></g><g class="main"><use href="#z-o-ro"/></g></g>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="marge bas">
+  <section class="feuille" aria-labelledby="t-feu">
+    <div class="feuille-tete"><h2 id="t-feu">Feuille d'exposition</h2><button class="bouton" type="button" id="pause" aria-pressed="false">Mettre la feuille en pause</button></div>
+    <fieldset class="filtres">
+      <legend>Filtrer la feuille</legend>
+      <label>Pôle<select id="f-pole"><option value="">Tous</option><option>Direction</option><option>Produit</option><option>Design</option><option>Ingénierie</option><option>Sécurité</option><option>Qualité</option><option>Mise en ligne</option></select></label>
+      <label>Projet<select id="f-projet"><option value="">Tous</option><option>tableau-de-bord</option><option>usine</option></select></label>
+      <label>Type<select id="f-type"><option value="">Tous</option><option value="demarrage">Tâche démarrée</option><option value="outil">Outils</option><option value="livrable">Livrable</option><option value="veto">Veto ou renvoi</option><option value="blocage">Blocage</option><option value="lecon">Leçon ou procédure</option><option value="validation">Validation demandée</option></select></label>
+      <button class="bouton" type="button" id="f-effacer">Effacer les filtres</button>
+    </fieldset>
+    <p class="en-pause" id="en-pause" hidden aria-live="polite"></p>
+    <table role="log" aria-label="Feuille d'exposition">
+      <caption>Une ligne par action, dans l'ordre du tournage : heure, agent, action, raison. Les appels d'outils sont regroupés.</caption>
+      <thead><tr><th scope="col">Heure</th><th scope="col">Agent</th><th scope="col">Action</th><th scope="col">Raison</th></tr></thead>
+      <tbody id="recents">
+        <tr class="groupe"><th colspan="4" scope="rowgroup">Dernier quart d'heure</th></tr>
+        <tr class="r-outil" data-pole="Design" data-projet="tableau-de-bord" data-type="outil"><td>15 h 41</td><td>directeur-artistique</td><td><span class="type-l">Outils</span> 6 lectures, 2 écritures</td><td>regroupés depuis 15 h 36</td></tr>
+        <tr data-pole="Design" data-projet="tableau-de-bord" data-type="demarrage"><td>15 h 40</td><td>gardien-originalite</td><td><span class="type-l">Tâche démarrée</span> contrôle de la piste 5</td><td></td></tr>
+        <tr data-pole="Design" data-projet="tableau-de-bord" data-type="livrable"><td>15 h 38</td><td>directeur-artistique</td><td><span class="type-l">Livrable</span> design/piste-5.html</td><td></td></tr>
+        <tr data-pole="Design" data-projet="usine" data-type="lecon"><td>15 h 33</td><td>directeur-artistique</td><td><span class="type-l">Leçon écrite</span></td><td>Demander ses goûts visuels à Anthony dès le cadrage.</td></tr>
+      </tbody>
+      <tbody>
+        <tr class="groupe"><th colspan="4" scope="rowgroup">Cet après-midi</th></tr>
+        <tr data-pole="Direction" data-projet="tableau-de-bord" data-type="validation"><td>15 h 20</td><td>directeur-general</td><td><span class="type-l">Validation demandée</span> point d'étape USI-14</td><td>Choix entre les pistes cartoon.</td></tr>
+        <tr data-pole="Mise en ligne" data-projet="tableau-de-bord" data-type="validation"><td>14 h 55</td><td>responsable-ops</td><td><span class="type-l">Validation demandée</span> PR n° 4</td><td>Aperçu privé des planches.</td></tr>
+        <tr class="r-fort" data-pole="Design" data-projet="tableau-de-bord" data-type="veto"><td>14 h 31</td><td>gardien-originalite</td><td><span class="type-l">Renvoi</span> piste 2, version 1</td><td>Organigramme en arbre de nœuds reliés, cliché à éviter.</td></tr>
+        <tr class="r-fort" data-pole="Sécurité" data-projet="tableau-de-bord" data-type="blocage"><td>14 h 10</td><td>responsable-conformite</td><td><span class="type-l">Blocage</span> registre des traitements</td><td>Un titre de PR peut contenir un nom de client ; décision de la Sécurité attendue.</td></tr>
+        <tr data-pole="Sécurité" data-projet="tableau-de-bord" data-type="demarrage"><td>13 h 02</td><td>responsable-securite</td><td><span class="type-l">Tâche démarrée</span> modèle de menaces du flux</td><td></td></tr>
+        <tr data-pole="Produit" data-projet="tableau-de-bord" data-type="livrable"><td>12 h 48</td><td>chef-produit</td><td><span class="type-l">Livrable</span> brief.md, benchmark.md</td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="compte" id="compte" aria-live="polite">10 actions affichées.</p>
+  </section>
+
+  <section class="etats" aria-labelledby="t-etats">
+    <h2 id="t-etats">États de l'écran</h2>
+    <div class="cas"><h3>Aucune demande</h3><p>Le guichet est vide : rien n'attend votre accord. Les points d'étape et les mises en ligne y seront affichés sur une pancarte.</p></div>
+    <div class="cas"><h3>Montage du décor</h3>
+      <div class="morceaux" role="progressbar" aria-valuenow="4" aria-valuemin="0" aria-valuemax="11" aria-label="Personnages chargés"><span class="ok"></span><span class="ok"></span><span class="ok"></span><span class="ok"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p>4 personnages sur 11 en place. Les autres arrivent pôle par pôle.</p></div>
+    <div class="cas cas-erreur"><h3>Liaison coupée</h3><p>Le direct est coupé depuis 15 h 39. Le décor montre l'état de 15 h 39. Nouvelle tentative dans 20 s.</p><p><button class="bouton" type="button">Réessayer maintenant</button></p></div>
+  </section>
+</div>
+</main>
+
+<footer class="marge pied">
+  <span>Planche de direction artistique, piste 5. Données fictives du 18 déc. 2026 à 15 h 42.</span>
+  <button class="bouton" type="button" id="demo">Démonstration : responsable-qualite démarre une tâche</button>
+</footer>
+
+<dialog id="carton" aria-labelledby="ca-titre">
+  <div class="carton"><div class="carton-figure" id="ca-figure"></div><div class="carton-texte" id="ca-texte"></div></div>
+</dialog>
+<p class="cache" id="annonce" aria-live="polite"></p>
+
+<script>
+const ETAT={"e-repos":"Au repos","e-travail":"Au travail","e-attente":"Attend votre accord","e-bloque":"Bloqué"};
+const DATA={
+ "directeur-general":["Direction","Point d'étape : choix entre les pistes cartoon","64 200",[["15 h 20","Validation demandée : USI-14"],["15 h 18","Lecture de da.md"],["12 h 50","Brief transmis au Design"],["11 h 02","Cadrage écrit"]]],
+ "responsable-amelioration-continue":["Direction","Index de la mémoire relu","9 100",[["11 h 05","memoire/INDEX.md relu"],["10 h 40","Passations du jour classées"]]],
+ "chef-produit":["Produit","Brief livré","96 400",[["12 h 48","brief.md écrit"],["12 h 10","benchmark.md écrit"],["11 h 20","12 pages de référence lues"]]],
+ "directeur-artistique":["Design","Deux pistes cartoon","182 400",[["15 h 41","6 lectures, 2 écritures"],["15 h 38","piste-5.html écrit"],["15 h 33","Leçon écrite"],["15 h 05","Tâche démarrée : pistes cartoon"]]],
+ "gardien-originalite":["Design","Contrôle de la piste 5","41 000",[["15 h 40","Tâche démarrée : contrôle de la piste 5"],["14 h 31","Piste 2 v1 renvoyée, 13 sur 30"]]],
+ "directeur-technique":["Ingénierie","Prêt dès le choix de la DA","7 300",[["12 h 00","Stack de référence relue"]]],
+ "responsable-securite":["Sécurité","Modèle de menaces du flux","38 600",[["15 h 30","Menace de rejeu ajoutée"],["14 h 12","Question de la conformité reçue"],["13 h 02","Tâche démarrée"]]],
+ "auditeur-code":["Sécurité","Prêt pour la première PR de code","0",[]],
+ "responsable-conformite":["Sécurité","Titres de PR : décision de la Sécurité nécessaire","12 300",[["14 h 10","Blocage déclaré"],["13 h 40","Brief §6 relu"]]],
+ "responsable-qualite":["Qualité","Rien à tester avant la PR de code","0",[]],
+ "responsable-ops":["Mise en ligne","Mise en ligne : PR n° 4","15 200",[["14 h 55","Validation demandée : PR n° 4"],["14 h 30","Aperçu local construit"]]]
+};
+const etatDe=b=>Object.keys(ETAT).find(c=>b.classList.contains(c));
+const dlg=document.getElementById("carton");let source=null;
+function ouvrir(b){
+  source=b;const id=b.dataset.agent,d=DATA[id],e=etatDe(b);
+  const fig=document.getElementById("ca-figure");fig.className="carton-figure "+e;
+  fig.replaceChildren(b.querySelector("svg").cloneNode(true));
+  const dep=b.querySelector(".depuis");
+  const act=d[3].length?"<ol>"+d[3].map(a=>"<li><time>"+a[0]+"</time>"+a[1]+"</li>").join("")+"</ol>":"<p>Aucune action aujourd'hui.</p>";
+  document.getElementById("ca-texte").innerHTML='<h2 id="ca-titre">'+id+'</h2><dl><dt>État</dt><dd>'+ETAT[e]+(dep?', '+dep.textContent:'')+'</dd><dt>Pôle</dt><dd>'+d[0]+'</dd><dt>Tâche</dt><dd>'+d[1]+'</dd><dt>Projet</dt><dd>tableau-de-bord</dd><dt>Tokens</dt><dd>'+d[2]+' sur ce projet aujourd\'hui</dd></dl><h3>Dernières actions</h3>'+act+'<button class="bouton" type="button" id="ca-fermer">Fermer le carton</button>';
+  document.getElementById("ca-fermer").onclick=()=>dlg.close();
+  b.setAttribute("aria-expanded","true");dlg.showModal();
+}
+dlg.addEventListener("close",()=>{if(source){source.setAttribute("aria-expanded","false");source.focus();source=null;}});
+document.querySelectorAll(".agent").forEach(b=>b.addEventListener("click",()=>ouvrir(b)));
+
+const fs=["f-pole","f-projet","f-type"].map(i=>document.getElementById(i));
+function filtrer(){let n=0;document.querySelectorAll("tr[data-type]").forEach(r=>{const ok=(!fs[0].value||r.dataset.pole===fs[0].value)&&(!fs[1].value||r.dataset.projet===fs[1].value)&&(!fs[2].value||r.dataset.type===fs[2].value);r.hidden=!ok;if(ok)n++;});
+  document.getElementById("compte").textContent=n?n+(n>1?" actions affichées.":" action affichée."):"Aucune action pour ces filtres. Retirez un filtre pour élargir.";}
+fs.forEach(s=>s.addEventListener("change",filtrer));
+document.getElementById("f-effacer").onclick=()=>{fs.forEach(s=>s.value="");filtrer();};
+
+const pause=document.getElementById("pause"),msg=document.getElementById("en-pause");let file=[];
+const tete=()=>document.querySelector("#recents .groupe");
+function insererFil(html){if(pause.getAttribute("aria-pressed")==="true"){file.push(html);msg.textContent="Feuille en pause. "+file.length+(file.length>1?" nouvelles actions attendent.":" nouvelle action attend.");}else{tete().insertAdjacentHTML("afterend",html);filtrer();}}
+pause.onclick=()=>{const p=pause.getAttribute("aria-pressed")!=="true";pause.setAttribute("aria-pressed",String(p));pause.textContent=p?"Reprendre la feuille":"Mettre la feuille en pause";
+  if(p){msg.hidden=false;msg.textContent="Feuille en pause. Aucune nouvelle action pour l'instant.";}
+  else{file.forEach(h=>tete().insertAdjacentHTML("afterend",h));file=[];msg.hidden=true;filtrer();}};
+
+/* Micro-interaction signature : le recalage. La couleur rejoint le trait, puis reprend son décalage. */
+function recaler(b){b.classList.add("recale");setTimeout(()=>b.classList.remove("recale"),420);}
+document.getElementById("demo").onclick=function(){
+  const b=document.querySelector('[data-agent="responsable-qualite"]');if(b.classList.contains("e-travail"))return;
+  b.classList.replace("e-repos","e-travail");recaler(b);
+  b.querySelector(".etat").textContent="Au travail";
+  b.querySelector(".tache").textContent="Plan de test d'accessibilité";
+  b.querySelector(".etiquette").insertAdjacentHTML("beforeend",'<span class="depuis">depuis 15 h 44</span>');
+  document.getElementById("r-qua").textContent="1 au travail, changé à 15 h 44.";
+  DATA["responsable-qualite"][1]="Plan de test d'accessibilité";DATA["responsable-qualite"][3].unshift(["15 h 44","Tâche démarrée : plan de test d'accessibilité"]);
+  insererFil('<tr data-pole="Qualité" data-projet="tableau-de-bord" data-type="demarrage"><td>15 h 44</td><td>responsable-qualite</td><td><span class="type-l">Tâche démarrée</span> plan de test d\'accessibilité</td><td></td></tr>');
+  document.getElementById("annonce").textContent="15 h 44 : responsable-qualite passe au travail.";
+  this.disabled=true;
+};
+</script>
+</body>
+</html>

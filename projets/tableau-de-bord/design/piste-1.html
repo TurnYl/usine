@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piste 1, Fichier à fiches visibles : tableau de bord des agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --zinc:#D5DDDD; --bristol:#FAFAFA; --graphite:#22262A; --bleu:#2A4A77;
+  --rouge:#B0261A; --laiton:#806600; --gris:#55606A;
+  --f:"Archivo","Arial Narrow",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--zinc)}
+body{margin:0;color:var(--graphite);font:400 16px/1.5 var(--f);font-variant-numeric:tabular-nums}
+a{color:var(--bleu);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+.saut{position:absolute;left:-9999px}
+.saut:focus{left:1rem;top:1rem;z-index:20;background:var(--bristol);padding:.5rem 1rem;border:2px solid var(--graphite)}
+.serre{font-stretch:75%}
+h1,h2,h3{margin:0;line-height:1.1}
+
+/* Bandeau */
+.bandeau{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:end;padding:1.5rem 2rem 1.25rem;border-bottom:2px solid var(--graphite)}
+.bandeau h1{font-size:36px;font-weight:800;font-stretch:75%}
+.flux{margin:0;font-size:16px}
+.flux strong{font-weight:700}
+.filtres{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:end;margin-left:auto;border:0;padding:0}
+.filtres legend{position:absolute;left:-9999px}
+.filtres label{display:grid;font-size:14px;font-weight:600}
+select,button{font:inherit;color:inherit}
+select{background:var(--bristol);border:2px solid var(--graphite);padding:.3rem .5rem;min-width:9rem;border-radius:0}
+.bouton{background:var(--bristol);border:2px solid var(--graphite);padding:.35rem .9rem;cursor:pointer;font-weight:600;border-radius:0}
+.bouton:active{transform:translateY(1px)}
+.bouton[aria-pressed="true"]{background:var(--graphite);color:var(--bristol)}
+
+/* Mise en page */
+.atelier{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:2.5rem;padding:2rem;max-width:1480px}
+.meuble{display:grid;gap:1.25rem;align-content:start}
+.meuble > h2{font-size:21px;font-stretch:75%;font-weight:700}
+
+/* Tiroir */
+.tiroir{border:2px solid var(--graphite);background:var(--zinc)}
+.facade{display:grid;grid-template-columns:13rem minmax(0,1fr) 16rem;gap:1rem;align-items:end;padding:.6rem .75rem .5rem}
+.porte-etiquette{position:relative;justify-self:start;border:2px solid var(--graphite);background:var(--bristol);padding:.1rem 1.1rem;font-size:18px;font-weight:700;font-stretch:75%}
+.porte-etiquette::before,.porte-etiquette::after{content:"";position:absolute;top:50%;width:5px;height:5px;margin-top:-2.5px;background:var(--graphite);border-radius:50%}
+.porte-etiquette::before{left:4px}.porte-etiquette::after{right:4px}
+.resume{font-size:14px;color:var(--gris);margin:0}
+.legende{display:grid;grid-template-columns:repeat(4,1fr);font-size:14px;font-stretch:75%;color:var(--gris);margin:0;padding:0;list-style:none}
+.fiches{list-style:none;margin:0;padding:0 .75rem .75rem}
+.fiche{position:relative}
+.fiche + .fiche{margin-top:-1px}
+.bande{display:grid;grid-template-columns:13rem minmax(0,1fr) 16rem;gap:1rem;align-items:center;width:100%;text-align:left;background:var(--bristol);border:1px solid var(--graphite);border-left-width:6px;border-left-color:var(--bristol);padding:.5rem .75rem;cursor:pointer;transition:transform .2s ease}
+.bande:hover{transform:translateY(-3px)}
+.fiche.tiree .bande{transform:translateY(-6px);border-width:2px 2px 2px 6px;box-shadow:0 6px 0 var(--graphite)}
+.fiche.change .bande{border-left-color:var(--bleu)}
+.nom{font-size:18px;font-weight:700;font-stretch:75%;overflow-wrap:anywhere}
+.tache{display:grid;font-size:14px;line-height:1.35}
+.etat{font-weight:700;font-size:16px}
+.marque-change{font-weight:600;color:var(--bleu)}
+.reglette{position:relative;height:30px;border-bottom:1px solid var(--gris);
+  background:linear-gradient(to right,var(--gris) 1px,transparent 1px) 0 100%/25% 9px repeat-x}
+.cavalier{position:absolute;bottom:0;left:calc(var(--pos) * 25% + 5px);width:calc(25% - 10px);height:20px;transition:left .45s cubic-bezier(.3,.7,.2,1)}
+.c-repos{border:2px solid var(--gris);border-bottom:0}
+.c-travail{background:var(--bleu)}
+.c-attente{background:var(--laiton);clip-path:polygon(0 0,38% 0,50% 45%,62% 0,100% 0,100% 100%,0 100%)}
+.c-bloque{background:var(--rouge);height:34px}
+.c-bloque::after{content:"";position:absolute;left:20%;right:20%;top:9px;height:4px;background:var(--bristol)}
+
+/* Colonne droite */
+.colonne{display:grid;gap:2rem;align-content:start}
+.colonne h2{font-size:21px;font-stretch:75%;font-weight:700;margin-bottom:.75rem}
+.fiche-tiree{margin-left:-5rem;background:var(--bristol);border:2px solid var(--graphite);box-shadow:6px 6px 0 var(--graphite);padding:1rem 1.25rem 1.25rem;position:relative;z-index:2}
+.fiche-tiree[hidden]{display:none}
+.fiche-tiree h2{margin-bottom:.25rem}
+.fiche-tiree dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;margin:.75rem 0;font-size:14px}
+.fiche-tiree dt{font-weight:700}
+.fiche-tiree dd{margin:0}
+.fiche-tiree ol{list-style:none;margin:0 0 1rem;padding:0;font-size:14px;border-top:1px solid var(--gris)}
+.fiche-tiree li{display:grid;grid-template-columns:4.2rem 1fr;padding:.25rem 0;border-bottom:1px solid var(--zinc)}
+.fiche-tiree h3{font-size:16px;margin:.5rem 0 .25rem}
+
+.bons{display:grid;gap:1.25rem}
+.bon{position:relative;background:var(--bristol);border:2px solid var(--graphite);padding:1.4rem 1rem .9rem;margin-top:.9rem}
+.onglet{position:absolute;top:-1rem;left:-2px;padding:.1rem .7rem;font-size:14px;font-weight:700;color:#fff;background:var(--graphite)}
+.onglet.etape{background:var(--laiton)}
+.bon h3{font-size:18px;font-stretch:87.5%}
+.bon p{margin:.35rem 0;font-size:14px}
+.aide{font-size:14px;color:var(--gris);margin:.5rem 0 0}
+
+.registre{background:var(--bristol);border:2px solid var(--graphite);padding:1rem}
+.registre-tete{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.registre-tete h2{margin:0}
+.attente-fil{font-size:14px;margin:.5rem 0 0;font-weight:600}
+.attente-fil[hidden]{display:none}
+.groupe{font-size:14px;font-weight:700;color:var(--gris);margin:1rem 0 .25rem;font-stretch:87.5%}
+.mvts{list-style:none;margin:0;padding:0}
+.mvt{display:grid;grid-template-columns:3.6rem 1fr;gap:.1rem .6rem;padding:.4rem 0 .4rem .6rem;border-left:3px solid transparent;border-bottom:1px solid var(--zinc);font-size:14px}
+.mvt time{font-weight:600}
+.mvt p{margin:0}
+.mvt .type{font-weight:700;font-stretch:75%;font-size:16px;margin-right:.35rem}
+.mvt .raison{grid-column:2;color:var(--gris)}
+.t-veto,.t-blocage{border-left-color:var(--rouge)}
+.t-livrable{border-left-color:var(--bleu)}
+.t-outil{color:var(--gris)}
+.t-outil .type{font-size:14px}
+.compte{font-size:14px;margin:.5rem 0 0}
+
+/* Cas limites */
+.limites{padding:0 2rem 2rem;max-width:1480px}
+.limites h2{font-size:21px;font-stretch:75%;margin-bottom:.75rem}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.cas{background:var(--bristol);border:2px solid var(--graphite);padding:1rem}
+.cas h3{font-size:16px;margin-bottom:.5rem}
+.cas p{margin:.25rem 0;font-size:14px}
+.tiroir-vide{border:2px dashed var(--gris);height:3.2rem;margin:.5rem 0;position:relative}
+.charge{height:6px;background:var(--zinc);margin:.4rem 0}
+.charge span{display:block;height:100%;width:57%;background:var(--bleu)}
+.erreur{border-left:6px solid var(--rouge)}
+.pied{padding:1rem 2rem 2rem;font-size:14px;color:var(--gris);display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+
+@media (max-width:900px){
+  .atelier{grid-template-columns:1fr;padding:1rem}
+  .facade,.bande{grid-template-columns:1fr}
+  .legende{display:none}
+  .fiche-tiree{margin-left:0}
+  .trois{grid-template-columns:1fr}
+  .bandeau,.limites,.pied{padding-left:1rem;padding-right:1rem}
+  .filtres{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .bande:hover,.fiche.tiree .bande{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="saut" href="#meuble">Aller à l'organigramme</a>
+
+<header class="bandeau">
+  <h1>L'usine, en ce moment</h1>
+  <p class="flux" id="flux"><strong>En direct.</strong> Dernier mouvement reçu à 15 h 41.</p>
+  <fieldset class="filtres">
+    <legend>Filtrer le registre</legend>
+    <label>Pôle
+      <select id="f-pole">
+        <option value="">Tous</option><option>Direction</option><option>Produit</option><option>Design</option>
+        <option>Ingénierie</option><option>Sécurité</option><option>Qualité</option><option>Mise en ligne</option>
+      </select></label>
+    <label>Projet
+      <select id="f-projet"><option value="">Tous</option><option>tableau-de-bord</option><option>usine</option></select></label>
+    <label>Type
+      <select id="f-type">
+        <option value="">Tous</option><option value="demarrage">Tâche démarrée</option><option value="outil">Outils</option>
+        <option value="livrable">Livrable</option><option value="veto">Veto ou renvoi</option><option value="blocage">Blocage</option>
+        <option value="lecon">Leçon ou procédure</option><option value="validation">Validation demandée</option>
+      </select></label>
+    <button class="bouton" type="button" id="f-effacer">Effacer les filtres</button>
+  </fieldset>
+</header>
+
+<main class="atelier">
+  <section class="meuble" id="meuble" aria-labelledby="t-meuble" tabindex="-1">
+    <h2 id="t-meuble">Organigramme : 7 tiroirs, 11 agents</h2>
+    <div id="tiroirs"></div>
+  </section>
+
+  <div class="colonne">
+    <section class="fiche-tiree" id="fiche" hidden aria-labelledby="t-fiche" tabindex="-1"></section>
+
+    <section aria-labelledby="t-bons">
+      <h2 id="t-bons">À signer : 2 demandes</h2>
+      <div class="bons">
+        <article class="bon">
+          <span class="onglet etape">Point d'étape</span>
+          <h3>Choix de la direction artistique</h3>
+          <p>Projet tableau-de-bord. Demandé par directeur-general le 18 déc. à 15 h 20, en attente depuis 22 min.</p>
+          <p><a href="#">Lire le point d'étape USI-14</a></p>
+        </article>
+        <article class="bon">
+          <span class="onglet">Mise en ligne</span>
+          <h3>Aperçu privé des planches de DA</h3>
+          <p>Projet tableau-de-bord. Demandé par responsable-ops le 18 déc. à 14 h 55, en attente depuis 47 min.</p>
+          <p><a href="#">Ouvrir la PR n° 4</a></p>
+        </article>
+      </div>
+      <p class="aide">Vous donnez votre accord dans la PR ou par écrit. La demande quitte cette liste dès que l'accord arrive.</p>
+    </section>
+
+    <section class="registre" aria-labelledby="t-reg">
+      <div class="registre-tete">
+        <h2 id="t-reg">Registre des mouvements</h2>
+        <button class="bouton" type="button" id="pause" aria-pressed="false">Mettre en pause</button>
+      </div>
+      <p class="attente-fil" id="attente" hidden aria-live="polite"></p>
+      <div id="registre" role="log" aria-label="Mouvements récents">
+        <h3 class="groupe">Dernier quart d'heure</h3>
+        <ol class="mvts" id="mvts-recents">
+          <li class="mvt t-outil" data-pole="Design" data-projet="tableau-de-bord" data-type="outil"><time datetime="2026-12-18T15:41">15 h 41</time><p><span class="type">Outils</span>directeur-artistique : 6 lectures, 2 recherches, 1 écriture depuis 15 h 36.</p></li>
+          <li class="mvt t-livrable" data-pole="Design" data-projet="tableau-de-bord" data-type="livrable"><time datetime="2026-12-18T15:38">15 h 38</time><p><span class="type">Livrable</span>directeur-artistique a écrit design/da.md.</p></li>
+          <li class="mvt" data-pole="Design" data-projet="usine" data-type="lecon"><time datetime="2026-12-18T15:35">15 h 35</time><p><span class="type">Leçon</span>directeur-artistique note : une métaphore hors secteur peut ramener un cliché.</p></li>
+          <li class="mvt t-veto" data-pole="Design" data-projet="tableau-de-bord" data-type="veto"><time datetime="2026-12-18T15:31">15 h 31</time><p><span class="type">Renvoi</span>gardien-originalite renvoie la piste 2, version 1.</p><p class="raison">Raison : organigramme en arbre de nœuds reliés, cliché listé à éviter.</p></li>
+        </ol>
+        <h3 class="groupe">Cet après-midi</h3>
+        <ol class="mvts">
+          <li class="mvt" data-pole="Direction" data-projet="tableau-de-bord" data-type="validation"><time datetime="2026-12-18T15:20">15 h 20</time><p><span class="type">Validation demandée</span>directeur-general : point d'étape USI-14.</p></li>
+          <li class="mvt" data-pole="Mise en ligne" data-projet="tableau-de-bord" data-type="validation"><time datetime="2026-12-18T14:55">14 h 55</time><p><span class="type">Validation demandée</span>responsable-ops : mise en ligne, PR n° 4.</p></li>
+          <li class="mvt" data-pole="Design" data-projet="tableau-de-bord" data-type="demarrage"><time datetime="2026-12-18T14:35">14 h 35</time><p><span class="type">Tâche démarrée</span>directeur-artistique : 3 directions artistiques.</p></li>
+          <li class="mvt t-blocage" data-pole="Sécurité" data-projet="tableau-de-bord" data-type="blocage"><time datetime="2026-12-18T14:10">14 h 10</time><p><span class="type">Blocage</span>responsable-conformite s'arrête sur le registre des traitements.</p><p class="raison">Raison : un titre de PR peut contenir un nom de client ; décision de la Sécurité attendue.</p></li>
+          <li class="mvt" data-pole="Sécurité" data-projet="tableau-de-bord" data-type="demarrage"><time datetime="2026-12-18T13:02">13 h 02</time><p><span class="type">Tâche démarrée</span>responsable-securite : modèle de menaces du flux d'événements.</p></li>
+          <li class="mvt t-livrable" data-pole="Produit" data-projet="tableau-de-bord" data-type="livrable"><time datetime="2026-12-18T12:48">12 h 48</time><p><span class="type">Livrable</span>chef-produit a écrit brief.md et benchmark.md.</p></li>
+        </ol>
+      </div>
+      <p class="compte" id="compte" aria-live="polite">10 mouvements affichés.</p>
+    </section>
+  </div>
+</main>
+
+<section class="limites" aria-labelledby="t-lim">
+  <h2 id="t-lim">Cas limites dessinés</h2>
+  <div class="trois">
+    <div class="cas">
+      <h3>Rien à signer</h3>
+      <div class="tiroir-vide"></div>
+      <p>Rien n'attend votre accord. Les points d'étape de la Direction et les mises en ligne arriveront ici.</p>
+    </div>
+    <div class="cas">
+      <h3>Ouverture du fichier</h3>
+      <p>Lecture des fiches : 4 tiroirs sur 7.</p>
+      <div class="charge" role="progressbar" aria-valuenow="4" aria-valuemin="0" aria-valuemax="7" aria-label="Tiroirs chargés"><span></span></div>
+      <p>Les états s'affichent tiroir par tiroir, dans l'ordre du meuble.</p>
+    </div>
+    <div class="cas erreur">
+      <h3>Flux coupé</h3>
+      <p>Le flux en direct est coupé depuis 15 h 39. Les fiches montrent l'état de 15 h 39.</p>
+      <p>Nouvelle tentative dans 20 s.</p>
+      <button class="bouton" type="button">Réessayer maintenant</button>
+    </div>
+  </div>
+</section>
+
+<footer class="pied">
+  <span>Planche de direction artistique, piste 1. Données fictives du 18 déc. 2026 à 15 h 42.</span>
+  <button class="bouton" type="button" id="demo">Démonstration : responsable-qualite démarre une tâche</button>
+</footer>
+
+<script>
+const ETATS={repos:[0,"Au repos","c-repos"],travail:[1,"Au travail","c-travail"],attente:[2,"En attente de votre accord","c-attente"],bloque:[3,"Bloqué","c-bloque"]};
+const TIROIRS=[
+ ["Direction",[
+  ["directeur-general","attente","depuis 15 h 20","Point d'étape : choix de la DA","tableau-de-bord","64 200",["15 h 20 Validation demandée : USI-14","15 h 18 Lecture de da.md","12 h 50 Brief transmis au Design","11 h 02 Cadrage écrit"]],
+  ["responsable-amelioration-continue","repos","depuis 11 h 05","Dernière action : index de la mémoire relu","usine","9 100",["11 h 05 memoire/INDEX.md relu","10 h 40 Passations du jour classées"]]]],
+ ["Produit",[["chef-produit","repos","depuis 12 h 48","Dernier livrable : brief.md","tableau-de-bord","96 400",["12 h 48 brief.md écrit","12 h 10 benchmark.md écrit","11 h 20 12 pages de référence lues"]]]],
+ ["Design",[
+  ["directeur-artistique","travail","depuis 14 h 35","3 directions artistiques et leurs planches","tableau-de-bord","182 400",["15 h 41 Planche piste 3 écrite","15 h 38 da.md écrit","15 h 35 Leçon écrite","15 h 31 Piste 2 v1 renvoyée par le contrôle","15 h 24 Planche piste 2 écrite","15 h 12 Planche piste 1 écrite","14 h 58 Contrastes calculés pour 3 palettes","14 h 40 benchmark.md lu","14 h 37 brief.md lu","14 h 35 Tâche démarrée"]],
+  ["gardien-originalite","repos","depuis 15 h 33","Dernier contrôle : piste 2 v2 acceptée","tableau-de-bord","41 000",["15 h 33 Piste 2 v2 acceptée, 8 sur 30","15 h 31 Piste 2 v1 renvoyée, 13 sur 30","15 h 20 Pistes 1 et 3 acceptées"]]]],
+ ["Ingénierie",[["directeur-technique","repos","depuis 12 h 00","Attend le choix de la DA pour l'architecture","tableau-de-bord","7 300",["12 h 00 Stack de référence relue"]]]],
+ ["Sécurité",[
+  ["responsable-securite","travail","depuis 13 h 02","Modèle de menaces du flux d'événements signé","tableau-de-bord","38 600",["15 h 30 Menace « rejeu d'événement » ajoutée","14 h 12 Question de la conformité reçue","13 h 02 Tâche démarrée"]],
+  ["auditeur-code","repos","aucune tâche aujourd'hui","Attend la première PR de code","tableau-de-bord","0",[]],
+  ["responsable-conformite","bloque","depuis 14 h 10","Registre des traitements. Raison : titres de PR, décision Sécurité attendue","tableau-de-bord","12 300",["14 h 10 Blocage déclaré","13 h 40 Brief §6 relu"]]]],
+ ["Qualité",[["responsable-qualite","repos","aucune tâche aujourd'hui","Rien à tester tant que la PR de code n'existe pas","tableau-de-bord","0",[]]]],
+ ["Mise en ligne",[["responsable-ops","attente","depuis 14 h 55","Mise en ligne : aperçu privé, PR n° 4","tableau-de-bord","15 200",["14 h 55 Validation demandée : PR n° 4","14 h 30 Aperçu local construit"]]]]
+];
+const AG={};
+const zone=document.getElementById("tiroirs");
+TIROIRS.forEach(([pole,liste])=>{
+  const n={repos:0,travail:0,attente:0,bloque:0};liste.forEach(a=>n[a[1]]++);
+  const res=[liste.length+(liste.length>1?" agents":" agent")];
+  if(n.travail)res.push(n.travail+" au travail");if(n.attente)res.push(n.attente+" en attente");if(n.bloque)res.push(n.bloque+" bloqué");
+  const t=document.createElement("section");t.className="tiroir";t.setAttribute("aria-label","Tiroir "+pole);
+  t.innerHTML='<div class="facade"><h3 class="porte-etiquette">'+pole+'</h3><p class="resume">'+res.join(", ")+'.</p><ul class="legende" aria-hidden="true"><li>repos</li><li>travail</li><li>attente</li><li>bloqué</li></ul></div><ul class="fiches"></ul>';
+  const ul=t.querySelector(".fiches");
+  liste.forEach(a=>{
+    const [nom,etat,depuis,tache]=a;AG[nom]={pole,a};
+    const e=ETATS[etat];const li=document.createElement("li");li.className="fiche";li.id="f-"+nom;
+    li.innerHTML='<button class="bande" type="button" aria-expanded="false" aria-controls="fiche"><span class="nom">'+nom.replace(/-/g,"-<wbr>")+'</span><span class="tache"><span class="etat">'+e[1]+' <span class="depuis">'+depuis+'</span></span><span>'+tache+'</span></span><span class="reglette" aria-hidden="true"><span class="cavalier '+e[2]+'" style="--pos:'+e[0]+'"></span></span></button>';
+    ul.appendChild(li);
+  });
+  zone.appendChild(t);
+});
+const fiche=document.getElementById("fiche");let ouverte=null;
+function ouvrir(nom){
+  const {pole,a}=AG[nom];const e=ETATS[a[1]];
+  fermer(false);ouverte=document.getElementById("f-"+nom);ouverte.classList.add("tiree");ouverte.querySelector(".bande").setAttribute("aria-expanded","true");
+  const actions=a[6].length?'<ol>'+a[6].map(x=>{const m=x.match(/^(\d+ h \d+) (.*)$/);return '<li><time>'+m[1]+'</time><span>'+m[2]+'</span></li>'}).join("")+'</ol>':'<p>Aucune action aujourd\'hui.</p>';
+  fiche.innerHTML='<h2 id="t-fiche">Fiche de '+nom+'</h2><p class="etat">'+e[1]+' '+a[2]+'</p><dl><dt>Pôle</dt><dd>'+pole+'</dd><dt>Tâche</dt><dd>'+a[3]+'</dd><dt>Projet</dt><dd>'+a[4]+'</dd><dt>Tokens</dt><dd>'+a[5]+' sur ce projet aujourd\'hui</dd></dl><h3>Dernières actions</h3>'+actions+'<button class="bouton" type="button" id="ranger">Ranger la fiche</button>';
+  fiche.hidden=false;fiche.focus();
+  document.getElementById("ranger").onclick=()=>fermer(true);
+}
+function fermer(rendre){
+  if(!ouverte)return;const b=ouverte.querySelector(".bande");ouverte.classList.remove("tiree");b.setAttribute("aria-expanded","false");
+  fiche.hidden=true;if(rendre)b.focus();ouverte=null;
+}
+zone.addEventListener("click",ev=>{const b=ev.target.closest(".bande");if(!b)return;const nom=b.closest(".fiche").id.slice(2);
+  if(ouverte&&ouverte.id==="f-"+nom)fermer(true);else ouvrir(nom);});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")fermer(true)});
+
+/* Filtres du registre */
+const fs=["f-pole","f-projet","f-type"].map(id=>document.getElementById(id));
+function filtrer(){
+  let n=0;document.querySelectorAll(".mvt").forEach(li=>{
+    const t=li.dataset.type;
+    const ok=(!fs[0].value||li.dataset.pole===fs[0].value)&&(!fs[1].value||li.dataset.projet===fs[1].value)&&(!fs[2].value||t===fs[2].value);
+    li.hidden=!ok;if(ok)n++;});
+  document.getElementById("compte").textContent=n?n+(n>1?" mouvements affichés.":" mouvement affiché."):"Aucun mouvement pour ces filtres. Retirez un filtre pour élargir.";
+}
+fs.forEach(s=>s.addEventListener("change",filtrer));
+document.getElementById("f-effacer").onclick=()=>{fs.forEach(s=>s.value="");filtrer()};
+
+/* Pause du fil */
+const pause=document.getElementById("pause"),attente=document.getElementById("attente");let file=[],minuteur=null;
+const A_VENIR=[
+ '<li class="mvt t-outil" data-pole="Sécurité" data-projet="tableau-de-bord" data-type="outil"><time>15 h 43</time><p><span class="type">Outils</span>responsable-securite : 3 lectures.</p></li>',
+ '<li class="mvt" data-pole="Qualité" data-projet="tableau-de-bord" data-type="demarrage"><time>15 h 44</time><p><span class="type">Tâche démarrée</span>responsable-qualite : plan de test d\'accessibilité.</p></li>'];
+pause.onclick=()=>{
+  const p=pause.getAttribute("aria-pressed")!=="true";pause.setAttribute("aria-pressed",String(p));pause.textContent=p?"Reprendre le fil":"Mettre en pause";
+  if(p){attente.hidden=false;attente.textContent="Fil en pause. Aucun nouveau mouvement pour l'instant.";
+    minuteur=setInterval(()=>{if(file.length<A_VENIR.length){file.push(A_VENIR[file.length]);attente.textContent="Fil en pause. "+file.length+(file.length>1?" nouveaux mouvements attendent.":" nouveau mouvement attend.")}},3000);}
+  else{clearInterval(minuteur);const ol=document.getElementById("mvts-recents");file.slice().reverse().forEach(h=>ol.insertAdjacentHTML("afterbegin",h));file=[];attente.hidden=true;filtrer();}
+};
+
+/* Démonstration : le cavalier glisse */
+document.getElementById("demo").onclick=()=>{
+  const li=document.getElementById("f-responsable-qualite");const c=li.querySelector(".cavalier");
+  c.className="cavalier c-travail";c.style.setProperty("--pos",1);
+  li.querySelector(".etat").innerHTML='Au travail <span class="depuis">depuis 15 h 44</span> <span class="marque-change">changé à 15 h 44</span>';
+  li.classList.add("change");AG["responsable-qualite"].a[1]="travail";AG["responsable-qualite"].a[2]="depuis 15 h 44";
+  setTimeout(()=>{li.classList.remove("change");const m=li.querySelector(".marque-change");if(m)m.remove()},30000);
+};
+</script>
+</body>
+</html>

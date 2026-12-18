@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Piste 6, L'usine en coupe : tableau de bord des agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens de la piste 6 (propres au projet, aucun kit) */
+:root{
+  --pave:#5E6A63; --joint:#536059; --papier:#F4EFE2; --fonte:#1E2424; --ardoise:#4E5A56;
+  --jaune:#E8B21E; --rouge:#B3261E; --ecran:#A8E6C8; --brique:#A24B32;
+  --texte:"Overpass","Segoe UI",sans-serif;
+  --pixel:"Pixelify Sans","Overpass",sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--pave)}
+body{margin:0;color:var(--fonte);font:400 15px/1.5 var(--texte);font-variant-numeric:tabular-nums}
+a{color:var(--fonte);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--fonte);outline-offset:2px;box-shadow:0 0 0 8px var(--papier)}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.15}
+button,select{font:inherit;color:inherit}
+.saut{position:absolute;left:-9999px}
+.saut:focus{left:16px;top:16px;z-index:30;background:var(--papier);padding:8px 16px}
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.page{max-width:1440px;margin:0 auto}
+
+/* Bandeau : posé sur les dalles de la cour, texte papier (4,92:1) */
+.bandeau{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 32px;padding:28px 40px 0;color:var(--papier)}
+.bandeau h1{font-family:var(--pixel);font-size:38px;font-weight:700}
+.bandeau p{margin:0;font-size:18px;max-width:72ch}
+.bandeau a{color:var(--papier)}
+
+/* Scène : jamais affichée sous 1280 px de large, pour que le texte de 13 px ne descende pas sous 11,6 px */
+.scene-cadre{overflow-x:auto}
+#scene{display:block;width:100%;height:auto;min-width:1280px;shape-rendering:crispEdges;image-rendering:pixelated}
+#scene rect,#scene polygon{vector-effect:non-scaling-stroke}
+.trait{stroke:var(--fonte);stroke-width:2}
+.ecran{fill:#2A3135}.ecran.allume{fill:var(--ecran)}.ecran.bloque{fill:var(--rouge)}
+.p-titre{font:700 15px var(--pixel);fill:var(--fonte)}
+.p-resume{font:600 13px var(--texte);fill:var(--ardoise)}
+.b-corps,.b-queue{fill:var(--papier);stroke:var(--fonte);stroke-width:2}
+.b-nom{font:700 13px var(--texte);fill:var(--ardoise)}
+.b-act{font:600 13px var(--texte);fill:var(--fonte)}
+.b-rouge{fill:var(--rouge)}
+.bulle-bloque .b-corps,.bulle-bloque .b-queue{stroke:var(--rouge);stroke-width:3}
+.panneau-txt{font:700 13px var(--texte);fill:var(--rouge)}
+.etiq{font:700 13px var(--texte);fill:var(--fonte)}
+
+/* Personnages : position = transform CSS (animable), pose = href du <use class="pose"> */
+.agent{cursor:pointer;transition:transform .9s steps(9)}
+.agent:focus{outline:none}
+.agent .anneau,.agent .anneau-fond{fill:none;stroke:none;pointer-events:all}
+.agent:focus-visible .anneau-fond{stroke:var(--papier);stroke-width:6}
+.agent:focus-visible .anneau{stroke:var(--fonte);stroke-width:3}
+.agent.repere .anneau{stroke:var(--fonte);stroke-width:2;stroke-dasharray:4 2}
+.agent.repere .anneau-fond{stroke:var(--papier);stroke-width:5}
+.agent[data-pose="debout"] .tete{transform:translateY(-4px)}
+.agent[data-pose="dos"] .visage{display:none}
+.agent[data-etat="travail"] .anim{animation:frappe 1.6s steps(1) infinite}
+.agent.en-marche .anim{animation:pas .3s steps(1) infinite}
+@keyframes frappe{50%{transform:translateY(-2px)}}
+@keyframes pas{50%{transform:translateY(-2px)}}
+.bulle.ouvre{animation:pop .3s steps(3) both}
+@keyframes pop{from{transform:scale(.2)}}
+
+/* Légende de lecture, sous la scène */
+.lire{margin:0;padding:8px 40px 0;color:var(--papier);font-size:15px;max-width:none}
+.lire strong{font-weight:700}
+
+/* Panneaux : bord pixel crénelé (4 ombres dures, coins entaillés) */
+.tableau{display:grid;grid-template-columns:7fr 5fr;gap:36px;padding:32px 44px 24px;align-items:start}
+.panneau{background:var(--papier);padding:20px 24px 24px;margin:4px;
+  box-shadow:0 -4px 0 0 var(--fonte),0 4px 0 0 var(--fonte),-4px 0 0 0 var(--fonte),4px 0 0 0 var(--fonte)}
+.panneau h2{font-family:var(--pixel);font-size:26px;margin-bottom:6px}
+.panneau h3{font-size:18px;margin:16px 0 4px}
+.aide{margin:0 0 12px;color:var(--ardoise);font-size:15px}
+.bouton{background:var(--papier);border:3px solid var(--fonte);padding:6px 14px;font-weight:700;cursor:pointer}
+.bouton:hover{background:#E6DEC8}
+.bouton:active{transform:translateY(2px)}
+.bouton[aria-pressed="true"]{background:var(--fonte);color:var(--papier)}
+
+/* Pointeuse */
+.table-defile{overflow-x:auto}
+.pointeuse{width:100%;border-collapse:collapse;font-size:15px}
+.pointeuse caption{text-align:left;color:var(--ardoise);padding-bottom:8px}
+.pointeuse th,.pointeuse td{text-align:left;padding:6px 8px;vertical-align:top;border-bottom:2px solid #D9D2C0}
+.pointeuse thead th{border-bottom:3px solid var(--fonte);font-size:13px}
+.pointeuse .groupe th{font-family:var(--pixel);font-weight:500;font-size:15px;padding-top:14px;border-bottom:2px solid var(--fonte)}
+.qui{background:none;border:0;padding:0;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.qui:hover{background:#E6DEC8}
+.etat-c{white-space:nowrap;font-weight:600}
+.depuis{white-space:nowrap}
+.change{display:block;font-size:13px;color:var(--ardoise);font-weight:400}
+/* Glyphes d'état : 4 formes distinctes, la couleur ne vient qu'en quatrième */
+.g{display:inline-block;width:16px;height:12px;margin-right:8px;vertical-align:-1px;border:2px solid var(--fonte);position:relative}
+.g-travail{background:var(--ecran)}
+.g-repos{width:11px;background:var(--papier);border-bottom-width:4px}
+.g-repos::after{content:"";position:absolute;right:-6px;top:1px;width:3px;height:4px;border:2px solid var(--fonte);border-left:0}
+.g-attente{background:var(--jaune)}
+.g-attente::before{content:"";position:absolute;left:-2px;top:-6px;width:7px;height:4px;background:var(--jaune);border:2px solid var(--fonte);border-bottom:0}
+.g-bloque{background:var(--papier);border:3px solid var(--rouge);width:18px}
+.g-bloque::after{content:"";position:absolute;left:6px;top:8px;width:2px;height:8px;background:var(--fonte)}
+
+/* Bureau d'Anthony */
+.demande{margin:14px 0 0;padding:10px 14px 12px 22px;border:2px solid var(--fonte);position:relative}
+.demande::before{content:"";position:absolute;left:-2px;top:-2px;bottom:-2px;width:10px;background:var(--jaune);border:2px solid var(--fonte)}
+.demande h3{margin:0 0 4px;font-size:18px}
+.demande dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0 0 6px;font-size:15px}
+.demande dt{color:var(--ardoise)}
+.demande dd{margin:0}
+
+/* Fil */
+.fil-tete{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.filtres{border:0;padding:0;margin:12px 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end}
+.filtres legend{font-weight:700;padding:0;margin-bottom:4px}
+.filtres label{display:flex;flex-direction:column;font-size:13px;color:var(--ardoise)}
+.filtres select{border:2px solid var(--fonte);background:var(--papier);padding:4px 6px;color:var(--fonte);font-size:15px}
+.fil ol{list-style:none;margin:0;padding:0}
+.fil li{padding:8px 0 8px 14px;border-bottom:2px solid #D9D2C0;position:relative;font-size:15px}
+.fil li time{font-weight:700;margin-right:8px}
+.fil .type{font-weight:700}
+.fil .raison{display:block;color:var(--ardoise)}
+.fil li.t-blocage::before,.fil li.t-veto::before,.fil li.t-validation::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:6px;border:2px solid var(--fonte)}
+.fil li.t-blocage::before,.fil li.t-veto::before{background:var(--rouge)}
+.fil li.t-validation::before{background:var(--jaune)}
+.fil li.t-outil{color:var(--ardoise)}
+.en-pause{margin:8px 0;font-weight:700}
+.compte{margin:10px 0 0;color:var(--ardoise);font-size:13px}
+
+/* États de l'écran */
+.etats .etat-bloc{border-top:2px solid #D9D2C0;padding-top:10px;margin-top:12px}
+.etats p{margin:4px 0 0;font-size:15px}
+.casier{display:flex;gap:4px;margin-top:6px}
+.casier span{width:14px;height:22px;border:2px solid var(--fonte);background:var(--papier)}
+.casier span.ok{background:var(--fonte)}
+.erreur-bloc{border-left:8px solid var(--rouge);padding-left:12px}
+
+/* Fiche d'agent */
+dialog{border:0;padding:0;background:var(--papier);color:var(--fonte);max-width:560px;width:calc(100% - 32px);
+  box-shadow:0 -4px 0 0 var(--fonte),0 4px 0 0 var(--fonte),-4px 0 0 0 var(--fonte),4px 0 0 0 var(--fonte)}
+dialog::backdrop{background:rgba(30,36,36,.55)}
+.fiche{padding:22px 26px}
+.fiche h2{font-family:var(--pixel);font-size:22px;margin-bottom:10px}
+.fiche dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px}
+.fiche dt{color:var(--ardoise)}.fiche dd{margin:0}
+.fiche ol{margin:0 0 16px;padding-left:20px}
+.fiche time{font-weight:700;margin-right:6px}
+
+.pied{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:8px 44px 40px;color:var(--papier);font-size:15px}
+
+@media (max-width:900px){
+  .tableau{grid-template-columns:1fr;padding:24px 16px}
+  .bandeau,.lire,.pied{padding-left:16px;padding-right:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .agent{transition:none}
+  .agent[data-etat="travail"] .anim,.agent.en-marche .anim,.bulle.ouvre{animation:none}
+}
+/* Même effet sans réglage système : bouton « Arrêter les animations » (WCAG 2.2.2, le hochement dure plus de 5 s) */
+.sans-anim .agent{transition:none}
+.sans-anim .agent[data-etat="travail"] .anim,.sans-anim .agent.en-marche .anim,.sans-anim .bulle.ouvre{animation:none}
+</style>
+</head>
+<body>
+<a class="saut" href="#demandes">Aller aux demandes qui attendent votre accord</a>
+<div class="page">
+
+<header class="bandeau">
+  <h1>L'usine</h1>
+  <p>Jeudi 18 décembre 2026, 15 h 42. Projet en cours : tableau-de-bord, à l'étape Design.</p>
+  <p id="resume-general">5 au travail, 3 au repos, 1 bloqué. <a href="#demandes">2 demandes attendent votre accord</a>.</p>
+</header>
+
+<main>
+<section aria-labelledby="t-scene">
+<h2 id="t-scene" class="cache">Le bâtiment, vu en coupe</h2>
+<div class="scene-cadre">
+<svg id="scene" viewBox="0 0 1440 720" width="1440" height="720" role="group" aria-labelledby="t-scene" aria-describedby="lire-scene">
+<defs>
+  <!-- Matières de sol, en unités de dalle (repère isométrique) -->
+  <pattern id="m-dalles" width="1" height="1" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#5E6A63"/><rect width="1" height=".14" fill="#536059"/><rect width=".14" height="1" fill="#536059"/></pattern>
+  <pattern id="m-beton" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#BDB7A9"/><rect width="4" height=".12" fill="#ACA697"/><rect width=".12" height="4" fill="#ACA697"/></pattern>
+  <pattern id="m-parquet" width="1.5" height=".5" patternUnits="userSpaceOnUse"><rect width="1.5" height=".5" fill="#C9A06A"/><rect y=".4" width="1.5" height=".1" fill="#A57E4A"/><rect x=".9" width=".1" height=".5" fill="#A57E4A"/></pattern>
+  <pattern id="m-millimetre" width="1" height="1" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#9DBDC6"/><rect width="1" height=".1" fill="#7FA2AD"/><rect width=".1" height="1" fill="#7FA2AD"/></pattern>
+  <pattern id="m-tole" width=".5" height=".5" patternUnits="userSpaceOnUse"><rect width=".5" height=".5" fill="#8C959B"/><rect x=".1" y=".15" width=".25" height=".12" fill="#6F787E"/></pattern>
+  <pattern id="m-carrelage" width="1" height="1" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#7FAE98"/><rect width="1" height=".1" fill="#5F8E78"/><rect width=".1" height="1" fill="#5F8E78"/></pattern>
+  <pattern id="m-resine" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#E2E5DC"/><rect width="2" height=".1" fill="#CDD1C6"/><rect width=".1" height="2" fill="#CDD1C6"/></pattern>
+  <pattern id="m-quai" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#B3ADA0"/><rect width="2" height=".1" fill="#9E988A"/><rect width=".1" height="2" fill="#9E988A"/><rect x=".7" y="1.1" width=".25" height=".2" fill="#A39D90"/></pattern>
+  <pattern id="m-ciment" width="1" height="1" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#E1D2AE"/><rect x=".3" y=".3" width=".4" height=".4" fill="#C2A878"/></pattern>
+  <pattern id="m-hachures" width=".6" height="1" patternUnits="userSpaceOnUse"><rect width=".3" height="1" fill="#1E2424"/><rect x=".3" width=".3" height="1" fill="#F4EFE2"/></pattern>
+  <pattern id="m-tapis" width=".5" height="1" patternUnits="userSpaceOnUse"><rect width=".5" height="1" fill="#3A4040"/><rect width=".1" height="1" fill="#262B2B"/></pattern>
+  <!-- Briques, en unités de mur (x en dalles, y en pixels) -->
+  <pattern id="m-brique" width="1" height="8" patternUnits="userSpaceOnUse"><rect width="1" height="8" fill="#A24B32"/><rect y="3" width="1" height="1" fill="#7E3523"/><rect y="7" width="1" height="1" fill="#7E3523"/><rect width=".1" height="3" fill="#7E3523"/><rect x=".5" y="4" width=".1" height="3" fill="#7E3523"/></pattern>
+  <pattern id="m-brique-ombre" width="1" height="8" patternUnits="userSpaceOnUse"><rect width="1" height="8" fill="#873C26"/><rect y="3" width="1" height="1" fill="#682C1B"/><rect y="7" width="1" height="1" fill="#682C1B"/><rect width=".1" height="3" fill="#682C1B"/><rect x=".5" y="4" width=".1" height="3" fill="#682C1B"/></pattern>
+
+  <!-- Mobilier -->
+  <g id="poste">
+    <polygon class="trait" points="-16,-12 0,-4 0,8 -16,0" fill="#8E6538"/>
+    <polygon class="trait" points="0,-4 16,-12 16,0 0,8" fill="#75512C"/>
+    <polygon class="trait" points="0,-20 16,-12 0,-4 -16,-12" fill="#B98A55"/>
+    <rect x="1" y="-11" width="3" height="4" fill="#1E2424"/>
+    <polygon points="-4,-15 8,-9 8,-25 -4,-31" fill="#1E2424"/>
+  </g>
+  <g id="table">
+    <rect x="-1" y="-6" width="2" height="6" fill="#1E2424"/><rect x="-5" y="-1" width="10" height="2" fill="#1E2424"/>
+    <polygon class="trait" points="0,-18 12,-12 0,-6 -12,-12" fill="#D9B98A"/>
+  </g>
+  <g id="platane">
+    <rect x="-16" y="-2" width="32" height="4" fill="#4A5550"/>
+    <rect x="-3" y="-22" width="6" height="22" fill="#B9B08F"/><rect x="-3" y="-14" width="3" height="5" fill="#8C8466"/><rect x="0" y="-8" width="3" height="4" fill="#8C8466"/>
+    <rect x="-22" y="-42" width="44" height="14" fill="#3F6E43"/><rect x="-18" y="-52" width="36" height="12" fill="#3F6E43"/><rect x="-12" y="-58" width="24" height="8" fill="#3F6E43"/>
+    <rect x="-10" y="-54" width="10" height="6" fill="#5B8A55"/><rect x="4" y="-44" width="12" height="6" fill="#5B8A55"/>
+    <rect x="-22" y="-30" width="44" height="4" fill="#2E5233"/>
+  </g>
+
+  <!-- Personnages : 20 x 30 px, pixel de 2 px. Couleurs par propriétés CSS héritées. -->
+  <g id="pose-dos"><!-- au travail : assis, de dos, face à son écran -->
+    <rect x="-8" y="-30" width="16" height="16" fill="#1E2424"/>
+    <rect x="-6" y="-28" width="12" height="12" style="fill:var(--cheveux)"/>
+    <rect x="-10" y="-16" width="20" height="12" fill="#1E2424"/>
+    <rect x="-8" y="-14" width="16" height="8" style="fill:var(--veste)"/>
+    <rect x="-8" y="-4" width="16" height="2" fill="#1E2424"/><rect x="-6" y="-2" width="2" height="2" fill="#1E2424"/><rect x="4" y="-2" width="2" height="2" fill="#1E2424"/>
+  </g>
+  <g id="pose-cantine"><!-- au repos : assis de face, tasse en main, yeux mi-clos -->
+    <rect x="-8" y="-30" width="16" height="16" fill="#1E2424"/>
+    <rect x="-6" y="-28" width="12" height="4" style="fill:var(--cheveux)"/>
+    <rect x="-6" y="-24" width="12" height="8" style="fill:var(--peau)"/>
+    <rect x="-6" y="-20" width="4" height="2" fill="#1E2424"/><rect x="2" y="-20" width="4" height="2" fill="#1E2424"/>
+    <rect x="-10" y="-16" width="20" height="10" fill="#1E2424"/>
+    <rect x="-8" y="-14" width="16" height="6" style="fill:var(--veste)"/>
+    <rect x="-10" y="-6" width="20" height="4" fill="#1E2424"/><rect x="-8" y="-6" width="16" height="2" style="fill:var(--pantalon)"/>
+    <rect x="-8" y="-2" width="4" height="2" fill="#1E2424"/><rect x="4" y="-2" width="4" height="2" fill="#1E2424"/>
+    <rect x="2" y="-14" width="8" height="8" fill="#1E2424"/><rect x="4" y="-12" width="4" height="4" fill="#F4EFE2"/><rect x="0" y="-10" width="2" height="2" style="fill:var(--peau)"/>
+  </g>
+  <g id="corps-debout">
+    <rect x="-8" y="-34" width="16" height="16" fill="#1E2424"/>
+    <rect x="-6" y="-32" width="12" height="4" style="fill:var(--cheveux)"/>
+    <rect x="-6" y="-28" width="12" height="8" style="fill:var(--peau)"/>
+    <rect x="-10" y="-20" width="20" height="12" fill="#1E2424"/>
+    <rect x="-8" y="-18" width="16" height="8" style="fill:var(--veste)"/>
+    <rect x="-8" y="-8" width="16" height="8" fill="#1E2424"/>
+    <rect x="-6" y="-8" width="4" height="6" style="fill:var(--pantalon)"/><rect x="2" y="-8" width="4" height="6" style="fill:var(--pantalon)"/>
+  </g>
+  <g id="pose-attente"><!-- attend votre accord : debout, dossier jaune contre la poitrine -->
+    <use href="#corps-debout"/>
+    <rect x="-4" y="-26" width="2" height="2" fill="#1E2424"/><rect x="2" y="-26" width="2" height="2" fill="#1E2424"/>
+    <rect x="-2" y="-18" width="14" height="11" fill="#1E2424"/><rect x="0" y="-16" width="10" height="7" fill="#E8B21E"/>
+    <rect x="-4" y="-12" width="2" height="2" style="fill:var(--peau)"/>
+  </g>
+  <g id="pose-bloque"><!-- bloqué : debout, bras croisés, sourcils froncés -->
+    <use href="#corps-debout"/>
+    <rect x="-6" y="-28" width="4" height="2" fill="#1E2424"/><rect x="2" y="-28" width="4" height="2" fill="#1E2424"/>
+    <rect x="-4" y="-26" width="2" height="2" fill="#1E2424"/><rect x="2" y="-26" width="2" height="2" fill="#1E2424"/>
+    <rect x="-2" y="-22" width="4" height="2" fill="#1E2424"/>
+    <rect x="-8" y="-14" width="16" height="2" fill="#1E2424"/><rect x="-8" y="-14" width="2" height="2" style="fill:var(--peau)"/><rect x="6" y="-14" width="2" height="2" style="fill:var(--peau)"/>
+  </g>
+  <g id="pose-marche">
+    <use href="#corps-debout"/>
+    <rect x="-4" y="-26" width="2" height="2" fill="#1E2424"/><rect x="2" y="-26" width="2" height="2" fill="#1E2424"/>
+  </g>
+
+  <!-- Accessoires (repère tête assise ; décalés de -4 px debout). Mêmes attributs que les pistes 4 et 5. -->
+  <g id="visage-dg"><rect x="-6" y="-24" width="6" height="6" fill="#1E2424"/><rect x="0" y="-24" width="6" height="6" fill="#1E2424"/><rect x="-4" y="-22" width="2" height="2" fill="#D8E6E6"/><rect x="2" y="-22" width="2" height="2" fill="#D8E6E6"/><rect x="-6" y="-14" width="4" height="4" fill="#1E2424"/><rect x="2" y="-14" width="4" height="4" fill="#1E2424"/><rect x="-2" y="-12" width="4" height="2" fill="#1E2424"/></g>
+  <g id="acc-amelio"><rect x="-6" y="-26" width="12" height="2" fill="#F4EFE2"/><rect x="6" y="-24" width="2" height="6" fill="#C8873A"/><rect x="6" y="-26" width="2" height="2" fill="#1E2424"/></g>
+  <g id="acc-produit"><rect x="-8" y="-32" width="16" height="6" fill="#1E2424"/><rect x="-6" y="-30" width="12" height="2" fill="#3F8A63"/><rect x="-12" y="-28" width="6" height="2" fill="#1E2424"/></g>
+  <g id="acc-da"><rect x="-4" y="-36" width="8" height="6" fill="#1E2424"/><rect x="-2" y="-34" width="4" height="2" style="fill:var(--cheveux)"/><rect x="-8" y="-34" width="16" height="2" fill="#C8873A"/><rect x="-10" y="-34" width="2" height="2" fill="#1E2424"/></g>
+  <g id="acc-gardien"><rect x="-6" y="-26" width="12" height="2" fill="#1E2424"/></g>
+  <g id="visage-gardien"><rect x="0" y="-24" width="8" height="6" fill="#1E2424"/><rect x="2" y="-22" width="4" height="2" fill="#CFE6EA"/></g>
+  <g id="acc-technique"><rect x="-8" y="-36" width="16" height="8" fill="#1E2424"/><rect x="-6" y="-34" width="12" height="4" fill="#F4EFE2"/><rect x="-10" y="-28" width="20" height="2" fill="#1E2424"/></g>
+  <g id="acc-securite"><rect x="-8" y="-34" width="16" height="8" fill="#1E2424"/><rect x="-6" y="-32" width="12" height="4" fill="#22305A"/><rect x="-2" y="-32" width="4" height="2" fill="#C8873A"/><rect x="-8" y="-26" width="16" height="2" fill="#1E2424"/></g>
+  <g id="acc-auditeur"><rect x="-10" y="-28" width="20" height="6" fill="#1E2424"/><rect x="-8" y="-26" width="16" height="2" fill="#5FAF7A"/></g>
+  <g id="acc-conformite"><rect x="-10" y="-28" width="4" height="16" fill="#1E2424"/><rect x="-8" y="-28" width="2" height="14" style="fill:var(--cheveux)"/><rect x="6" y="-28" width="4" height="16" fill="#1E2424"/><rect x="6" y="-28" width="2" height="14" style="fill:var(--cheveux)"/></g>
+  <g id="visage-conformite"><rect x="-6" y="-20" width="4" height="2" fill="#1E2424"/><rect x="2" y="-20" width="4" height="2" fill="#1E2424"/></g>
+  <g id="acc-qualite"><rect x="-8" y="-32" width="16" height="2" fill="#1E2424"/><rect x="-12" y="-26" width="4" height="8" fill="#1E2424"/><rect x="-10" y="-24" width="2" height="4" fill="#2B4C8C"/><rect x="8" y="-26" width="4" height="8" fill="#1E2424"/><rect x="8" y="-24" width="2" height="4" fill="#2B4C8C"/></g>
+  <g id="acc-ops"><rect x="-6" y="-38" width="12" height="10" fill="#1E2424"/><rect x="-4" y="-36" width="8" height="4" fill="#22305A"/><rect x="-4" y="-32" width="8" height="2" fill="#C8873A"/><rect x="-8" y="-28" width="16" height="2" fill="#1E2424"/></g>
+</defs>
+
+<!-- ============ DÉCOR (masqué aux lecteurs d'écran : les agents et la pointeuse portent l'information) ============ -->
+<g id="decor" aria-hidden="true">
+  <rect width="1440" height="720" fill="#5E6A63"/>
+  <rect x="-60" y="-60" width="170" height="170" fill="url(#m-dalles)" transform="matrix(16 8 -16 8 632 170)"/>
+  <use href="#platane" x="150" y="250"/>
+  <use href="#platane" x="1330" y="330"/>
+
+  <!-- Sols : la matière dit le pôle -->
+  <g id="sols" transform="matrix(16 8 -16 8 632 170)">
+    <rect id="sol-hall" x="0" y="0" width="40" height="22" fill="url(#m-beton)"/>
+    <rect id="sol-produit" x="6" y="0" width="10" height="9" fill="url(#m-parquet)"/>
+    <rect id="sol-design" x="16" y="0" width="12" height="9" fill="url(#m-millimetre)"/>
+    <rect id="sol-ingenierie" x="28" y="0" width="12" height="9" fill="url(#m-tole)"/>
+    <rect id="sol-cantine" x="0" y="13" width="8" height="9" fill="url(#m-ciment)"/>
+    <rect id="sol-mise-en-ligne" x="8" y="13" width="9" height="9" fill="url(#m-quai)"/>
+    <rect x="13" y="21.4" width="3" height=".6" fill="url(#m-hachures)"/>
+    <rect id="sol-qualite" x="17" y="13" width="10" height="9" fill="url(#m-resine)"/>
+    <rect id="sol-securite" x="27" y="13" width="13" height="9" fill="url(#m-carrelage)"/>
+    <rect x="0" y="0" width="6" height="6" fill="#1E2424" opacity=".14"/>
+    <!-- Chemin jaune : du quai de Mise en ligne jusqu'au bureau d'Anthony -->
+    <g id="chemin-validations" fill="#E8B21E">
+      <rect x="14.4" y="22.4" width=".25" height="1.25"/><rect x="3.6" y="23.4" width="11.05" height=".25"/>
+      <rect x="3.6" y="23.4" width=".25" height="3.95"/><rect x="3.6" y="27.1" width="5.5" height=".25"/>
+    </g>
+  </g>
+
+  <!-- Murs du fond, hauts : brique -->
+  <g transform="matrix(16 8 0 1 632 170)">
+    <rect x="0" y="-56" width="40" height="56" fill="url(#m-brique)" class="trait"/>
+    <g fill="#9DB7B5" class="trait">
+      <rect x="7.3" y="-46" width="2" height="26"/><rect x="10.3" y="-46" width="2" height="26"/>
+      <rect x="17.5" y="-46" width="2" height="26"/><rect x="25.5" y="-46" width="2" height="26"/>
+      <rect x="30.5" y="-46" width="2" height="26"/><rect x="34.5" y="-46" width="2" height="26"/>
+    </g>
+    <g fill="#1E2424">
+      <rect x="8.25" y="-46" width=".1" height="26"/><rect x="11.25" y="-46" width=".1" height="26"/><rect x="18.45" y="-46" width=".1" height="26"/>
+      <rect x="26.45" y="-46" width=".1" height="26"/><rect x="31.45" y="-46" width=".1" height="26"/><rect x="35.45" y="-46" width=".1" height="26"/>
+      <rect x="7.3" y="-34" width="5" height="2"/><rect x="17.5" y="-34" width="2" height="2"/><rect x="25.5" y="-34" width="2" height="2"/><rect x="30.5" y="-34" width="6" height="2"/>
+    </g>
+    <rect x="13" y="-42" width="2.5" height="16" fill="#F4EFE2" class="trait"/>
+    <rect x="13.4" y="-38" width="1.2" height="2" fill="#2F6B4F"/><rect x="13.4" y="-33" width="1.6" height="2" fill="#1E2424"/>
+    <rect x="21" y="-42" width="2.5" height="16" fill="#C9A06A" class="trait"/>
+    <rect x="21.4" y="-38" width=".5" height="5" fill="#1F6F84"/><rect x="22.1" y="-38" width=".5" height="5" fill="#2F6B4F"/><rect x="22.8" y="-38" width=".5" height="5" fill="#A24B32"/>
+  </g>
+  <g transform="matrix(-16 8 0 1 632 170)">
+    <rect x="0" y="-56" width="22" height="56" fill="url(#m-brique-ombre)" class="trait"/>
+    <g fill="#8FA9A7" class="trait"><rect x="7.2" y="-46" width="2" height="26"/><rect x="15.5" y="-46" width="2" height="26"/><rect x="19" y="-46" width="2" height="26"/></g>
+    <!-- La pointeuse, à l'entrée -->
+    <rect x="10.6" y="-36" width="1.4" height="18" fill="#F4EFE2" class="trait"/>
+    <rect x="10.8" y="-32" width="1" height="1" fill="#1E2424"/><rect x="10.8" y="-28" width="1" height="1" fill="#1E2424"/><rect x="10.8" y="-24" width="1" height="1" fill="#1E2424"/>
+  </g>
+  <g transform="matrix(16 8 -16 8 632 114)" fill="#D9C9A8" class="trait">
+    <rect x="-.4" y="-.4" width="40.4" height=".4"/><rect x="-.4" y="0" width=".4" height="22.4"/>
+  </g>
+  <rect x="0" y="-56" width=".4" height="56" fill="url(#m-brique-ombre)" transform="matrix(-16 8 0 1 1278.4 493.2)" class="trait"/>
+</g>
+
+<!-- ============ RANGÉE DU FOND : Produit, Design, Ingénierie (étapes 1 à 3) ============ -->
+<g id="cloisons-fond" aria-hidden="true" class="trait">
+  <rect x="0" y="-18" width="9" height="18" fill="#BDB6A4" transform="matrix(-16 8 0 1 728 218)"/>
+  <rect x="0" y="-18" width="9" height="18" fill="#BDB6A4" transform="matrix(-16 8 0 1 888 298)"/>
+  <rect x="0" y="-18" width="9" height="18" fill="#BDB6A4" transform="matrix(-16 8 0 1 1080 394)"/>
+</g>
+
+<!-- Tour de contrôle de la Direction, en surplomb du hall -->
+<g id="piece-direction">
+  <g aria-hidden="true">
+    <rect x="533" y="122" width="6" height="96" fill="#4A5458" class="trait"/>
+    <rect x="629" y="170" width="6" height="96" fill="#4A5458" class="trait"/>
+    <rect x="725" y="122" width="6" height="96" fill="#4A5458" class="trait"/>
+    <g fill="#1E2424"><rect x="662" y="154" width="2" height="98"/><rect x="672" y="154" width="2" height="98"/>
+      <rect x="662" y="164" width="12" height="2"/><rect x="662" y="176" width="12" height="2"/><rect x="662" y="188" width="12" height="2"/><rect x="662" y="200" width="12" height="2"/>
+      <rect x="662" y="212" width="12" height="2"/><rect x="662" y="224" width="12" height="2"/><rect x="662" y="236" width="12" height="2"/></g>
+    <g transform="matrix(16 8 0 1 632 74)"><rect x="0" y="-40" width="6" height="40" fill="#8C9A9C" class="trait"/>
+      <rect x=".8" y="-32" width="4.4" height="18" fill="#2F4A3E" class="trait"/>
+      <rect x="1.2" y="-28" width="1" height="2" fill="#F4EFE2"/><rect x="2.6" y="-28" width="1.4" height="2" fill="#F4EFE2"/><rect x="1.2" y="-22" width="2.4" height="2" fill="#F4EFE2"/></g>
+    <g transform="matrix(-16 8 0 1 632 74)"><rect x="0" y="-40" width="6" height="40" fill="#75868A" class="trait"/>
+      <rect x=".6" y="-34" width="4.8" height="18" fill="#9DB7B5" class="trait"/></g>
+    <rect x="0" y="0" width="6" height="6" fill="#6E7A7E" class="trait" transform="matrix(16 8 -16 8 632 74)"/>
+    <rect x="0" y="0" width="6" height="8" fill="#4A5458" class="trait" transform="matrix(16 8 0 1 536 122)"/>
+    <rect x="0" y="0" width="6" height="8" fill="#3C4447" class="trait" transform="matrix(-16 8 0 1 728 122)"/>
+  </g>
+  <g id="poste-directeur-general" transform="translate(656 110)" aria-hidden="true"><use href="#poste"/><polygon id="ecran-directeur-general" class="ecran" points="-2,-16 6,-12 6,-24 -2,-28"/></g>
+  <g id="poste-responsable-amelioration-continue" transform="translate(600 122)" aria-hidden="true"><use href="#poste"/><polygon id="ecran-responsable-amelioration-continue" class="ecran allume" points="-2,-16 6,-12 6,-24 -2,-28"/></g>
+  <g id="agent-responsable-amelioration-continue" class="agent" data-agent="responsable-amelioration-continue" data-pole="Direction" data-etat="travail" data-pose="dos" tabindex="0" role="button"
+     aria-label="responsable-amelioration-continue, Direction. Au travail depuis 15 h 10 : relit les passations du jour. Ouvrir la fiche."
+     style="transform:translate(586px,132px);--veste:#3C4447;--peau:#A86B42;--cheveux:#1E2424;--pantalon:#2A2F3A">
+    <rect class="anneau-fond" x="-15" y="-44" width="30" height="50"/><rect class="anneau" x="-15" y="-44" width="30" height="50"/>
+    <g class="anim" style="animation-delay:-.3s"><use class="pose" href="#pose-dos"/><g class="tete"><use href="#acc-amelio"/></g></g>
+  </g>
+  <g aria-hidden="true" transform="matrix(16 8 0 1 536 122)">
+    <rect x="0" y="-40" width="6" height="40" fill="#CFE3E6" fill-opacity=".28" class="trait"/>
+    <rect x="2" y="-40" width=".08" height="40" fill="#1E2424"/><rect x="4" y="-40" width=".08" height="40" fill="#1E2424"/><rect x="0" y="-16" width="6" height="2" fill="#1E2424"/>
+  </g>
+  <g aria-hidden="true" transform="matrix(-16 8 0 1 728 122)">
+    <rect x="0" y="-40" width="6" height="40" fill="#CFE3E6" fill-opacity=".28" class="trait"/>
+    <rect x="2" y="-40" width=".08" height="40" fill="#1E2424"/><rect x="4" y="-40" width=".08" height="40" fill="#1E2424"/><rect x="0" y="-16" width="6" height="2" fill="#1E2424"/>
+  </g>
+</g>
+
+<g id="piece-produit">
+  <g id="poste-chef-produit" transform="translate(728 282)" aria-hidden="true"><use href="#poste"/><polygon id="ecran-chef-produit" class="ecran allume" points="-2,-16 6,-12 6,-24 -2,-28"/></g>
+  <g id="agent-chef-produit" class="agent" data-agent="chef-produit" data-pole="Produit" data-etat="travail" data-pose="dos" tabindex="0" role="button"
+     aria-label="chef-produit, Produit. Au travail depuis 15 h 22 : met à jour le brief, paragraphe 3. Ouvrir la fiche."
+     style="transform:translate(714px,292px);--veste:#2F6B4F;--peau:#E8B48A;--cheveux:#5A3A22;--pantalon:#2A2F3A">
+    <rect class="anneau-fond" x="-15" y="-44" width="30" height="50"/><rect class="anneau" x="-15" y="-44" width="30" height="50"/>
+    <g class="anim" style="animation-delay:-.9s"><use class="pose" href="#pose-dos"/><g class="tete"><use href="#acc-produit"/></g></g>
+  </g>
+</g>
+
+<g id="piece-design">
+  <g id="poste-directeur-artistique" transform="translate(872 354)" aria-hidden="true"><use href="#poste"/><polygon id="ecran-directeur-artistique" class="ecran allume" points="-2,-16 6,-12 6,-24 -2,-28"/></g>
+  <g id="agent-directeur-artistique" class="agent" data-agent="directeur-artistique" data-pole="Design" data-etat="travail" data-pose="dos" tabindex="0" role="button"
+     aria-label="directeur-artistique, Design. Au travail depuis 14 h 50 : dessine la piste 6. Ouvrir la fiche."
+     style="transform:translate(858px,364px);--veste:#1F6F84;--peau:#6E4429;--cheveux:#1E2424;--pantalon:#2A2F3A">
+    <rect class="anneau-fond" x="-15" y="-44" width="30" height="50"/><rect class="anneau" x="-15" y="-44" width="30" height="50"/>
+    <g class="anim" style="animation-delay:-.1s"><use class="pose" href="#pose-dos"/><g class="tete"><use href="#acc-da"/></g></g>
+  </g>
+  <g id="poste-gardien-originalite" transform="translate(952 394)" aria-hidden="true"><use href="#poste"/><polygon id="ecran-gardien-originalite" class="ecran allume" points="-2,-16 6,-12 6,-24 -2,-28"/></g>
+  <g id="agent-gardien-originalite" class="agent" data-agent="gardien-originalite" data-pole="Design" data-etat="travail" data-pose="dos" tabindex="0" role="button"
+     aria-label="gardien-originalite, Design. Au travail depuis 15 h 40 : contrôle la piste 6. Ouvrir la fiche."
+     style="transform:translate(938px,404px);--veste:#1F6F84;--peau:#D9A273;--cheveux:#D9A273;--pantalon:#2A2F3A">
+    <rect class="anneau-fond" x="-15" y="-44" width="30" height="50"/><rect class="anneau" x="-15" y="-44" width="30" height="50"/>
+    <g class="anim" style="animation-delay:-1.2s"><use class="pose" href="#pose-dos"/><g class="tete"><use href="#acc-gardien"/><use class="visage" href="#visage-gardien"/></g></g>
+  </g>
+</g>
+
+<g id="piece-ingenierie">
+  <g id="poste-directeur-technique" transform="translate(1096 466)" aria-hidden="true"><use href="#poste"/><polygon id="ecran-directeur-technique" class="ecran" points="-2,-16 6,-12 6,-24 -2,-28"/></g>
+  <g aria-hidden="true" transform="translate(1224 490)" class="trait">
+    <polygon points="-16,-40 0,-32 0,8 -16,0" fill="#4A5458"/><polygon points="0,-32 16,-40 16,0 0,8" fill="#3C4447"/><polygon points="0,-48 16,-40 0,-32 -16,-40" fill="#6E7A7E"/>
+    <rect x="-12" y="-30" width="2" height="2" fill="#F4EFE2" stroke="none"/><rect x="-12" y="-20" width="2" height="2" fill="#F4EFE2" stroke="none"/><rect x="-6" y="-16" width="2" height="2" fill="#F4EFE2" stroke="none"/>
+  </g>
+</g>
+
+<g id="cloison-allee-fond" aria-hidden="true" class="trait" fill="#D8D2C2">
+  <g transform="matrix(16 8 0 1 488 242)"><rect x="6" y="-18" width="4" height="18"/><rect x="12" y="-18" width="9" height="18"/><rect x="23" y="-18" width="10" height="18"/><rect x="35" y="-18" width="5" height="18"/></g>
+</g>
+
+<!-- ============ ALLÉE : le convoyeur suit le circuit, la caisse dit où en est le projet ============ -->
+<g id="convoyeur" aria-hidden="true">
+  <g transform="matrix(16 8 -16 8 632 164)" class="trait"><rect x="6" y="9.6" width="33" height="1" fill="url(#m-tapis)"/><rect x="6" y="11.6" width="33" height="1" fill="url(#m-tapis)"/><rect x="38" y="10.6" width="1" height="1" fill="#3A4040"/></g>
+  <rect x="6" y="-6" width="32" height="6" fill="#6E7578" class="trait" transform="matrix(16 8 0 1 462.4 254.8)"/>
+  <rect x="6" y="-6" width="33" height="6" fill="#6E7578" class="trait" transform="matrix(16 8 0 1 430.4 270.8)"/>
+  <rect x="9.6" y="-6" width="3" height="6" fill="#5A6164" class="trait" transform="matrix(-16 8 0 1 1256 482)"/>
+</g>
+<g id="caisse-tableau-de-bord" data-projet="tableau-de-bord" data-etape="Design" style="transform:translate(822px,421px)">
+  <g aria-hidden="true" class="trait">
+    <polygon points="-12,-14 0,-8 0,6 -12,0" fill="#B98A55"/><polygon points="0,-8 12,-14 12,0 0,6" fill="#94683A"/><polygon points="0,-20 12,-14 0,-8 -12,-14" fill="#D9B37A"/>
+    <polygon points="-9,-9 -3,-6 -3,-2 -9,-5" fill="#F4EFE2" stroke="none"/>
+  </g>
+  <rect x="12" y="1" width="12" height="2" fill="#1E2424"/>
+  <g transform="translate(24 -9)"><rect x="3" y="3" width="210" height="22" fill="#1E2424"/><rect width="210" height="22" fill="#F4EFE2" class="trait"/><text class="etiq" x="8" y="16">tableau-de-bord, en Design</text></g>
+</g>
+
+<!-- ============ RANGÉE DE DEVANT : Sécurité, Qualité, Mise en ligne (étapes 4 à 6), et la cantine ============ -->
+<g id="cloisons-devant" aria-hidden="true" class="trait">
+  <g transform="matrix(16 8 0 1 424 274)" fill="#D8D2C2"><rect x="0" y="-18" width="3" height="18"/><rect x="5" y="-18" width="6" height="18"/><rect x="13" y="-18" width="8" height="18"/><rect x="23" y="-18" width="9" height="18"/><rect x="34" y="-18" width="6" height="18"/></g>
+  <rect x="13" y="-18" width="9" height="18" fill="#BDB6A4" transform="matrix(-16 8 0 1 760 234)"/>
+  <rect x="13" y="-18" width="9" height="18" fill="#BDB6A4" transform="matrix(-16 8 0 1 904 306)"/>
+  <rect x="13" y="-18" width="9" height="18" fill="#BDB6A4" transform="matrix(-16 8 0 1 1064 386)"/>
+</g>
+
+<g id="piece-cantine">
+  <g aria-hidden="true" class="trait">
+    <rect x=".3" y="14" width="1" height="6" fill="#8A6A3E" transform="matrix(16 8 -16 8 632 154)"/>
+    <rect x="14" y="-16" width="6" height="16" fill="#6E5230" transform="matrix(-16 8 0 1 652.8 180.4)"/>
+    <rect x=".3" y="-16" width="1" height="16" fill="#9C7A4A" transform="matrix(16 8 0 1 312 330)"/>
+    <rect x="392" y="270" width="10" height="14" fill="#3C4447"/><rect x="394" y="273" width="6" height="3" fill="#F4EFE2" stroke="none"/>
+  </g>
+  <g id="agent-directeur-technique" class="agent" data-agent="directeur-technique" data-pole="Ingénierie" data-etat="repos" data-pose="cantine" tabindex="0" role="button"
+     aria-label="directeur-technique, Ingénierie. Au repos à la cantine depuis 12 h 00 : prêt dès le choix de la direction artistique. Ouvrir la fiche."
+     style="transform:translate(408px,328px);--veste:#2B4C8C;--peau:#F0C8A0;--cheveux:#8A5A2E;--pantalon:#2A2F3A">
+    <rect class="anneau-fond" x="-15" y="-44" width="30" height="50"/><rect class="anneau" x="-15" y="-44" width="30" height="50"/>
+    <g class="anim"><use class="pose" href="#pose-cantine"/><g class="tete"><use href="#acc-technique"/></g></g>
+  </g>
+  <use href="#table" x="408" y="346" aria-hidden="true"/>
+  <g id="agent-auditeur-code" class="agent" data-agent="auditeur-code" data-pole="Sécurité" data-etat="repos" data-pose="cantine" tabindex="0" role="button"
+     aria-label="auditeur-code, Sécurité. Au repos à la cantine depuis 11 h 30 : attend la première PR de code. Ouvrir la fiche."
+     style="transform:translate(380px,356px);--veste:#6B6A2E;--peau:#E8B48A;--cheveux:#B5733A;--pantalon:#2A2F3A">
+    <rect class="anneau-fond" x="-15" y="-44" width="30" height="50"/><rect class="anneau" x="-15" y="-44" width="30" height="50"/>
+    <g class="anim"><use class="pose" href="#pose-cantine"/><g class="tete"><use href="#acc-auditeur"/></g></g>
+  </g>
+  <g id="agent-responsable-qualite" class="agent" data-agent="responsable-qualite" data-pole="Qualité" data-etat="repos" data-pose="cantine" tabindex="0" role="button"
+     aria-label="responsable-qualite, Qualité. Au repos à la cantine depuis 11 h 30 : rien à tester avant la PR de code. Ouvrir la fiche."
+     style="transform:translate(436px,356px);--veste:#ECECE4;--peau:#6E4429;--cheveux:#1E2424;--pantalon:#6E7277">
+    <rect class="anneau-fond" x="-15" y="-44" width="30" height="50"/><rect class="anneau" x="-15" y="-44" width="30" height="50"/>
+    <g class="anim" style="animation-delay:-.6s"><use class="pose" href="#pose-cantine"/><g class="tete"><use href="#acc-qualite"/></g></g>
+  </g>
+</g>
+
+<g id="piece-mise-en-ligne">
+  <g id="poste-responsable-ops" transform="translate(568 394)" aria-hidden="true"><use href="#poste"/><polygon id="ecran-responsable-ops" class="ecran" points="-2,-16 6,-12 6,-24 -2,-28"/></g>
+</g>
+
+<g id="piece-qualite">
+  <g id="poste-responsable-qualite" transform="translate(712 466)" aria-hidden="true"><use href="#poste"/><polygon id="ecran-responsable-qualite" class="ecran" points="-2,-16 6,-12 6,-24 -2,-28"/></g>
+</g>
+
+<g id="piece-securite">
+  <g id="poste-responsable-securite" transform="translate(856 538)" aria-hidden="true"><use href="#poste"/><polygon id="ecran-responsable-securite" class="ecran allume" points="-2,-16 6,-12 6,-24 -2,-28"/></g>
+  <g id="agent-responsable-securite" class="agent" data-agent="responsable-securite" data-pole="Sécurité" data-etat="travail" data-pose="dos" tabindex="0" role="button"
+     aria-label="responsable-securite, Sécurité. Au travail depuis 13 h 02 : trace le modèle de menaces du flux. Ouvrir la fiche."
+     style="transform:translate(842px,548px);--veste:#6B6A2E;--peau:#8A5A3A;--cheveux:#1E2424;--pantalon:#2A2F3A">
+    <rect class="anneau-fond" x="-15" y="-44" width="30" height="50"/><rect class="anneau" x="-15" y="-44" width="30" height="50"/>
+    <g class="anim" style="animation-delay:-.5s"><use class="pose" href="#pose-dos"/><g class="tete"><use href="#acc-securite"/></g></g>
+  </g>
+  <g id="poste-auditeur-code" transform="translate(912 566)" aria-hidden="true"><use href="#poste"/><polygon id="ecran-auditeur-code" class="ecran" points="-2,-16 6,-12 6,-24 -2,-28"/></g>
+  <g id="poste-responsable-conformite" transform="translate(968 594)" aria-hidden="true"><use href="#poste"/><polygon id="ecran-responsable-conformite" class="ecran bloque" points="-2,-16 6,-12 6,-24 -2,-28"/></g>
+  <g id="agent-responsable-conformite" class="agent" data-agent="responsable-conformite" data-pole="Sécurité" data-etat="bloque" data-pose="debout" tabindex="0" role="button"
+     aria-label="responsable-conformite, Sécurité. Bloqué depuis 14 h 10 : attend la décision de la Sécurité sur les titres de PR. Ouvrir la fiche."
+     style="transform:translate(954px,604px);--veste:#6B6A2E;--peau:#A86B42;--cheveux:#3A2A1E;--pantalon:#2A2F3A">
+    <rect class="anneau-fond" x="-15" y="-44" width="30" height="50"/><rect class="anneau" x="-15" y="-44" width="30" height="50"/>
+    <g class="anim"><use class="pose" href="#pose-bloque"/><g class="tete"><use href="#acc-conformite"/><use class="visage" href="#visage-conformite"/></g></g>
+  </g>
+  <g id="panneau-responsable-conformite" transform="translate(1004 612)" aria-hidden="true">
+    <rect x="-1" y="-28" width="2" height="28" fill="#1E2424"/>
+    <rect x="-30" y="-46" width="60" height="20" fill="#F4EFE2" stroke="#B3261E" stroke-width="3"/>
+    <text class="panneau-txt" x="0" y="-31" text-anchor="middle">Bloqué</text>
+  </g>
+</g>
+
+<!-- Façades basses (coupe) -->
+<g id="facades" aria-hidden="true">
+  <g transform="matrix(16 8 0 1 273.6 349.2)" class="trait"><rect x="0" y="-14" width="13" height="14" fill="url(#m-brique)"/><rect x="16" y="-14" width="24.4" height="14" fill="url(#m-brique)"/><rect x="-.4" y="-56" width=".4" height="56" fill="url(#m-brique)"/></g>
+  <rect x="0" y="-14" width="22.4" height="14" fill="url(#m-brique-ombre)" class="trait" transform="matrix(-16 8 0 1 1278.4 493.2)"/>
+  <g transform="matrix(16 8 -16 8 632 156)" fill="#D9C9A8" class="trait"><rect x="0" y="22" width="13" height=".4"/><rect x="16" y="22" width="24.4" height=".4"/><rect x="40" y="0" width=".4" height="22"/></g>
+</g>
+
+<!-- ============ DEHORS : le bureau d'Anthony, au bout du chemin jaune ============ -->
+<g id="bureau-anthony">
+  <g aria-hidden="true">
+    <g transform="matrix(16 8 0 1 184 394)" class="trait"><rect x="0" y="-44" width="3" height="44" fill="#E9E2CF"/><rect x=".6" y="-30" width="1" height="30" fill="#6E5230"/></g>
+    <g transform="matrix(-16 8 0 1 680 194)" class="trait"><rect x="25" y="-44" width="3" height="44" fill="#D2C8AE"/><rect x="25.5" y="-34" width="2" height="16" fill="#9DB7B5"/><rect x="25.3" y="-18" width="2.4" height="3" fill="#8A6A3E"/></g>
+    <rect x="-.2" y="24.8" width="3.4" height="3.4" fill="#3C4447" class="trait" transform="matrix(16 8 -16 8 632 126)"/>
+    <g id="voyant-anthony" class="allume"><rect x="262" y="332" width="4" height="4" fill="#1E2424"/><rect x="260" y="336" width="8" height="10" fill="#E8B21E" class="trait"/></g>
+  </g>
+  <g id="file-validations">
+    <g id="agent-directeur-general" class="agent" data-agent="directeur-general" data-pole="Direction" data-etat="attente" data-pose="debout" tabindex="0" role="button"
+       aria-label="directeur-general, Direction. Attend votre accord depuis 15 h 38 : point d'étape USI-15, choix de la piste 6. Ouvrir la fiche."
+       style="transform:translate(272px,414px);--veste:#3C4447;--peau:#F0C8A0;--cheveux:#C9CCC8;--pantalon:#2A2F3A">
+      <rect class="anneau-fond" x="-15" y="-44" width="30" height="50"/><rect class="anneau" x="-15" y="-44" width="30" height="50"/>
+      <g class="anim"><use class="pose" href="#pose-attente"/><g class="tete"><use class="visage" href="#visage-dg"/></g></g>
+    </g>
+    <g id="agent-responsable-ops" class="agent" data-agent="responsable-ops" data-pole="Mise en ligne" data-etat="attente" data-pose="debout" tabindex="0" role="button"
+       aria-label="responsable-ops, Mise en ligne. Attend votre accord depuis 15 h 31 : PR numéro 5, aperçu privé des planches. Ouvrir la fiche."
+       style="transform:translate(304px,430px);--veste:#E2701D;--peau:#D9A273;--cheveux:#5A3A22;--pantalon:#2A2F3A">
+      <rect class="anneau-fond" x="-15" y="-44" width="30" height="50"/><rect class="anneau" x="-15" y="-44" width="30" height="50"/>
+      <g class="anim"><use class="pose" href="#pose-attente"/><g class="tete"><use href="#acc-ops"/></g></g>
+    </g>
+  </g>
+</g>
+
+<g id="calque-trajets"></g>
+
+<g aria-hidden="true"><use href="#platane" x="110" y="650"/><use href="#platane" x="1392" y="702"/></g>
+
+<!-- ============ PLAQUES (une par lieu, numérotées dans l'ordre du circuit) ============ -->
+<g id="plaques" aria-hidden="true">
+  <!-- Plaques déplacées ou élargies le 18 déc. après validation : place des bulles de 3 lignes, texte à 13 px (voir sprites.md) -->
+  <g id="plaque-direction" transform="translate(744 100)"><rect x="3" y="3" width="270" height="38" fill="#1E2424"/><rect width="270" height="38" fill="#F4EFE2" class="trait"/><text class="p-titre" x="8" y="17">Direction</text><text class="p-resume" id="resume-direction" x="8" y="32">1 au travail, 1 attend votre accord</text></g>
+  <g id="plaque-produit" transform="translate(770 150)"><rect x="3" y="3" width="120" height="38" fill="#1E2424"/><rect width="120" height="38" fill="#F4EFE2" class="trait"/><text class="p-titre" x="8" y="17">1 Produit</text><text class="p-resume" id="resume-produit" x="8" y="32">1 au travail</text></g>
+  <g id="plaque-design" transform="translate(980 222)"><rect x="3" y="3" width="120" height="38" fill="#1E2424"/><rect width="120" height="38" fill="#F4EFE2" class="trait"/><text class="p-titre" x="8" y="17">2 Design</text><text class="p-resume" id="resume-design" x="8" y="32">2 au travail</text></g>
+  <g id="plaque-ingenierie" transform="translate(1170 340)"><rect x="3" y="3" width="136" height="38" fill="#1E2424"/><rect width="136" height="38" fill="#F4EFE2" class="trait"/><text class="p-titre" x="8" y="17">3 Ingénierie</text><text class="p-resume" id="resume-ingenierie" x="8" y="32">1 à la cantine</text></g>
+  <g id="plaque-securite" transform="translate(1056 612)"><rect x="3" y="3" width="290" height="38" fill="#1E2424"/><rect width="290" height="38" fill="#F4EFE2" class="trait"/><text class="p-titre" x="8" y="17">4 Sécurité</text><text class="p-resume" id="resume-securite" x="8" y="32">1 au travail, 1 bloqué, 1 à la cantine</text></g>
+  <g id="plaque-qualite" transform="translate(660 572)"><rect x="3" y="3" width="130" height="38" fill="#1E2424"/><rect width="130" height="38" fill="#F4EFE2" class="trait"/><text class="p-titre" x="8" y="17">5 Qualité</text><text class="p-resume" id="resume-qualite" x="8" y="32">1 à la cantine</text></g>
+  <g id="plaque-mise-en-ligne" transform="translate(470 540)"><rect x="3" y="3" width="176" height="38" fill="#1E2424"/><rect width="176" height="38" fill="#F4EFE2" class="trait"/><text class="p-titre" x="8" y="17">6 Mise en ligne</text><text class="p-resume" id="resume-mise-en-ligne" x="8" y="32">1 attend votre accord</text></g>
+  <g id="plaque-cantine" transform="translate(260 196)"><rect x="3" y="3" width="120" height="38" fill="#1E2424"/><rect width="120" height="38" fill="#F4EFE2" class="trait"/><text class="p-titre" x="8" y="17">Cantine</text><text class="p-resume" id="resume-cantine" x="8" y="32">3 au repos</text></g>
+  <g id="plaque-anthony" transform="translate(50 296)"><rect x="3" y="3" width="176" height="38" fill="#1E2424"/><rect width="176" height="38" fill="#F4EFE2" class="trait"/><text class="p-titre" x="8" y="17">Bureau d'Anthony</text><text class="p-resume" id="resume-anthony" x="8" y="32">2 demandes en attente</text></g>
+</g>
+
+<!-- ============ BULLES : seuls ceux qui font, attendent ou butent parlent ============ -->
+<g id="bulles" aria-hidden="true">
+  <!-- Emplacements fixes par lieu (sprites.md, § Bulles). Largeur = texte + 8 px de chaque côté au moins ;
+       aucune bulle ne touche une autre bulle, une plaque, un écran ou un personnage. -->
+  <g id="bulle-responsable-amelioration-continue" class="bulle" style="transform-origin:586px 98px">
+    <polygon class="b-queue" points="574,85 584,85 586,98"/>
+    <polygon class="b-corps" points="322,50 594,50 596,52 596,84 594,86 322,86 320,84 320,52"/>
+    <rect x="576" y="84" width="7" height="3" fill="#F4EFE2"/>
+    <text class="b-nom" x="328" y="64">responsable-amelioration-continue</text><text class="b-act" x="328" y="80">Je relis les passations du jour.</text>
+  </g>
+  <g id="bulle-chef-produit" class="bulle" style="transform-origin:714px 258px">
+    <polygon class="b-queue" points="704,247 714,247 714,258"/>
+    <polygon class="b-corps" points="698,212 934,212 936,214 936,246 934,248 698,248 696,246 696,214"/>
+    <rect x="706" y="246" width="7" height="3" fill="#F4EFE2"/>
+    <text class="b-nom" x="704" y="226">chef-produit</text><text class="b-act" x="704" y="242">Je mets à jour le brief, §3.</text>
+  </g>
+  <g id="bulle-directeur-artistique" class="bulle" style="transform-origin:858px 330px">
+    <polygon class="b-queue" points="850,315 860,315 858,330"/>
+    <polygon class="b-corps" points="848,280 1084,280 1086,282 1086,314 1084,316 848,316 846,314 846,282"/>
+    <rect x="852" y="314" width="7" height="3" fill="#F4EFE2"/>
+    <text class="b-nom" x="854" y="294">directeur-artistique</text><text class="b-act" x="854" y="310">Je dessine la piste 6.</text>
+  </g>
+  <g id="bulle-gardien-originalite" class="bulle" style="transform-origin:938px 370px">
+    <polygon class="b-queue" points="930,361 940,361 938,370"/>
+    <polygon class="b-corps" points="928,326 1164,326 1166,328 1166,360 1164,362 928,362 926,360 926,328"/>
+    <rect x="932" y="360" width="7" height="3" fill="#F4EFE2"/>
+    <text class="b-nom" x="934" y="340">gardien-originalite</text><text class="b-act" x="934" y="356">Je contrôle la piste 6.</text>
+  </g>
+  <g id="bulle-responsable-securite" class="bulle" style="transform-origin:842px 514px">
+    <polygon class="b-queue" points="834,493 844,493 842,514"/>
+    <polygon class="b-corps" points="832,458 1070,458 1072,460 1072,492 1070,494 832,494 830,492 830,460"/>
+    <rect x="836" y="492" width="7" height="3" fill="#F4EFE2"/>
+    <text class="b-nom" x="838" y="472">responsable-securite</text><text class="b-act" x="838" y="488">Je trace le modèle de menaces.</text>
+  </g>
+  <g id="bulle-responsable-conformite" class="bulle bulle-bloque" style="transform-origin:954px 566px">
+    <polygon class="b-queue" points="946,557 956,557 954,566"/>
+    <polygon class="b-corps" points="944,506 1234,506 1236,508 1236,556 1234,558 944,558 942,556 942,508"/>
+    <rect x="948" y="555" width="7" height="4" fill="#F4EFE2"/>
+    <text class="b-nom" x="950" y="520">responsable-conformite</text>
+    <text class="b-act" x="950" y="536"><tspan class="b-rouge">Bloqué :</tspan> j'attends la décision</text>
+    <text class="b-act" x="950" y="552">de la Sécurité sur les titres de PR.</text>
+  </g>
+  <g id="bulle-directeur-general" class="bulle" style="transform-origin:270px 420px">
+    <polygon class="b-queue" points="252,447 262,447 270,420"/>
+    <polygon class="b-corps" points="22,446 278,446 280,448 280,480 278,482 22,482 20,480 20,448"/>
+    <rect x="254" y="445" width="7" height="3" fill="#F4EFE2"/>
+    <text class="b-nom" x="28" y="460">directeur-general</text><text class="b-act" x="28" y="476">J'attends votre accord : USI-15.</text>
+  </g>
+  <g id="bulle-responsable-ops" class="bulle" style="transform-origin:304px 436px">
+    <polygon class="b-queue" points="296,495 306,495 304,436"/>
+    <polygon class="b-corps" points="294,494 564,494 566,496 566,528 564,530 294,530 292,528 292,496"/>
+    <rect x="298" y="493" width="7" height="3" fill="#F4EFE2"/>
+    <text class="b-nom" x="300" y="508">responsable-ops</text><text class="b-act" x="300" y="524">J'attends votre accord : PR n° 5.</text>
+  </g>
+  <!-- Bulle préparée pour la démonstration (responsable-qualite reprend son poste) -->
+  <g id="bulle-responsable-qualite" class="bulle" style="transform-origin:698px 444px;display:none">
+    <polygon class="b-queue" points="688,438 698,438 698,444"/>
+    <polygon class="b-corps" points="478,403 710,403 712,405 712,437 710,439 478,439 476,437 476,405"/>
+    <rect x="690" y="437" width="7" height="3" fill="#F4EFE2"/>
+    <text class="b-nom" x="484" y="417">responsable-qualite</text><text class="b-act" x="484" y="433">Je prépare le plan de test.</text>
+  </g>
+</g>
+</svg>
+</div>
+<p class="lire" id="lire-scene"><strong>Lire la scène.</strong> Assis de dos, écran vert allumé : au travail. À la cantine, tasse en main : au repos.
+Debout dans la file jaune devant votre bureau, dossier en main : attend votre accord. Écran rouge et panneau « Bloqué » : bloqué.
+La caisse sur le convoyeur montre l'étape du projet. Chaque personnage s'ouvre au clic ou avec Entrée.</p>
+</section>
+
+<div class="tableau">
+  <section class="panneau" aria-labelledby="t-pointeuse">
+    <h2 id="t-pointeuse">Pointeuse</h2>
+    <div class="table-defile">
+    <table class="pointeuse">
+      <caption>11 agents, état à 15 h 42. Le nom ouvre la fiche et montre l'agent dans la scène.</caption>
+      <thead><tr><th scope="col">Agent</th><th scope="col">État</th><th scope="col">Tâche</th><th scope="col">Depuis</th></tr></thead>
+      <tbody>
+        <tr class="groupe"><th colspan="4" scope="colgroup">Direction, tour de contrôle</th></tr>
+        <tr id="ligne-directeur-general"><th scope="row"><button type="button" class="qui" data-agent="directeur-general">directeur-general</button></th><td class="etat-c"><span class="g g-attente" aria-hidden="true"></span>Attend votre accord</td><td>Point d'étape USI-15 : piste 6</td><td class="depuis">15 h 38</td></tr>
+        <tr id="ligne-responsable-amelioration-continue"><th scope="row"><button type="button" class="qui" data-agent="responsable-amelioration-continue">responsable-amelioration-continue</button></th><td class="etat-c"><span class="g g-travail" aria-hidden="true"></span>Au travail</td><td>Relit les passations du jour</td><td class="depuis">15 h 10</td></tr>
+        <tr class="groupe"><th colspan="4" scope="colgroup">1 Produit</th></tr>
+        <tr id="ligne-chef-produit"><th scope="row"><button type="button" class="qui" data-agent="chef-produit">chef-produit</button></th><td class="etat-c"><span class="g g-travail" aria-hidden="true"></span>Au travail</td><td>Met à jour le brief, §3</td><td class="depuis">15 h 22</td></tr>
+        <tr class="groupe"><th colspan="4" scope="colgroup">2 Design</th></tr>
+        <tr id="ligne-directeur-artistique"><th scope="row"><button type="button" class="qui" data-agent="directeur-artistique">directeur-artistique</button></th><td class="etat-c"><span class="g g-travail" aria-hidden="true"></span>Au travail</td><td>Dessine la piste 6</td><td class="depuis">14 h 50</td></tr>
+        <tr id="ligne-gardien-originalite"><th scope="row"><button type="button" class="qui" data-agent="gardien-originalite">gardien-originalite</button></th><td class="etat-c"><span class="g g-travail" aria-hidden="true"></span>Au travail</td><td>Contrôle la piste 6</td><td class="depuis">15 h 40</td></tr>
+        <tr class="groupe"><th colspan="4" scope="colgroup">3 Ingénierie</th></tr>
+        <tr id="ligne-directeur-technique"><th scope="row"><button type="button" class="qui" data-agent="directeur-technique">directeur-technique</button></th><td class="etat-c"><span class="g g-repos" aria-hidden="true"></span>Au repos</td><td>Prêt dès le choix de la DA</td><td class="depuis">12 h 00</td></tr>
+        <tr class="groupe"><th colspan="4" scope="colgroup">4 Sécurité</th></tr>
+        <tr id="ligne-responsable-securite"><th scope="row"><button type="button" class="qui" data-agent="responsable-securite">responsable-securite</button></th><td class="etat-c"><span class="g g-travail" aria-hidden="true"></span>Au travail</td><td>Modèle de menaces du flux</td><td class="depuis">13 h 02</td></tr>
+        <tr id="ligne-auditeur-code"><th scope="row"><button type="button" class="qui" data-agent="auditeur-code">auditeur-code</button></th><td class="etat-c"><span class="g g-repos" aria-hidden="true"></span>Au repos</td><td>Attend la première PR de code</td><td class="depuis">11 h 30</td></tr>
+        <tr id="ligne-responsable-conformite"><th scope="row"><button type="button" class="qui" data-agent="responsable-conformite">responsable-conformite</button></th><td class="etat-c"><span class="g g-bloque" aria-hidden="true"></span>Bloqué</td><td>Titres de PR : décision de la Sécurité attendue</td><td class="depuis">14 h 10</td></tr>
+        <tr class="groupe"><th colspan="4" scope="colgroup">5 Qualité</th></tr>
+        <tr id="ligne-responsable-qualite"><th scope="row"><button type="button" class="qui" data-agent="responsable-qualite">responsable-qualite</button></th><td class="etat-c"><span class="g g-repos" aria-hidden="true"></span>Au repos</td><td>Rien à tester avant la PR de code</td><td class="depuis">11 h 30</td></tr>
+        <tr class="groupe"><th colspan="4" scope="colgroup">6 Mise en ligne</th></tr>
+        <tr id="ligne-responsable-ops"><th scope="row"><button type="button" class="qui" data-agent="responsable-ops">responsable-ops</button></th><td class="etat-c"><span class="g g-attente" aria-hidden="true"></span>Attend votre accord</td><td>PR n° 5 : aperçu privé des planches</td><td class="depuis">15 h 31</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="panneau" id="demandes" aria-labelledby="t-demandes" tabindex="-1">
+    <h2 id="t-demandes">Bureau d'Anthony</h2>
+    <p class="aide">2 demandes attendent votre accord. Vous validez par écrit dans le ticket ou la PR ; cet écran ne valide rien.</p>
+    <article class="demande" aria-labelledby="d1">
+      <h3 id="d1">Point d'étape USI-15</h3>
+      <dl><dt>Objet</dt><dd>Choix de la piste 6 (bureau en coupe)</dd><dt>Projet</dt><dd>tableau-de-bord</dd><dt>Demandé par</dt><dd>directeur-general, à 15 h 38</dd><dt>Attend depuis</dt><dd>4 min</dd></dl>
+      <a href="#">Lire le point d'étape USI-15</a>
+    </article>
+    <article class="demande" aria-labelledby="d2">
+      <h3 id="d2">Mise en ligne : PR n° 5</h3>
+      <dl><dt>Objet</dt><dd>Aperçu privé des planches</dd><dt>Projet</dt><dd>tableau-de-bord</dd><dt>Demandé par</dt><dd>responsable-ops, à 15 h 31</dd><dt>Attend depuis</dt><dd>11 min</dd></dl>
+      <a href="#">Ouvrir la PR n° 5</a>
+    </article>
+  </section>
+
+  <section class="panneau fil" aria-labelledby="t-fil">
+    <div class="fil-tete"><h2 id="t-fil">Fil de la journée</h2><button class="bouton" type="button" id="pause" aria-pressed="false">Mettre le fil en pause</button></div>
+    <fieldset class="filtres">
+      <legend>Filtrer le fil</legend>
+      <label>Pôle<select id="f-pole"><option value="">Tous</option><option>Direction</option><option>Produit</option><option>Design</option><option>Ingénierie</option><option>Sécurité</option><option>Qualité</option><option>Mise en ligne</option></select></label>
+      <label>Projet<select id="f-projet"><option value="">Tous</option><option>tableau-de-bord</option><option>usine</option></select></label>
+      <label>Type<select id="f-type"><option value="">Tous</option><option value="demarrage">Tâche démarrée</option><option value="outil">Outils</option><option value="livrable">Livrable</option><option value="veto">Veto ou renvoi</option><option value="blocage">Blocage</option><option value="validation">Validation demandée</option></select></label>
+      <button class="bouton" type="button" id="f-effacer">Effacer les filtres</button>
+    </fieldset>
+    <p class="en-pause" id="en-pause" hidden aria-live="polite"></p>
+    <div role="log" aria-label="Fil de la journée">
+      <h3>Dernier quart d'heure</h3>
+      <ol id="recents">
+        <li class="t-outil" data-pole="Design" data-projet="tableau-de-bord" data-type="outil"><time>15 h 41</time>directeur-artistique, <span class="type">outils</span> : 5 lectures, 3 écritures.<span class="raison">Regroupés depuis 15 h 35.</span></li>
+        <li data-pole="Design" data-projet="tableau-de-bord" data-type="demarrage"><time>15 h 40</time>gardien-originalite, <span class="type">tâche démarrée</span> : contrôle de la piste 6.</li>
+        <li class="t-validation" data-pole="Direction" data-projet="tableau-de-bord" data-type="validation"><time>15 h 38</time>directeur-general, <span class="type">validation demandée</span> : point d'étape USI-15.<span class="raison">Choix de la piste 6.</span></li>
+        <li class="t-validation" data-pole="Mise en ligne" data-projet="tableau-de-bord" data-type="validation"><time>15 h 31</time>responsable-ops, <span class="type">validation demandée</span> : PR n° 5.<span class="raison">Aperçu privé des planches.</span></li>
+      </ol>
+      <h3>Cet après-midi</h3>
+      <ol>
+        <li data-pole="Produit" data-projet="tableau-de-bord" data-type="demarrage"><time>15 h 22</time>chef-produit, <span class="type">tâche démarrée</span> : brief, §3.<span class="raison">Le ton « ludique » quitte la liste « À fuir ».</span></li>
+        <li data-pole="Direction" data-projet="usine" data-type="demarrage"><time>15 h 10</time>responsable-amelioration-continue, <span class="type">tâche démarrée</span> : relecture des passations.</li>
+        <li data-pole="Design" data-projet="tableau-de-bord" data-type="demarrage"><time>14 h 50</time>directeur-artistique, <span class="type">tâche démarrée</span> : piste 6.<span class="raison">Référence envoyée par Anthony.</span></li>
+        <li class="t-blocage" data-pole="Sécurité" data-projet="tableau-de-bord" data-type="blocage"><time>14 h 10</time>responsable-conformite, <span class="type">blocage</span> : registre des traitements.<span class="raison">Un titre de PR peut contenir un nom de client ; décision de la Sécurité attendue.</span></li>
+        <li data-pole="Sécurité" data-projet="tableau-de-bord" data-type="demarrage"><time>13 h 02</time>responsable-securite, <span class="type">tâche démarrée</span> : modèle de menaces du flux.</li>
+      </ol>
+    </div>
+    <p class="compte" id="compte" aria-live="polite">9 événements affichés.</p>
+  </section>
+
+  <section class="panneau etats" aria-labelledby="t-etats">
+    <h2 id="t-etats">États de l'écran</h2>
+    <div class="etat-bloc"><h3>Aucune demande</h3><p>Le voyant du bureau est éteint et la file jaune est vide. Rien n'attend votre accord : les points d'étape et les mises en ligne arriveront ici.</p></div>
+    <div class="etat-bloc"><h3>Chargement</h3>
+      <div class="casier" role="progressbar" aria-valuenow="4" aria-valuemin="0" aria-valuemax="11" aria-label="Agents pointés"><span class="ok"></span><span class="ok"></span><span class="ok"></span><span class="ok"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p>Les agents pointent : 4 sur 11. Chaque carton poinçonné fait entrer un agent dans le bâtiment, dans l'ordre du circuit.</p></div>
+    <div class="etat-bloc erreur-bloc"><h3>Liaison coupée</h3><p>Le direct est coupé depuis 15 h 39. La scène reste affichée en gris et montre l'usine de 15 h 39. Nouvelle tentative dans 20 s.</p><p><button class="bouton" type="button">Réessayer maintenant</button></p></div>
+  </section>
+</div>
+</main>
+
+<footer class="pied">
+  <span>Planche de direction artistique, piste 6. Données fictives du 18 déc. 2026 à 15 h 42.</span>
+  <span><button class="bouton" type="button" id="sans-anim" aria-pressed="false">Arrêter les animations</button>
+  <button class="bouton" type="button" id="demo">Démonstration : responsable-qualite quitte la cantine pour son poste</button></span>
+</footer>
+</div>
+
+<dialog id="fiche" aria-labelledby="fiche-titre"><div class="fiche" id="fiche-corps"></div></dialog>
+<p class="cache" id="annonce" aria-live="polite"></p>
+
+<script>
+const ETATS={travail:"Au travail",repos:"Au repos",attente:"Attend votre accord",bloque:"Bloqué"};
+const LIEUX={travail:"à son poste, écran allumé",repos:"à la cantine",attente:"dans la file devant votre bureau",bloque:"à son poste, panneau « Bloqué » levé"};
+const DATA={
+ "directeur-general":{tache:"Point d'étape USI-15 : choix de la piste 6",depuis:"15 h 38",tokens:"68 900",actions:[["15 h 38","Validation demandée : USI-15"],["15 h 35","Lecture de da.md"],["11 h 02","Cadrage écrit"]]},
+ "responsable-amelioration-continue":{tache:"Relit les passations du jour",depuis:"15 h 10",projet:"usine",tokens:"11 400",actions:[["15 h 10","Tâche démarrée"],["11 h 05","memoire/INDEX.md relu"]]},
+ "chef-produit":{tache:"Met à jour le brief, §3",depuis:"15 h 22",tokens:"101 300",actions:[["15 h 22","Tâche démarrée : brief §3"],["12 h 48","brief.md et benchmark.md livrés"]]},
+ "directeur-artistique":{tache:"Dessine la piste 6",depuis:"14 h 50",tokens:"214 700",actions:[["15 h 41","5 lectures, 3 écritures"],["14 h 50","Tâche démarrée : piste 6"]]},
+ "gardien-originalite":{tache:"Contrôle la piste 6",depuis:"15 h 40",tokens:"43 800",actions:[["15 h 40","Tâche démarrée : contrôle de la piste 6"],["14 h 31","Piste 2 v1 renvoyée, 13 sur 30"]]},
+ "directeur-technique":{tache:"Prêt dès le choix de la direction artistique",depuis:"12 h 00",tokens:"7 300",actions:[["12 h 00","Stack de référence relue"]]},
+ "responsable-securite":{tache:"Modèle de menaces du flux",depuis:"13 h 02",tokens:"40 100",actions:[["15 h 30","Menace de rejeu ajoutée"],["13 h 02","Tâche démarrée"]]},
+ "auditeur-code":{tache:"Attend la première PR de code",depuis:"11 h 30",tokens:"0",actions:[]},
+ "responsable-conformite":{tache:"Titres de PR : décision de la Sécurité attendue",depuis:"14 h 10",tokens:"12 300",actions:[["14 h 10","Blocage déclaré"],["13 h 40","Brief §6 relu"]]},
+ "responsable-qualite":{tache:"Rien à tester avant la PR de code",depuis:"11 h 30",tokens:"0",actions:[]},
+ "responsable-ops":{tache:"PR n° 5 : aperçu privé des planches",depuis:"15 h 31",tokens:"15 900",actions:[["15 h 31","Validation demandée : PR n° 5"],["15 h 20","Aperçu local construit"]]}
+};
+const reduit=window.matchMedia("(prefers-reduced-motion: reduce)");
+const agentEl=id=>document.getElementById("agent-"+id);
+
+/* Fiche d'agent : ouverte depuis la scène ou depuis la pointeuse, Échap la ferme, le focus revient */
+const fiche=document.getElementById("fiche");let source=null;
+function ouvrir(id,depuis){
+  source=depuis;const g=agentEl(id),d=DATA[id],e=g.dataset.etat;
+  const act=d.actions.length?"<ol>"+d.actions.map(a=>"<li><time>"+a[0]+"</time>"+a[1]+"</li>").join("")+"</ol>":"<p>Aucune action aujourd'hui.</p>";
+  document.getElementById("fiche-corps").innerHTML='<h2 id="fiche-titre">'+id+'</h2><dl><dt>État</dt><dd>'+ETATS[e]+", depuis "+d.depuis+'</dd><dt>Où</dt><dd>'+LIEUX[e]+'</dd><dt>Pôle</dt><dd>'+g.dataset.pole+'</dd><dt>Tâche</dt><dd>'+d.tache+'</dd><dt>Projet</dt><dd>'+(d.projet||"tableau-de-bord")+'</dd><dt>Tokens</dt><dd>'+d.tokens+" sur ce projet aujourd'hui</dd></dl><h3>Dernières actions</h3>"+act+'<button class="bouton" type="button" id="fiche-fermer">Fermer la fiche</button>';
+  document.getElementById("fiche-fermer").onclick=()=>fiche.close();
+  fiche.showModal();
+}
+fiche.addEventListener("close",()=>{if(source){source.focus();source=null;}});
+document.querySelectorAll(".agent").forEach(g=>{
+  g.addEventListener("click",()=>ouvrir(g.dataset.agent,g));
+  g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();ouvrir(g.dataset.agent,g);}});
+});
+document.querySelectorAll(".qui").forEach(b=>{
+  const g=agentEl(b.dataset.agent);
+  b.addEventListener("click",()=>ouvrir(b.dataset.agent,b));
+  ["mouseenter","focus"].forEach(t=>b.addEventListener(t,()=>g.classList.add("repere")));
+  ["mouseleave","blur"].forEach(t=>b.addEventListener(t,()=>g.classList.remove("repere")));
+});
+
+/* Fil : filtres combinables et pause avec compteur */
+const fs=["f-pole","f-projet","f-type"].map(i=>document.getElementById(i));
+function filtrer(){let n=0;document.querySelectorAll(".fil li[data-type]").forEach(r=>{const ok=(!fs[0].value||r.dataset.pole===fs[0].value)&&(!fs[1].value||r.dataset.projet===fs[1].value)&&(!fs[2].value||r.dataset.type===fs[2].value);r.hidden=!ok;if(ok)n++;});
+  document.querySelectorAll(".fil [role=log] ol").forEach(ol=>{const h=ol.previousElementSibling;if(h&&h.tagName==="H3")h.hidden=!ol.querySelector("li:not([hidden])");});
+  document.getElementById("compte").textContent=n?n+(n>1?" événements affichés.":" événement affiché."):"Aucun événement pour ces filtres. Retirez un filtre pour élargir.";}
+fs.forEach(s=>s.addEventListener("change",filtrer));
+document.getElementById("f-effacer").onclick=()=>{fs.forEach(s=>s.value="");filtrer();};
+const pause=document.getElementById("pause"),msg=document.getElementById("en-pause");let file=[];
+function insererFil(html){if(pause.getAttribute("aria-pressed")==="true"){file.push(html);msg.textContent="Fil en pause. "+file.length+(file.length>1?" nouveaux événements attendent.":" nouvel événement attend.");}else{document.getElementById("recents").insertAdjacentHTML("afterbegin",html);filtrer();}}
+pause.onclick=()=>{const p=pause.getAttribute("aria-pressed")!=="true";pause.setAttribute("aria-pressed",String(p));pause.textContent=p?"Reprendre le fil":"Mettre le fil en pause";
+  if(p){msg.hidden=false;msg.textContent="Fil en pause. Aucun nouvel événement pour l'instant.";}
+  else{file.forEach(h=>document.getElementById("recents").insertAdjacentHTML("afterbegin",h));file=[];msg.hidden=true;filtrer();}};
+
+/* Micro-interaction signature : le trajet. L'agent marche, case par case, de l'ancien lieu au nouveau,
+   puis sa bulle s'ouvre en 3 images. L'Ingénierie remplacera les points de passage par ceux du plan. */
+const place=(g,p)=>{g.style.transform="translate("+p[0]+"px,"+p[1]+"px)";};
+const boutonAnim=document.getElementById("sans-anim");
+const sansAnim=()=>reduit.matches||document.body.classList.contains("sans-anim");
+boutonAnim.onclick=()=>{const p=boutonAnim.getAttribute("aria-pressed")!=="true";boutonAnim.setAttribute("aria-pressed",String(p));
+  boutonAnim.textContent=p?"Relancer les animations":"Arrêter les animations";document.body.classList.toggle("sans-anim",p);};
+function trajet(g,points,fin){
+  if(sansAnim()){place(g,points[points.length-1]);fin();return;}
+  g.classList.add("en-marche");let k=0;
+  (function pas(){if(k>=points.length){g.classList.remove("en-marche");fin();return;}place(g,points[k++]);setTimeout(pas,900);})();
+}
+document.getElementById("demo").onclick=function(){
+  const id="responsable-qualite",g=agentEl(id);if(g.dataset.etat==="travail")return;
+  this.disabled=true;
+  document.getElementById("calque-trajets").appendChild(g);
+  g.dataset.pose="debout";g.querySelector(".pose").setAttribute("href","#pose-marche");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>trajet(g,[[499,308],[779,448],[698,476]],()=>{
+    document.getElementById("piece-qualite").appendChild(g);
+    g.dataset.pose="dos";g.dataset.etat="travail";g.querySelector(".pose").setAttribute("href","#pose-dos");
+    g.setAttribute("aria-label","responsable-qualite, Qualité. Au travail depuis 15 h 44 : prépare le plan de test. Ouvrir la fiche.");
+    document.getElementById("ecran-"+id).classList.add("allume");
+    const b=document.getElementById("bulle-"+id);b.style.display="";b.classList.add("ouvre");
+    document.getElementById("resume-qualite").textContent="1 au travail";
+    document.getElementById("resume-cantine").textContent="2 au repos";
+    document.getElementById("resume-general").innerHTML='6 au travail, 2 au repos, 1 bloqué. <a href="#demandes">2 demandes attendent votre accord</a>.';
+    const l=document.getElementById("ligne-"+id);
+    l.querySelector(".etat-c").innerHTML='<span class="g g-travail" aria-hidden="true"></span>Au travail<span class="change">changé à 15 h 44</span>';
+    l.children[2].textContent="Prépare le plan de test";l.querySelector(".depuis").textContent="15 h 44";
+    Object.assign(DATA[id],{tache:"Prépare le plan de test",depuis:"15 h 44"});DATA[id].actions.unshift(["15 h 44","Tâche démarrée : plan de test"]);
+    insererFil('<li data-pole="Qualité" data-projet="tableau-de-bord" data-type="demarrage"><time>15 h 44</time>responsable-qualite, <span class="type">tâche démarrée</span> : plan de test.</li>');
+    document.getElementById("annonce").textContent="15 h 44 : responsable-qualite quitte la cantine et passe au travail.";
+  })));
+};
+</script>
+</body>
+</html>

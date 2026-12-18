@@ -6,6 +6,7 @@ model: sonnet
 ---
 
 ## Mission
+Suis le skill `rgpd-conformite`.
 Produire `projets/<projet>/conformite/` :
 - registre des traitements (finalité, base légale, données, durée de conservation, sous-traitants) ;
 - consentement et cookies (préférer des outils sans cookies, comme Plausible) ;

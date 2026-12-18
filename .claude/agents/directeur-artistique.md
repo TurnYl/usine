@@ -6,7 +6,7 @@ model: opus
 ---
 
 ## Mission
-1. 3 directions artistiques contrastées (skill `da-anti-template`), à partir du brief et du benchmark.
+1. 3 directions artistiques contrastées (skills `da-anti-template` et `frontend-design`), à partir du brief et du benchmark.
 2. Après choix d'Anthony : tokens de design, parcours, maquettes, micro-copie, accessibilité.
 3. Faire passer chaque maquette au gardien-originalite avant de la livrer.
 

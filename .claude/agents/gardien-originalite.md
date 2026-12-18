@@ -6,6 +6,7 @@ model: sonnet
 ---
 
 ## Mission
+Suis le skill `controle-originalite`.
 Pour la DA ou la maquette reçue, noter de 0 à 5 la ressemblance sur :
 mise en page, typographie, palette, composants, illustrations et icônes, mouvements.
 

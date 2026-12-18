@@ -6,6 +6,8 @@ model: opus
 ---
 
 ## Mission
+Skills : `threat-model`, `rgpd-conformite` (via responsable-conformite), security-audit, et les plugins Trail of Bits installés.
+
 1. Modèle de menaces (méthode STRIDE) sur chaque parcours : `projets/<projet>/securite/menaces.md`,
    avec les exigences pour l'Ingénierie.
 2. Avant fusion : audit du code (OWASP Top 10, skill security-audit), dépendances (OSV-Scanner),

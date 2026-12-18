@@ -26,8 +26,15 @@ pour les points d'étape et chaque mise en ligne.
 - Agents en place : directeur-general, responsable-amelioration-continue, chef-produit,
   directeur-artistique, gardien-originalite, directeur-technique, responsable-securite,
   auditeur-code, responsable-conformite, responsable-qualite, responsable-ops.
-- Skills en place : memoire-usine, retrospective, da-anti-template.
-- À créer ensuite : les autres sous-agents de l'organigramme et 11 skills
-  (cadrage-projet, point-orchestrateur, benchmark-concurrence, brief-produit, design-tokens,
-  controle-originalite, nouveau-projet, threat-model, rgpd-conformite, porte-qualite, mise-en-ligne-ue).
+- Skills de l'usine : memoire-usine, retrospective, da-anti-template, cadrage-projet, point-orchestrateur,
+  benchmark-concurrence, brief-produit, design-tokens, controle-originalite, nouveau-projet, threat-model,
+  rgpd-conformite, porte-qualite, mise-en-ligne-ue.
+- Skill récupéré : frontend-design (Anthropic, Apache 2.0).
+- À installer sur le poste qui lance l'usine (détail : `memoire/decisions/0004-skills-externes.md`) :
+  ```bash
+  npx skills add vercel-labs/agent-skills
+  npx skills add vercel/next.js --skill next-performance
+  ```
+  puis dans Claude Code : `/plugin marketplace add trailofbits/skills`.
+- À créer ensuite : les autres sous-agents de l'organigramme, au fil du pilote.
 - Premier projet : le tableau de bord des agents en temps réel.

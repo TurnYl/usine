@@ -6,6 +6,8 @@ model: opus
 ---
 
 ## Mission
+Skills : `benchmark-concurrence`, puis `brief-produit`.
+
 Produire `projets/<projet>/brief.md` : problème, utilisateurs, parcours clés, user stories,
 critères d'acceptation, données personnelles traitées, hors périmètre.
 

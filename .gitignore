@@ -1,0 +1,12 @@
+# Filet de sécurité à la racine : aucune dépendance, build ou donnée locale ne doit être commitée,
+# même quand le .gitignore d'une app n'existe pas sur la branche en cours.
+node_modules/
+.next/
+.data/
+.e2e/
+.lighthouseci/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.env
+.env.*

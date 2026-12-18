@@ -1,0 +1,38 @@
+---
+name: da-anti-template
+description: À utiliser par le pôle Design pour créer les directions artistiques d'un projet à partir du brief et du benchmark. Produit 3 pistes contrastées qui ne ressemblent ni aux concurrents ni aux templates courants.
+---
+
+# Direction artistique anti-template
+
+## Entrées
+- `projets/<projet>/brief.md` (cible, ton, contraintes).
+- Benchmark du pôle Produit et sa liste « à éviter ».
+
+## Méthode
+1. **Extraire l'ADN** : 3 mots qui décrivent la personnalité du projet, et 3 mots qu'il ne doit surtout pas évoquer.
+2. **Chercher hors du web** : pour chaque piste, une source d'inspiration non numérique
+   (affiche, signalétique, édition, architecture, textile, packaging…). La nommer.
+3. **Produire 3 pistes contrastées**. Chacune fixe :
+   - palette (5 à 7 couleurs, avec rôle de chacune et contrastes AA vérifiés) ;
+   - typographies (titre et texte ; jamais la police par défaut du système ou du framework) ;
+   - grille et mise en page (au moins une rupture de grille assumée) ;
+   - formes et composants signature (boutons, cartes, champs) ;
+   - mouvement (une micro-interaction signature) ;
+   - illustration ou image (style précis, pas de banque d'images générique).
+4. **Passer chaque piste au `gardien-originalite`**. Une piste renvoyée est retravaillée ou remplacée.
+5. **Livrer** `projets/<projet>/design/da.md` : les 3 pistes, une planche HTML par piste,
+   et la recommandation du directeur artistique.
+
+## Clichés interdits (liste vivante : la rétrospective l'enrichit)
+- Héros centré sur dégradé violet-bleu, titre géant + sous-titre gris + deux boutons.
+- Grille de 3 cartes identiques à icône ronde.
+- Inter, Roboto ou police système par défaut sans raison.
+- Illustrations 3D « blob », personnages plats génériques, emoji en guise d'icônes.
+- Carrousel de témoignages, logos clients en gris, « Trusted by ».
+- Ombres douces partout et rayons de 12 px sur tout.
+- Mode sombre néon par défaut pour faire « tech ».
+
+## Garde-fous
+- L'originalité ne passe jamais avant l'accessibilité : contraste AA, focus visible, tailles lisibles.
+- Une piste doit rester réalisable avec la stack de référence et sans dégrader la performance.

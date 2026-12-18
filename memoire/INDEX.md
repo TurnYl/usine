@@ -1,0 +1,20 @@
+# Mémoire de l'usine
+
+Une ligne par note. Lire cet index, puis seulement les notes utiles.
+
+## Procédures (`procedures/`)
+- [INDEX](procedures/INDEX.md) — tâches récurrentes, étape par étape
+
+## Leçons (`lecons/`)
+- [INDEX](lecons/INDEX.md) — erreurs passées et règles qui en découlent
+
+## Décisions (`decisions/`)
+- [0001 Organisation](decisions/0001-organisation.md) — Direction, 6 pôles, vetos, validations d'Anthony
+- [0002 Stack](decisions/0002-stack.md) — technologies de référence et pourquoi
+- [0003 Mémoire](decisions/0003-memoire.md) — comment l'usine note et s'améliore
+
+## Rétrospectives (`retrospectives/`)
+- [INDEX](retrospectives/INDEX.md) — bilans de fin de projet et corrections proposées
+
+## Passations (`passations/`)
+Une passation par tâche terminée, nommée `AAAA-MM-JJ-agent-sujet.md`. Purgées après la rétrospective du projet.

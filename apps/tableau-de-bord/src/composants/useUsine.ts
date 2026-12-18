@@ -60,41 +60,20 @@ export function useUsine(): Usine {
   const minuteur = useRef<ReturnType<typeof setTimeout> | null>(null);
   const vus = useRef(new Set<string>());
   const coupe = useRef<string | null>(null);
+  const enLecture = useRef(false);
+  const tampon = useRef<MessageFlux[]>([]);
   const relancerFlux = useRef<() => void>(() => {});
   const relancerTout = useRef<() => void>(() => {});
 
   const annoncer = useCallback((t: string) => setAnnonces((a) => [...a, t]), []);
 
-  const charger = useCallback(async (): Promise<boolean> => {
-    try {
-      const r = await fetch("/api/etat", { cache: "no-store" });
-      if (r.status === 401) {
-        versConnexion(true);
-        return false;
-      }
-      if (!r.ok) throw new Error("etat");
-      const d = (await r.json()) as Instantane;
-      setTrajets(false);
-      setEtats(d.etats);
-      setValidations(d.validations);
-      setAnomalies(d.anomalies);
-      setProjets(d.projets);
-      setPlusAnciens(d.plusAnciens);
-      const nouveaux = d.evenements.filter((e) => !vus.current.has(e.id)).length;
-      if (coupe.current && nouveaux > 0) annoncer(`Direct rétabli. ${nouveaux} événements reçus pendant la coupure.`);
-      else if (coupe.current) annoncer("Direct rétabli.");
-      vus.current = new Set(d.evenements.map((e) => e.id));
-      setEvenements(d.evenements);
-      setStatut("pret");
-      return true;
-    } catch {
-      setStatut((s) => (s === "pret" ? s : "erreur"));
-      return false;
-    }
-  }, [annoncer]);
-
   const recevoir = useCallback(
     (m: MessageFlux) => {
+      // Pendant la lecture de l'instantané, les messages attendent : ils seront rejoués après, sans doublon.
+      if (enLecture.current) {
+        tampon.current.push(m);
+        return;
+      }
       if (m.genre === "evenement") {
         const e = m.evenement;
         if (vus.current.has(e.id)) return;
@@ -120,6 +99,39 @@ export function useUsine(): Usine {
     },
     [annoncer],
   );
+
+  const charger = useCallback(async (): Promise<boolean> => {
+    enLecture.current = true;
+    try {
+      const r = await fetch("/api/etat", { cache: "no-store" });
+      if (r.status === 401) {
+        versConnexion(true);
+        return false;
+      }
+      if (!r.ok) throw new Error("etat");
+      const d = (await r.json()) as Instantane;
+      setTrajets(false);
+      setEtats(d.etats);
+      setValidations(d.validations);
+      setAnomalies(d.anomalies);
+      setProjets(d.projets);
+      setPlusAnciens(d.plusAnciens);
+      const nouveaux = d.evenements.filter((e) => !vus.current.has(e.id)).length;
+      if (coupe.current && nouveaux > 0) annoncer(`Direct rétabli. ${nouveaux} événements reçus pendant la coupure.`);
+      else if (coupe.current) annoncer("Direct rétabli.");
+      vus.current = new Set(d.evenements.map((e) => e.id));
+      setEvenements(d.evenements);
+      setStatut("pret");
+      return true;
+    } catch {
+      setStatut((s) => (s === "pret" ? s : "erreur"));
+      return false;
+    } finally {
+      enLecture.current = false;
+      const enAttente = tampon.current.splice(0);
+      for (const m of enAttente) recevoir(m);
+    }
+  }, [annoncer, recevoir]);
 
   const ouvrirFlux = useCallback(() => {
     source.current?.close();
@@ -173,9 +185,10 @@ export function useUsine(): Usine {
   const demarrer = useCallback(async () => {
     if (minuteur.current) clearTimeout(minuteur.current);
     setProchaine(null);
-    if (await charger()) {
-      ouvrirFlux();
-    } else {
+    // Le flux s'ouvre d'abord : aucun événement ne tombe entre l'instantané et l'abonnement.
+    ouvrirFlux();
+    if (!(await charger())) {
+      source.current?.close();
       setProchaine(Date.now() + 20_000);
       minuteur.current = setTimeout(() => relancerTout.current(), 20_000);
     }

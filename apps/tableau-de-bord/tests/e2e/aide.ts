@@ -24,6 +24,7 @@ export async function seConnecter(page: Page, chemin = "/") {
   await page.getByLabel("Code", { exact: true }).fill(await code());
   await page.getByRole("button", { name: "Entrer dans l'usine" }).click();
   await expect(page.locator("#scene")).toBeVisible();
+  await expect(page.locator(".temoin")).toHaveText("En direct");
 }
 
 /** Simule le relais de test (clé de .e2e, jamais commitée) : seq persistant entre fichiers de test. */

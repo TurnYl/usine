@@ -13,6 +13,7 @@ Une ligne par note. Lire cet index, puis seulement les notes utiles.
 - [0002 Stack](decisions/0002-stack.md) — technologies de référence et pourquoi
 - [0003 Mémoire](decisions/0003-memoire.md) — comment l'usine note et s'améliore
 - [0004 Skills externes](decisions/0004-skills-externes.md) — skills récupérés, règle de confiance, installation
+- [0005 Pilote dans l'usine](decisions/0005-pilote-dans-usine.md) — l'app tableau de bord vit dans `apps/`, données fictives en v1
 
 ## Rétrospectives (`retrospectives/`)
 - [INDEX](retrospectives/INDEX.md) — bilans de fin de projet et corrections proposées

@@ -23,7 +23,7 @@
     "purge": "node --env-file-if-exists=.env.local --import tsx scripts/purger.ts",
     "cle": "node --env-file-if-exists=.env.local --import tsx scripts/cles.ts",
     "relais": "node relais/relais.mjs",
-    "demo": "node scripts/demo.mjs"
+    "demo": "node --env-file-if-exists=.env.local scripts/demo.mjs"
   },
   "dependencies": {
     "@fontsource/overpass": "5.3.1",

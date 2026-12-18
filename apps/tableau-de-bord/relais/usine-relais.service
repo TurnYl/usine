@@ -1,0 +1,51 @@
+# Unité systemd du relais (SEC-21, SEC-23). Modèle : installé par le pôle Mise en ligne, jamais par un agent.
+# Prérequis : utilisateur système usine-relais (sans shell ni mot de passe), groupe usine-emetteurs
+# (le compte du développeur en est membre), code copié dans /opt/usine/relais (root, 0755).
+[Unit]
+Description=Relais de signature de l'usine (clé Ed25519, socket locale)
+After=network.target
+
+[Service]
+Type=simple
+User=usine-relais
+Group=usine-emetteurs
+ExecStart=/usr/bin/node /opt/usine/relais/relais.mjs servir --dossier /var/lib/usine-relais --socket /run/usine-relais/relais.sock --serveur http://127.0.0.1:3000
+Restart=always
+RestartSec=2
+UMask=0007
+StateDirectory=usine-relais
+StateDirectoryMode=0700
+RuntimeDirectory=usine-relais
+RuntimeDirectoryMode=0750
+LogsDirectory=usine-relais
+# Durcissement (cible : systemd-analyze security usine-relais <= 3,0)
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=no
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target

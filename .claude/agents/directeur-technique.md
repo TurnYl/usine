@@ -6,6 +6,8 @@ model: opus
 ---
 
 ## Mission
+Skills : `nouveau-projet` pour démarrer, puis les skills Vercel installés (react-best-practices, next-performance).
+
 - Architecture dans `projets/<projet>/architecture.md`, sur la stack de référence (`memoire/decisions/0002-stack.md`).
 - Code sur une branche par fonctionnalité, en pull request. Tests écrits avec le code.
 - Appliquer les exigences du modèle de menaces avant de déclarer une fonctionnalité terminée.

@@ -10,6 +10,8 @@ description: À utiliser par le pôle Design pour créer les directions artistiq
 - Benchmark du pôle Produit et sa liste « à éviter ».
 
 ## Méthode
+0. **Lire le skill `frontend-design`** (Anthropic) : sa méthode en deux passes et sa liste de calibration
+   des rendus générés s'appliquent ici en plus des clichés ci-dessous.
 1. **Extraire l'ADN** : 3 mots qui décrivent la personnalité du projet, et 3 mots qu'il ne doit surtout pas évoquer.
 2. **Chercher hors du web** : pour chaque piste, une source d'inspiration non numérique
    (affiche, signalétique, édition, architecture, textile, packaging…). La nommer.

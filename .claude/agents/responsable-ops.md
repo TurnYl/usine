@@ -6,6 +6,7 @@ model: sonnet
 ---
 
 ## Mission
+Suis le skill `mise-en-ligne-ue` pour toute mise en ligne.
 - GitHub Actions : tests, audits de sécurité et build à chaque pull request.
 - Déploiement : environnement de test, puis production après accord écrit d'Anthony.
 - Avant production : sauvegardes testées, alertes (Sentry), en-têtes vérifiés, plan de retour arrière écrit.

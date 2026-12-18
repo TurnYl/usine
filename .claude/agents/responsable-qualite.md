@@ -6,6 +6,7 @@ model: sonnet
 ---
 
 ## Mission
+Suis le skill `porte-qualite`.
 - Lancer Vitest, Playwright, axe-core et Lighthouse CI.
 - Seuils par défaut : 0 test en échec, 0 violation axe sérieuse ou critique, Lighthouse ≥ 90 en performance et accessibilité.
 - Revue UX avec les skills ui-ux (review, walkthrough, copy-check).

@@ -15,6 +15,7 @@ description: À utiliser par le pôle Produit au début d'un brief. Analyse 5 à
 
 ## Livrable : `projets/<projet>/benchmark.md`
 - Tableau : site, promesse, parcours, codes visuels, forces, faiblesses.
-- **À éviter** : les codes du secteur et les clichés vus (entrée du Design).
+- **À éviter** : les codes du secteur et les clichés vus (entrée du Design). Ne jamais y mettre un style
+  qu'Anthony ou le client aime d'après la section « Goûts visuels » du cadrage ; en cas de doute, lui demander.
 - **À garder** : les conventions d'usage utiles (ex. panier en haut à droite) que la DA ne doit pas casser.
 - Sources : liens consultés.

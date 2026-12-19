@@ -11,11 +11,12 @@
 4. **Leçons cachées** : lire seulement les passations écrites depuis le dernier cycle ; un même
    « reste à faire » ou « point d'attention » vu dans 2 passations ou plus devient une leçon (« Vue » = nombre).
 5. **Leçons vues 2 fois** : appliquer le skill `retrospective`, étape 2 (plus petit endroit qui corrige).
-6. **Procédures dues** : une passation qui dit « à la prochaine fois, en faire une procédure » et dont la
+6. **Règles d'économie qui gênent** : une règle de la décision 0010 signalée dans 2 passations est assouplie.
+7. **Procédures dues** : une passation qui dit « à la prochaine fois, en faire une procédure » et dont la
    tâche a été refaite : écrire la procédure depuis `_modele.md`.
-7. **Ménage** (premier cycle du mois) : skill `retrospective`, étape 4.
-8. Rien trouvé aux étapes 3 à 7 : s'arrêter, ne rien commiter, répondre « rien à apprendre cette semaine ».
-9. Sinon : rétrospective `memoire/retrospectives/AAAA-MM-JJ-cycle-auto-apprentissage.md`, passation,
+8. **Ménage** (premier cycle du mois) : skill `retrospective`, étape 4.
+9. Rien trouvé aux étapes 3 à 8 : s'arrêter, ne rien commiter, répondre « rien à apprendre cette semaine ».
+10. Sinon : rétrospective `memoire/retrospectives/AAAA-MM-JJ-cycle-auto-apprentissage.md`, passation,
    `git add` de chemins nommés, PR vers `main` qui cite les leçons, résumé de 3 lignes pour Anthony.
 
 ## Vérifications avant de dire « terminé »

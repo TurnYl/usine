@@ -22,6 +22,7 @@ Sans ce fichier, la seule cible permise est l'app lancée sur `127.0.0.1` avec l
 
 ## 1. Préparer
 - Lire `menaces.md`, `exigences.md`, le dernier `audit.md` et le dernier rapport de `pentest/`.
+- Outils absents (`gitleaks`, `osv-scanner`, `semgrep`) : lancer `bash outils/installer-outils-securite.sh`.
 - Reconstruire avant de tester (leçon `ingenierie-e2e-sur-build-perimee`) et lancer l'app sur données fictives.
 - Choisir les attaques : chaque menace haute ou critique du modèle, chaque exigence bloquante, plus ce qui a
   changé depuis le dernier rapport. Viser l'exigence, pas seulement le scanner.

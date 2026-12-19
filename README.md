@@ -20,6 +20,8 @@ pour les points d'étape et chaque mise en ligne.
 | `.claude/agents/` | Un fichier par rôle de l'organigramme |
 | `.claude/skills/` | Méthodes partagées (mémoire, rétrospective, DA anti-template…) |
 | `memoire/` | Procédures, leçons, décisions, passations, rétrospectives |
+| `outils/` | Contrôle de la mémoire, installation des outils de sécurité, verdict ZAP |
+| `modeles/` | Modèle d'application web prêt à copier (skill `nouveau-projet`) |
 | `projets/` | Un dossier par projet : brief, design, sécurité, qualité (créé au premier projet) |
 
 ## État de l'installation
@@ -40,3 +42,6 @@ pour les points d'étape et chaque mise en ligne.
 - Premier projet : le tableau de bord des agents en temps réel (en attente du serveur OVHcloud).
 - Mode en cours : auto-apprentissage, un cycle par semaine en pull request
   (`memoire/decisions/0006-mode-auto-apprentissage.md`).
+- Outils de sécurité sur le poste : `bash outils/installer-outils-securite.sh` (Linux, macOS, WSL) ou
+  `powershell -ExecutionPolicy Bypass -File outils\installer-outils-securite.ps1` (Windows).
+- Contrôle local de la mémoire avant une PR : `node outils/verifier-memoire.mjs`.

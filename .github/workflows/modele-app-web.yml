@@ -1,0 +1,73 @@
+# CI du modèle d'application web. Pour un nouveau projet (skill nouveau-projet) : copier ce fichier en
+# .github/workflows/<projet>.yml et remplacer « modeles/app-web » par « apps/<projet> » et « modele-app-web » par « <projet> ».
+name: modele-app-web
+
+on:
+  pull_request:
+    paths: ["modeles/app-web/**", ".github/workflows/modele-app-web.yml", "outils/zap-verdict.mjs"]
+  push:
+    branches: [main]
+    paths: ["modeles/app-web/**", ".github/workflows/modele-app-web.yml", "outils/zap-verdict.mjs"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: modele-app-web-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: modeles/app-web
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: corepack enable && corepack prepare pnpm@10.28.0 --activate
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec playwright test
+        env:
+          CI: "1"
+      - name: Lighthouse CI (mobile)
+        run: pnpm lighthouse
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - name: OWASP ZAP baseline (bloque sur alerte haute)
+        run: |
+          (pnpm exec next start --hostname 127.0.0.1 --port 3400 > /tmp/serveur.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3400/ > /dev/null && break; sleep 2; done
+          docker run --rm --network host -u root -v "$PWD:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t http://127.0.0.1:3400/ -J zap.json -I
+          node ../../outils/zap-verdict.mjs zap.json
+
+  securite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: OSV-Scanner
+        run: |
+          curl -sSfL -o /tmp/osv-scanner https://github.com/google/osv-scanner/releases/download/v2.2.2/osv-scanner_linux_amd64
+          chmod +x /tmp/osv-scanner
+          /tmp/osv-scanner scan --lockfile=pnpm-lock.yaml
+      - name: Semgrep
+        run: |
+          python3 -m pip install --quiet semgrep
+          semgrep scan --error --config p/typescript --config p/react --config p/nextjs --config p/secrets --config p/command-injection .

@@ -15,7 +15,8 @@ But : ne jamais payer deux fois en tokens la même découverte, ni refaire la m�
 
 ## À la fin d'une tâche
 1. **Passation** (toujours) : copier `memoire/passations/_modele.md` vers
-   `memoire/passations/AAAA-MM-JJ-<agent>-<sujet>.md`, 10 lignes maximum.
+   `memoire/passations/AAAA-MM-JJ-<agent>-<sujet>.md`, 10 lignes maximum, avec la ligne « Tokens et durée »
+   (ordre de grandeur lu dans la session ; « non mesuré » plutôt qu'une estimation au hasard).
 2. **Leçon** (si veto, test échoué, retour d'Anthony, retour arrière, ou budget de tokens dépassé) :
    copier `memoire/lecons/_modele.md`, remplir, ajouter une ligne dans `memoire/lecons/INDEX.md`.
    Si une leçon semblable existe déjà : incrémenter sa colonne « Vue » au lieu d'en créer une nouvelle.

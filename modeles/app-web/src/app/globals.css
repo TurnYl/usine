@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* Brancher ici les tokens du projet (skill design-tokens). Aucune valeur par défaut d'un kit. */
+@theme {
+  --color-fond: #f4efe6;
+  --color-encre: #1d1a16;
+}
+
+body {
+  background: var(--color-fond);
+  color: var(--color-encre);
+}

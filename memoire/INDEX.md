@@ -17,6 +17,10 @@ Une ligne par note. Lire cet index, puis seulement les notes utiles.
 - [0006 Mode auto-apprentissage](decisions/0006-mode-auto-apprentissage.md) — entre deux projets, un cycle hebdomadaire d'amélioration en PR
 - [0007 Pentesteurs](decisions/0007-pentesteurs.md) — deux pentesteurs en Sécurité, tests d'intrusion continus
 - [0008 Sous-agents de production](decisions/0008-dev-front-dev-back-designer-ui.md) — dev-front, dev-back, designer-ui
+- [0009 Outillage](decisions/0009-outillage-usine.md) — contrôle de la mémoire, outils de sécurité, modèle d'app, entraînement, tokens
+
+## Mesures (`mesures/`)
+- [INDEX](mesures/INDEX.md) — résultats de l'exercice d'entraînement mensuel, pour comparer l'usine à elle-même
 
 ## Rétrospectives (`retrospectives/`)
 - [INDEX](retrospectives/INDEX.md) — bilans de fin de projet et corrections proposées

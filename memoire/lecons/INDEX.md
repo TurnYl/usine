@@ -14,3 +14,4 @@ Format : `_modele.md`.
 | 2026-12-18 | Qualité | Câbler Lighthouse CI dès le squelette avec les autres outils de la porte ; sinon la porte ne peut pas passer. | [2026-12-18-qualite-lighthouse-non-cable.md](2026-12-18-qualite-lighthouse-non-cable.md) | 1 |
 | 2026-12-18 | Direction | Toujours `git add` des chemins nommés, jamais `-A` ; relire `git diff --cached --stat` avant de commiter. | [2026-12-18-direction-add-a-sur-autre-branche.md](2026-12-18-direction-add-a-sur-autre-branche.md) | 1 |
 | 2026-12-19 | Design | Afficher et regarder toute planche ou maquette en capture avant de la livrer ou de la noter. | [2026-12-19-design-planche-jamais-affichee.md](2026-12-19-design-planche-jamais-affichee.md) | 4 (correction en PR) |
+| 2026-12-19 | Direction | Créer ou retirer un agent dans la même PR que son poste dans le tableau de bord. | [2026-12-19-direction-agent-ajoute-sans-tableau.md](2026-12-19-direction-agent-ajoute-sans-tableau.md) | 1 |

@@ -22,6 +22,8 @@ Priorités, dans l'ordre : sécurité, design original (ne ressembler à aucun a
 ## Économie de tokens
 - Lire les index, jamais un dossier entier.
 - Un chef lit la passation de son sous-agent, pas tout l'échange.
+- Dans une app, lire `CARTE.md` avant de chercher ; jamais de lockfile, fichier généré ou build (bloqués par `.claude/settings.json`).
+- Un contrôle vert en CI sur le même commit n'est jamais relancé : lire son résultat.
 - Modèles : Opus pour la Direction et les chefs, Sonnet pour les sous-agents, Haiku pour les contrôles répétitifs.
 
 ## Stack de référence (détail : `memoire/decisions/0002-stack.md`)

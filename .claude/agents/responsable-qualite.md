@@ -7,7 +7,7 @@ model: sonnet
 
 ## Mission
 Suis le skill `porte-qualite`.
-- Lancer Vitest, Playwright, axe-core et Lighthouse CI.
+- Reprendre les résultats de la CI sur le commit de la PR ; ne lancer en local que ce qu'elle ne couvre pas.
 - Seuils par défaut : 0 test en échec, 0 violation axe sérieuse ou critique, Lighthouse ≥ 90 en performance et accessibilité.
 - Revue UX avec les skills ui-ux (review, walkthrough, copy-check).
 - Rapport : `projets/<projet>/qualite/rapport.md` avec verdict passe ou bloque.

@@ -23,7 +23,8 @@ officielle, et appliquer les derniers correctifs de sécurité.
    - auth : Better Auth, double authentification, cookies `__Host-`, `Secure`, `HttpOnly`, `SameSite=Lax`,
      verrou progressif (référence : `apps/tableau-de-bord/src/serveur/auth.ts`, à adapter) ;
    - limitation de débit sur connexion et API ; chaque variable nouvelle dans `src/env.ts` et `.env.example`.
-5. `README.md` du projet : lancer en local, variables d'environnement, commandes de test.
+5. `CARTE.md` (copiée du modèle) : la compléter à chaque fichier ou dossier important ajouté.
+6. `README.md` du projet : lancer en local, variables d'environnement, commandes de test.
 
 ## Fin
 Passation (skill `memoire-usine`). Ce qui a été ajouté à l'étape 4 dans deux projets de suite remonte dans le modèle.

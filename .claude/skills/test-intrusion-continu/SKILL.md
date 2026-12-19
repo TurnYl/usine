@@ -15,13 +15,21 @@ Piloté par `responsable-securite`, mené par `pentesteur-applicatif` et `pentes
 | Avant toute mise en ligne | Campagne complète sur l'environnement de test | Les deux, avec ZAP actif |
 | Correctif fusionné | Contre-test de la faille corrigée | Celui qui l'a trouvée |
 
+## Étape zéro de la campagne hebdomadaire (contrôle gratuit, avant toute lecture)
+Pour chaque projet qui a un `securite/perimetre.md` : prendre la date du dernier rapport de `securite/pentest/`
+(nom `AAAA-MM-JJ-…`), puis `git log --since=<date> --oneline -- apps/<projet> projets/<projet>/securite/exigences.md`.
+Rien de nouveau : ne pas tester ce projet. Aucun projet à tester : s'arrêter et répondre « rien de nouveau à tester ».
+Sinon, viser d'abord ce qui a changé depuis le dernier rapport, et ne tester le reste qu'en survol.
+
 ## 0. Périmètre (une fois par projet, à garder à jour)
 `projets/<projet>/securite/perimetre.md` : cibles autorisées (adresses, ports, comptes fictifs), cibles interdites
 (production, services tiers, vraies données), horaires, et le contact qui peut tout arrêter (le responsable-securite).
 Sans ce fichier, la seule cible permise est l'app lancée sur `127.0.0.1` avec la démonstration fictive.
 
 ## 1. Préparer
-- Lire `menaces.md`, `exigences.md`, le dernier `audit.md` et le dernier rapport de `pentest/`.
+- Lire `apps/<projet>/CARTE.md`, `exigences.md`, le dernier rapport de `pentest/`, puis seulement les menaces et
+  le code des parties qui ont changé.
+- Lire le résultat de la CI du commit testé (`gh api`) : ne pas relancer ce qu'elle a déjà vérifié (lint, tests, ZAP baseline, OSV, Semgrep).
 - Outils absents (`gitleaks`, `osv-scanner`, `semgrep`) : lancer `bash outils/installer-outils-securite.sh`.
 - Reconstruire avant de tester (leçon `ingenierie-e2e-sur-build-perimee`) et lancer l'app sur données fictives.
 - Choisir les attaques : chaque menace haute ou critique du modèle, chaque exigence bloquante, plus ce qui a

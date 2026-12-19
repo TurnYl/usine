@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/pnpm-lock.yaml)",
+      "Read(**/package-lock.json)",
+      "Read(**/node_modules/**)",
+      "Read(**/.next/**)",
+      "Read(**/*.generated.ts)",
+      "Read(**/playwright-report/**)",
+      "Read(**/test-results/**)",
+      "Read(**/.lighthouseci/**)",
+      "Read(**/.e2e/**)",
+      "Read(**/.data/**)",
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.production)"
+    ]
+  }
+}

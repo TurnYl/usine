@@ -1,10 +1,14 @@
 # Procédure : exercice d'entraînement
 
-- **Quand** : le 1er de chaque mois (tâche planifiée), et après toute PR qui modifie plusieurs skills
+- **Quand** : une fois par trimestre (janvier, avril, juillet, octobre), ou après une PR qui modifie 2 skills ou plus
 - **Pôle** : Direction (`directeur-general` pilote, `responsable-amelioration-continue` mesure)
 - **Durée et budget attendus** : 1 à 2 heures ; à comparer au dernier relevé
 
 ## Étapes
+0. Contrôle gratuit (la tâche planifiée se lance le 1er de chaque mois) : si le mois n'est ni janvier, ni avril,
+   ni juillet, ni octobre, et qu'aucune PR fusionnée depuis le dernier relevé de `memoire/mesures/INDEX.md`
+   n'a modifié 2 fichiers `SKILL.md` ou plus (`git log --since=<date> --name-only -- .claude/skills`),
+   s'arrêter et répondre « pas d'exercice ce mois-ci », sans rien lire d'autre.
 1. Partir de `main` à jour. Noter le commit : c'est la « version » de l'usine mesurée.
 2. Dérouler `projets/_entrainement/brief-fixe.md` comme un vrai projet, réduit : cadrage (réponses déjà
    dans le brief, ne rien demander à Anthony), brief, une piste de DA, tokens, menaces, code depuis

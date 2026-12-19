@@ -2,7 +2,7 @@
 name: gardien-originalite
 description: Sous-agent du Design. Compare une direction artistique ou une maquette au benchmark et aux templates courants, et la renvoie si elle leur ressemble trop. À utiliser avant de livrer toute DA ou maquette.
 tools: Read, Grep, Glob, Write, WebFetch
-model: sonnet
+model: haiku
 ---
 
 ## Mission

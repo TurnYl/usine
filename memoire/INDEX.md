@@ -18,6 +18,7 @@ Une ligne par note. Lire cet index, puis seulement les notes utiles.
 - [0007 Pentesteurs](decisions/0007-pentesteurs.md) — deux pentesteurs en Sécurité, tests d'intrusion continus
 - [0008 Sous-agents de production](decisions/0008-dev-front-dev-back-designer-ui.md) — dev-front, dev-back, designer-ui
 - [0009 Outillage](decisions/0009-outillage-usine.md) — contrôle de la mémoire, outils de sécurité, modèle d'app, entraînement, tokens
+- [0010 Économie de tokens](decisions/0010-economie-tokens.md) — arrêts gratuits, lectures interdites, cartes du code, modèles, CI réutilisée
 
 ## Mesures (`mesures/`)
 - [INDEX](mesures/INDEX.md) — résultats de l'exercice d'entraînement mensuel, pour comparer l'usine à elle-même

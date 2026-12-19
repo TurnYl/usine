@@ -17,7 +17,9 @@ description: À utiliser par le pôle Qualité sur chaque pull request prête à
 | Critères d'acceptation | brief | chaque critère des stories touchées vérifié |
 
 ## Méthode
-1. Lancer les contrôles automatiques ; ne relancer que ceux qui échouent pendant les corrections.
+1. Lire d'abord le résultat de la CI sur le commit de la PR (`gh api repos/<dépôt>/commits/<sha>/check-runs`) :
+   un contrôle vert en CI sur ce commit est repris tel quel dans le rapport, jamais relancé.
+   Lancer en local seulement ce que la CI ne couvre pas ; ne relancer que ce qui échoue pendant les corrections.
 2. Revue d'interface sur les écrans modifiés uniquement.
 3. Rapport `projets/<projet>/qualite/rapport.md` : tableau des contrôles, verdict, liste des blocages.
 

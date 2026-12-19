@@ -9,7 +9,7 @@ Pilotée par `responsable-amelioration-continue`.
 
 ## 1. Regrouper
 - Leçons du projet (`memoire/lecons/INDEX.md`), vetos posés, retours d'Anthony, retours arrière.
-- Tokens et temps par pôle si disponibles (tableau de bord de l'usine).
+- Tokens et temps par pôle : somme des lignes « Tokens et durée » des passations, et `memoire/mesures/INDEX.md`.
 - Résultat : `memoire/retrospectives/AAAA-MM-JJ-<projet>.md` avec 3 sections :
   ce qui a marché, ce qui a coincé, corrections proposées.
 

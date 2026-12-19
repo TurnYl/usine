@@ -10,6 +10,7 @@ description: À utiliser par la Direction quand Anthony décrit une nouvelle app
 - Web, mobile, desktop ?
 - Données personnelles traitées ? Paiement ? Comptes utilisateurs ?
 - Délai ou date clé ? Budget de tokens indicatif ?
+- Pour un projet d'Anthony : lire d'abord `memoire/anthony.md` et ne demander que ce qu'il ne dit pas.
 - Goûts visuels (obligatoire, ne jamais deviner) : 2 ou 3 images ou sites aimés, 2 ou 3 détestés, et le ton voulu
   (sobre, ludique, cartoon…). Demander une image dès que possible : un mot comme « cartoon » ne suffit pas.
 

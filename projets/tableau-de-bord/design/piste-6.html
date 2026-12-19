@@ -272,6 +272,11 @@ dialog::backdrop{background:rgba(30,36,36,.55)}
   <g id="visage-gardien"><rect x="0" y="-24" width="8" height="6" fill="#1E2424"/><rect x="2" y="-22" width="4" height="2" fill="#CFE6EA"/></g>
   <g id="acc-technique"><rect x="-8" y="-36" width="16" height="8" fill="#1E2424"/><rect x="-6" y="-34" width="12" height="4" fill="#F4EFE2"/><rect x="-10" y="-28" width="20" height="2" fill="#1E2424"/></g>
   <g id="acc-securite"><rect x="-8" y="-34" width="16" height="8" fill="#1E2424"/><rect x="-6" y="-32" width="12" height="4" fill="#22305A"/><rect x="-2" y="-32" width="4" height="2" fill="#C8873A"/><rect x="-8" y="-26" width="16" height="2" fill="#1E2424"/></g>
+  <g id="acc-designer"><rect x="-8" y="-36" width="14" height="4" fill="#B3261E"/><rect x="-10" y="-34" width="4" height="2" fill="#B3261E"/><rect x="6" y="-26" width="6" height="2" fill="#C8873A"/></g>
+  <g id="acc-front"><rect x="-8" y="-36" width="16" height="2" fill="#1E2424"/><rect x="-10" y="-34" width="2" height="8" fill="#1E2424"/><rect x="8" y="-34" width="2" height="8" fill="#1E2424"/><rect x="-12" y="-30" width="2" height="4" fill="#5FAF7A"/></g>
+  <g id="acc-back"><rect x="-8" y="-38" width="16" height="8" fill="#22305A"/><rect x="-8" y="-30" width="16" height="2" fill="#1E2424"/><rect x="-2" y="-40" width="4" height="2" fill="#22305A"/></g>
+  <g id="acc-pentest-app"><rect x="-8" y="-34" width="16" height="4" fill="#1E2424"/><rect x="-10" y="-30" width="20" height="2" fill="#B3261E"/><rect x="-6" y="-26" width="12" height="2" fill="#1E2424"/></g>
+  <g id="acc-pentest-sys"><rect x="-8" y="-36" width="16" height="6" fill="#1E2424"/><rect x="-6" y="-34" width="12" height="2" fill="#C8873A"/><rect x="-10" y="-30" width="20" height="2" fill="#1E2424"/><rect x="4" y="-26" width="4" height="4" fill="#F4EFE2"/></g>
   <g id="acc-auditeur"><rect x="-10" y="-28" width="20" height="6" fill="#1E2424"/><rect x="-8" y="-26" width="16" height="2" fill="#5FAF7A"/></g>
   <g id="acc-conformite"><rect x="-10" y="-28" width="4" height="16" fill="#1E2424"/><rect x="-8" y="-28" width="2" height="14" style="fill:var(--cheveux)"/><rect x="6" y="-28" width="4" height="16" fill="#1E2424"/><rect x="6" y="-28" width="2" height="14" style="fill:var(--cheveux)"/></g>
   <g id="visage-conformite"><rect x="-6" y="-20" width="4" height="2" fill="#1E2424"/><rect x="2" y="-20" width="4" height="2" fill="#1E2424"/></g>
@@ -404,10 +409,19 @@ dialog::backdrop{background:rgba(30,36,36,.55)}
     <rect class="anneau-fond" x="-15" y="-44" width="30" height="50"/><rect class="anneau" x="-15" y="-44" width="30" height="50"/>
     <g class="anim" style="animation-delay:-1.2s"><use class="pose" href="#pose-dos"/><g class="tete"><use href="#acc-gardien"/><use class="visage" href="#visage-gardien"/></g></g>
   </g>
+  <g id="poste-designer-ui" transform="translate(864 398)" aria-hidden="true"><use href="#poste"/><polygon id="ecran-designer-ui" class="ecran allume" points="-2,-16 6,-12 6,-24 -2,-28"/></g>
+  <g id="agent-designer-ui" class="agent" data-agent="designer-ui" data-pole="Design" data-etat="travail" data-pose="dos" tabindex="0" role="button"
+     aria-label="designer-ui, Design. Au travail : dessine la fiche agent. Ouvrir la fiche."
+     style="transform:translate(850px,408px);--veste:#1F6F84;--peau:#C88F62;--cheveux:#5A3A22;--pantalon:#2A2F3A">
+    <rect class="anneau-fond" x="-15" y="-44" width="30" height="50"/><rect class="anneau" x="-15" y="-44" width="30" height="50"/>
+    <g class="anim" style="animation-delay:-.8s"><use class="pose" href="#pose-dos"/><g class="tete"><use href="#acc-designer"/></g></g>
+  </g>
 </g>
 
 <g id="piece-ingenierie">
+  <g id="poste-dev-front" transform="translate(1040 438)" aria-hidden="true"><use href="#poste"/><polygon id="ecran-dev-front" class="ecran" points="-2,-16 6,-12 6,-24 -2,-28"/></g>
   <g id="poste-directeur-technique" transform="translate(1096 466)" aria-hidden="true"><use href="#poste"/><polygon id="ecran-directeur-technique" class="ecran" points="-2,-16 6,-12 6,-24 -2,-28"/></g>
+  <g id="poste-dev-back" transform="translate(1152 494)" aria-hidden="true"><use href="#poste"/><polygon id="ecran-dev-back" class="ecran" points="-2,-16 6,-12 6,-24 -2,-28"/></g>
   <g aria-hidden="true" transform="translate(1224 490)" class="trait">
     <polygon points="-16,-40 0,-32 0,8 -16,0" fill="#4A5458"/><polygon points="0,-32 16,-40 16,0 0,8" fill="#3C4447"/><polygon points="0,-48 16,-40 0,-32 -16,-40" fill="#6E7A7E"/>
     <rect x="-12" y="-30" width="2" height="2" fill="#F4EFE2" stroke="none"/><rect x="-12" y="-20" width="2" height="2" fill="#F4EFE2" stroke="none"/><rect x="-6" y="-16" width="2" height="2" fill="#F4EFE2" stroke="none"/>
@@ -498,6 +512,20 @@ dialog::backdrop{background:rgba(30,36,36,.55)}
     <rect x="-1" y="-28" width="2" height="28" fill="#1E2424"/>
     <rect x="-30" y="-46" width="60" height="20" fill="#F4EFE2" stroke="#B3261E" stroke-width="3"/>
     <text class="panneau-txt" x="0" y="-31" text-anchor="middle">Bloqué</text>
+  </g>
+  <g id="poste-pentesteur-applicatif" transform="translate(832 582)" aria-hidden="true"><use href="#poste"/><polygon id="ecran-pentesteur-applicatif" class="ecran allume" points="-2,-16 6,-12 6,-24 -2,-28"/></g>
+  <g id="agent-pentesteur-applicatif" class="agent" data-agent="pentesteur-applicatif" data-pole="Sécurité" data-etat="travail" data-pose="dos" tabindex="0" role="button"
+     aria-label="pentesteur-applicatif, Sécurité. Au travail : rejoue la connexion. Ouvrir la fiche."
+     style="transform:translate(818px,592px);--veste:#6B6A2E;--peau:#E0A878;--cheveux:#1E2424;--pantalon:#2A2F3A">
+    <rect class="anneau-fond" x="-15" y="-44" width="30" height="50"/><rect class="anneau" x="-15" y="-44" width="30" height="50"/>
+    <g class="anim" style="animation-delay:-1.4s"><use class="pose" href="#pose-dos"/><g class="tete"><use href="#acc-pentest-app"/></g></g>
+  </g>
+  <g id="poste-pentesteur-systeme" transform="translate(888 610)" aria-hidden="true"><use href="#poste"/><polygon id="ecran-pentesteur-systeme" class="ecran allume" points="-2,-16 6,-12 6,-24 -2,-28"/></g>
+  <g id="agent-pentesteur-systeme" class="agent" data-agent="pentesteur-systeme" data-pole="Sécurité" data-etat="travail" data-pose="dos" tabindex="0" role="button"
+     aria-label="pentesteur-systeme, Sécurité. Au travail : signe un faux événement. Ouvrir la fiche."
+     style="transform:translate(874px,620px);--veste:#6B6A2E;--peau:#7A4A2E;--cheveux:#B5733A;--pantalon:#2A2F3A">
+    <rect class="anneau-fond" x="-15" y="-44" width="30" height="50"/><rect class="anneau" x="-15" y="-44" width="30" height="50"/>
+    <g class="anim" style="animation-delay:-.3s"><use class="pose" href="#pose-dos"/><g class="tete"><use href="#acc-pentest-sys"/></g></g>
   </g>
 </g>
 

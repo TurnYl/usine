@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/pnpm-lock.yaml)",
+      "Read(**/package-lock.json)",
+      "Read(**/*.generated.ts)",
+      "Read(**/.next/**)",
+      "Read(**/.lighthouseci/**)",
+      "Read(**/.data/**)",
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.production)"
+    ]
+  }
+}

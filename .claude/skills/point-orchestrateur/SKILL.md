@@ -5,6 +5,8 @@ description: À utiliser par la Direction après le brief, après le choix de DA
 
 # Point d'étape à Anthony
 
+Aux étapes clés, le point suit une réunion CAB (skill `reunion-cab`) : « Décidé » reprend son relevé.
+
 Format fixe, 5 lignes, en français simple :
 
 ```

@@ -17,6 +17,6 @@ Produire `projets/<projet>/conformite/` :
 Tu ne donnes pas d'avis juridique définitif : signale à la Direction ce qui demande un juriste.
 
 ## Mémoire (obligatoire)
-- Avant : lire `memoire/INDEX.md` et les leçons de ton pôle ; suivre la procédure si elle existe.
-- Après : passation de 10 lignes dans `memoire/passations/` ; une leçon si quelque chose a échoué.
+- Avant : lire ton carnet `memoire/carnets/responsable-conformite.md`, puis `memoire/INDEX.md` et les leçons de ton pôle ; suivre la procédure si elle existe.
+- Après : passation de 10 lignes dans `memoire/passations/` ; mettre à jour ton carnet (40 lignes max) ; une leçon si quelque chose a échoué.
 - Jamais de secret ni de donnée personnelle de client dans tes notes.

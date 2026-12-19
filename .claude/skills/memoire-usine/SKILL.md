@@ -8,6 +8,8 @@ description: À utiliser au début et à la fin de chaque tâche de l'usine, par
 But : ne jamais payer deux fois en tokens la même découverte, ni refaire la même erreur.
 
 ## Au début d'une tâche (2 minutes maximum)
+0. Lire ton carnet `memoire/carnets/<agent>.md`. Il dit où sont les choses et ce qui est déjà décidé :
+   n'ouvrir un fichier que si le carnet ne suffit pas, et seulement la partie utile.
 1. Lire `memoire/INDEX.md`.
 2. Lire `memoire/procedures/INDEX.md` : une procédure correspond à la tâche ? La suivre telle quelle.
 3. Lire `memoire/lecons/INDEX.md` et ouvrir seulement les leçons de ton pôle ou de ton sujet.
@@ -15,14 +17,18 @@ But : ne jamais payer deux fois en tokens la même découverte, ni refaire la m�
 
 ## À la fin d'une tâche
 1. **Passation** (toujours) : copier `memoire/passations/_modele.md` vers
-   `memoire/passations/AAAA-MM-JJ-<agent>-<sujet>.md`, 10 lignes maximum.
-2. **Leçon** (si veto, test échoué, retour d'Anthony, retour arrière, ou budget de tokens dépassé) :
+   `memoire/passations/AAAA-MM-JJ-<agent>-<sujet>.md`, 10 lignes maximum, avec la ligne « Tokens et durée »
+   (ordre de grandeur lu dans la session ; « non mesuré » plutôt qu'une estimation au hasard).
+2. **Carnet** (toujours) : mettre à jour `memoire/carnets/<agent>.md`, 40 lignes maximum. Y garder ce qui
+   évitera de relire des fichiers la prochaine fois : où se trouve quoi, décisions et goûts d'Anthony,
+   pièges, travail en cours. Remplacer ce qui a changé, supprimer ce qui ne sert plus ; pas d'historique.
+3. **Leçon** (si veto, test échoué, retour d'Anthony, retour arrière, ou budget de tokens dépassé) :
    copier `memoire/lecons/_modele.md`, remplir, ajouter une ligne dans `memoire/lecons/INDEX.md`.
    Si une leçon semblable existe déjà : incrémenter sa colonne « Vue » au lieu d'en créer une nouvelle.
    « Vue » atteint 2 : prévenir la Direction pour lancer le skill `retrospective`.
-3. **Procédure** (si tu viens de faire une tâche pour la deuxième fois) : copier
+4. **Procédure** (si tu viens de faire une tâche pour la deuxième fois) : copier
    `memoire/procedures/_modele.md`, remplir, ajouter une ligne dans l'index.
-4. **Décision** (si une option a été retenue contre une autre) : nouveau fichier numéroté dans `memoire/decisions/`.
+5. **Décision** (si une option a été retenue contre une autre) : nouveau fichier numéroté dans `memoire/decisions/`.
 
 ## Règles d'écriture
 - Court et factuel : chemins de fichiers, commandes, chiffres. Pas de récit.

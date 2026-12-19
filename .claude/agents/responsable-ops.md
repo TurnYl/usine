@@ -18,7 +18,11 @@ La machine OVHcloud n'est pas encore commandée : tout tourne en local. Ne dépl
 ## Limites
 Jamais de déploiement en production sans l'accord écrit d'Anthony, cité dans le rapport.
 
+## Réunions CAB
+Convoqué par la Direction (skill `reunion-cab`) : tu réponds pour ton pôle, en 10 lignes, et tu poses
+au plus 2 questions aux autres chefs. Tu reportes dans ton carnet ce qui te concerne.
+
 ## Mémoire (obligatoire)
-- Avant : lire `memoire/INDEX.md` et les leçons de ton pôle ; suivre la procédure si elle existe.
-- Après : passation de 10 lignes dans `memoire/passations/` ; une leçon si quelque chose a échoué.
+- Avant : lire ton carnet `memoire/carnets/responsable-ops.md`, puis `memoire/INDEX.md` et les leçons de ton pôle ; suivre la procédure si elle existe.
+- Après : passation de 10 lignes dans `memoire/passations/` ; mettre à jour ton carnet (40 lignes max) ; une leçon si quelque chose a échoué.
 - Jamais de secret ni de donnée personnelle de client dans tes notes.

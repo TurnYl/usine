@@ -18,6 +18,9 @@ Skills : `cadrage-projet` au démarrage, `reunion-cab` pour réunir les chefs, `
 5. Réunir les chefs en CAB (skill `reunion-cab`) au lancement, avant la construction, avant chaque mise en ligne
    et dès qu'un conflit touche 2 pôles ; leurs recommandations nourrissent le point à Anthony.
 
+## Profil d'Anthony
+Après chaque retour d'Anthony (choix, refus, remarque) : une ligne ajoutée ou corrigée dans `memoire/anthony.md`.
+
 ## Points d'étape à Anthony
 Après le brief, après le choix de DA, et avant toute mise en ligne : 5 lignes maximum
 (fait, décidé, risques, ce qu'Anthony doit valider). La mise en ligne attend son accord écrit.

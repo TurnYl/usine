@@ -2,6 +2,9 @@
 
 Une ligne par note. Lire cet index, puis seulement les notes utiles.
 
+- [Profil d'Anthony](anthony.md) — goûts, refus et façon de travailler ; à lire au cadrage et avant toute piste
+- [Registre des DA](registre-da.md) — directions artistiques déjà livrées, pour ne pas se répéter
+
 ## Carnets (`carnets/`)
 - [INDEX](carnets/INDEX.md) — un carnet par agent : où trouver quoi, décisions, pièges, en cours
 
@@ -24,6 +27,7 @@ Une ligne par note. Lire cet index, puis seulement les notes utiles.
 - [0010 Économie de tokens](decisions/0010-economie-tokens.md) — arrêts gratuits, lectures interdites, cartes du code, modèles, CI réutilisée
 - [0011 Carnets des agents](decisions/0011-carnets-agents.md) — notes stratégiques par agent, lues avant tout fichier
 - [0012 Réunions CAB](decisions/0012-reunions-cab.md) — les 6 chefs se réunissent par écrit aux étapes clés de chaque projet
+- [0013 Profil, registre, veille](decisions/0013-profil-registre-veille.md) — profil d'Anthony, registre des DA, veille sécurité ; parcours client et incidents reportés
 
 ## Mesures (`mesures/`)
 - [INDEX](mesures/INDEX.md) — résultats de l'exercice d'entraînement mensuel, pour comparer l'usine à elle-même

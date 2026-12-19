@@ -9,6 +9,7 @@ description: À utiliser par le gardien-originalite avant de livrer une DA ou un
 - La DA ou la maquette, avec ses captures à 1440 et 390 px (skill `da-anti-template`, étape 5).
   Sans capture : renvoyer sans noter.
 - `projets/<projet>/benchmark.md` (section « À éviter »).
+- `memoire/registre-da.md` : DA déjà livrées par l'usine (une piste n'en reprend pas plus d'un élément).
 - Les clichés listés dans `da-anti-template` et la section calibration de `frontend-design`.
 
 ## Grille (0 = unique, 5 = identique)

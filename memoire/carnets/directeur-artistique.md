@@ -10,6 +10,8 @@ Mettre à jour en fin de tâche : remplacer ce qui a changé, supprimer ce qui n
 - Anthony aime : bureau isométrique en pixel art, une pièce par pôle, agents à leur poste, bulles, clic = tâche en cours.
 - Pistes 1 à 5 refusées. Piste 6 « L'usine en coupe » validée.
 
+- DA livrées : `memoire/registre-da.md` (y ajouter chaque DA retenue).
+
 ## Pièges déjà rencontrés
 - Une métaphore ne rend pas original un arbre ou un graphe.
 - Toujours capturer la planche (1440 et 390 px) avant de livrer.

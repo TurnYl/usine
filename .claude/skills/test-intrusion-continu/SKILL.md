@@ -15,10 +15,20 @@ Piloté par `responsable-securite`, mené par `pentesteur-applicatif` et `pentes
 | Avant toute mise en ligne | Campagne complète sur l'environnement de test | Les deux, avec ZAP actif |
 | Correctif fusionné | Contre-test de la faille corrigée | Celui qui l'a trouvée |
 
+## Veille sécurité hebdomadaire (toujours faite, même sans changement de code)
+Une faille publiée touche l'app sans aucun commit : la veille passe avant l'étape zéro.
+1. Versions en place : `node -p "Object.entries({...require('./package.json').dependencies})"` dans chaque `apps/<projet>`.
+2. Failles publiées sur la stack (Next.js, React, Better Auth, Drizzle, Zod, postgres, PGlite) :
+   `gh api "advisories?ecosystem=npm&affects=<paquet>@<version>&per_page=20"`, plus `osv-scanner scan --lockfile=pnpm-lock.yaml`.
+3. Faille haute ou critique qui touche une version en place : rapport `securite/pentest/AAAA-MM-JJ-veille.md`
+   (paquet, version, faille, version corrigée, exposition réelle dans l'app) et correctif proposé (montée de version) ;
+   le responsable-securite le transmet au directeur-technique, veto jusqu'à la montée de version.
+4. Rien de nouveau : une ligne « veille : rien » dans le résumé, aucun fichier.
+
 ## Étape zéro de la campagne hebdomadaire (contrôle gratuit, avant toute lecture)
 Pour chaque projet qui a un `securite/perimetre.md` : prendre la date du dernier rapport de `securite/pentest/`
 (nom `AAAA-MM-JJ-…`), puis `git log --since=<date> --oneline -- apps/<projet> projets/<projet>/securite/exigences.md`.
-Rien de nouveau : ne pas tester ce projet. Aucun projet à tester : s'arrêter et répondre « rien de nouveau à tester ».
+Rien de nouveau : ne pas tester ce projet. Aucun projet à tester : s'arrêter après la veille et répondre « veille faite, rien de nouveau à tester ».
 Sinon, viser d'abord ce qui a changé depuis le dernier rapport, et ne tester le reste qu'en survol.
 
 ## 0. Périmètre (une fois par projet, à garder à jour)

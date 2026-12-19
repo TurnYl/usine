@@ -9,6 +9,8 @@ description: À utiliser par le pôle Design pour créer les directions artistiq
 - `projets/<projet>/brief.md` (cible, ton, contraintes).
 - Benchmark du pôle Produit et sa liste « à éviter ».
 - Section « Goûts visuels » du cadrage : elle l'emporte sur « à éviter » en cas de conflit.
+- Projet d'Anthony : `memoire/anthony.md` (goûts et pistes déjà refusées).
+- `memoire/registre-da.md` : les DA déjà livrées par l'usine, à ne pas répéter.
 
 ## Méthode
 0. **Lire le skill `frontend-design`** (Anthropic) : sa méthode en deux passes et sa liste de calibration
@@ -28,9 +30,10 @@ description: À utiliser par le pôle Design pour créer les directions artistiq
    corriger débordements, chevauchements et textes trop petits, puis recapturer :
    `npx playwright screenshot --full-page --viewport-size "1440,900" file://<chemin>/piste-N.html piste-N-1440.png`
    (idem avec `"390,844"`). Les captures vont dans le dossier partagé du projet, pas dans le dépôt.
-6. **Livrer** `projets/<projet>/design/da.md` : les 3 pistes, une planche HTML et ses captures par piste,
+6. **Après le choix** : ajouter la DA retenue à `memoire/registre-da.md` (palette, polices, composition, source).
+7. **Livrer** `projets/<projet>/design/da.md` : les 3 pistes, une planche HTML et ses captures par piste,
    et la recommandation du directeur artistique.
-7. **Si toutes les pistes sont refusées** : ne pas relancer de pistes à l'aveugle. Demander d'abord une image
+8. **Si toutes les pistes sont refusées** : ne pas relancer de pistes à l'aveugle. Demander d'abord une image
    de référence, puis la noter comme point de comparaison dans le contrôle d'originalité, avec un plafond
    de ressemblance sur palette et composition (inspirer, jamais copier).
 

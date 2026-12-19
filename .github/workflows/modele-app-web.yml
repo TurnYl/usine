@@ -51,6 +51,7 @@ jobs:
         run: |
           (pnpm exec next start --hostname 127.0.0.1 --port 3400 > /tmp/serveur.log 2>&1 &)
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:3400/ > /dev/null && break; sleep 2; done
+          curl -sf http://127.0.0.1:3400/ > /dev/null || { cat /tmp/serveur.log; exit 1; }
           docker run --rm --network host -u root -v "$PWD:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py -t http://127.0.0.1:3400/ -J zap.json -I
           node ../../outils/zap-verdict.mjs zap.json

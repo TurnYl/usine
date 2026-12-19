@@ -55,8 +55,9 @@ jobs:
           NEXT_TELEMETRY_DISABLED: "1"
       - name: OWASP ZAP baseline sur /connexion (bloque sur alerte haute)
         run: |
-          (node scripts/lhci-serveur.mjs > /tmp/serveur.log 2>&1 &)
+          (pnpm exec node scripts/lhci-serveur.mjs > /tmp/serveur.log 2>&1 &)
           for i in $(seq 1 60); do curl -sf http://localhost:3300/connexion > /dev/null && break; sleep 2; done
+          curl -sf http://localhost:3300/connexion > /dev/null || { cat /tmp/serveur.log; exit 1; }
           docker run --rm --network host -u root -v "$PWD:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
             zap-baseline.py -t http://localhost:3300/connexion -J zap.json -I
           node ../../outils/zap-verdict.mjs zap.json

@@ -265,3 +265,17 @@ Attributs et classes de l'agent : `class="agent"`, `data-agent`, `data-pole`, `d
 ## 10. Au-delà de 11 agents
 Seconde rangée de postes à v = 7 (rangée du fond) et v = 19 (rangée de devant), avec la même règle A = poste + (−14, +10).
 Leurs emplacements de bulles se calculent par la même méthode et passent le test du § 4 avant d'être livrés.
+
+## Ajout du 2026-12-19 : 5 postes (décision 0008 et 0007)
+Grille : x = 632 + 16(u − v), y = 170 + 8(u + v). Postes au pas de 3,5 cases, comme les rangées existantes.
+| Agent | Pièce | Poste (u, v) | Poste (x, y) | Marque |
+| --- | --- | --- | --- | --- |
+| designer-ui | Design | 21,5 ; 7 | 864, 398 | 2 |
+| dev-front | Ingénierie | 29,5 ; 4 | 1040, 438 | 0 (fin de pièce) |
+| dev-back | Ingénierie | 36,5 ; 4 | 1152, 494 | 0 (fin de pièce) |
+| pentesteur-applicatif | Sécurité, rangée de devant | 32 ; 19,5 | 832, 582 | 2 |
+| pentesteur-systeme | Sécurité, rangée de devant | 35,5 ; 19,5 | 888, 610 | 3 |
+Bulles et secours dans `apps/tableau-de-bord/src/scene/donnees.ts` ; « tous au travail » : aucune bulle repliée.
+« Tous bloqués » : 4 bulles repliées (1 avant), cas extrême accepté par la règle de repli (§ 4).
+Accessoires : acc-designer (béret et crayon), acc-front (casque audio), acc-back (bonnet),
+acc-pentest-app (bandeau rouge), acc-pentest-sys (bonnet et badge). À repasser au gardien-originalite.

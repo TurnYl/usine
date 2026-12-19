@@ -34,12 +34,16 @@ const SCENARIOS: Record<string, Partial<Record<AgentId, Etat>>> = {
     "directeur-general": "attente", "responsable-amelioration-continue": "travail", "chef-produit": "travail", "directeur-artistique": "travail",
     "gardien-originalite": "travail", "directeur-technique": "repos", "responsable-securite": "travail", "auditeur-code": "repos",
     "responsable-conformite": "bloque", "responsable-qualite": "repos", "responsable-ops": "attente",
+    "designer-ui": "travail", "dev-front": "repos", "dev-back": "repos", "pentesteur-applicatif": "travail", "pentesteur-systeme": "travail",
   },
   "tous au travail": tous("travail"),
   "tous bloqués": tous("bloque"),
   "file pleine": tous("attente"),
   "cantine pleine": tous("repos"),
   "sécurité au complet": { "responsable-securite": "travail", "auditeur-code": "travail", "responsable-conformite": "travail" },
+  "sécurité à cinq": { "responsable-securite": "travail", "auditeur-code": "travail", "responsable-conformite": "travail", "pentesteur-applicatif": "travail", "pentesteur-systeme": "travail" },
+  "ingénierie au complet": { "directeur-technique": "travail", "dev-front": "travail", "dev-back": "travail" },
+  "design au complet": { "directeur-artistique": "travail", "gardien-originalite": "travail", "designer-ui": "travail" },
   "qualité bloquée, ops au poste": { "responsable-qualite": "bloque", "responsable-ops": "travail" },
 };
 
@@ -64,7 +68,7 @@ describe("bulles sans chevauchement (sprites.md § 4)", () => {
     const { etats, validations } = scenario(tous("repos"));
     const p = placer(etats, validations);
     expect(p.agents.filter((a) => a.groupe === "piece-cantine")).toHaveLength(4);
-    expect(p.resumes.cantine).toBe("4 au repos et 7 autres");
+    expect(p.resumes.cantine).toBe("4 au repos et 12 autres");
   });
   it("file : la plus ancienne demande au guichet, F3 sans bulle, voyant allumé", () => {
     const { etats, validations } = scenario(tous("attente"));
@@ -74,7 +78,7 @@ describe("bulles sans chevauchement (sprites.md § 4)", () => {
     expect(file[0]?.agent).toBe("directeur-general");
     expect(file[2]?.bulle).toBeNull();
     expect(p.voyant).toBe(true);
-    expect(p.resumes.anthony).toBe("11 demandes, 3 dans la file");
+    expect(p.resumes.anthony).toBe("16 demandes, 3 dans la file");
   });
 });
 

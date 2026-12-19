@@ -1,4 +1,4 @@
-/** Structure de l'usine : Direction, 6 pôles, 11 agents (fiches de .claude/agents/). Ordre du circuit. */
+/** Structure de l'usine : Direction, 6 pôles, 16 agents (fiches de .claude/agents/). Ordre du circuit. */
 export const POLES = ["Direction", "Produit", "Design", "Ingénierie", "Sécurité", "Qualité", "Mise en ligne"] as const;
 export type Pole = (typeof POLES)[number];
 
@@ -8,10 +8,15 @@ export const AGENTS = [
   { id: "chef-produit", pole: "Produit" },
   { id: "directeur-artistique", pole: "Design" },
   { id: "gardien-originalite", pole: "Design" },
+  { id: "designer-ui", pole: "Design" },
   { id: "directeur-technique", pole: "Ingénierie" },
+  { id: "dev-front", pole: "Ingénierie" },
+  { id: "dev-back", pole: "Ingénierie" },
   { id: "responsable-securite", pole: "Sécurité" },
   { id: "auditeur-code", pole: "Sécurité" },
   { id: "responsable-conformite", pole: "Sécurité" },
+  { id: "pentesteur-applicatif", pole: "Sécurité" },
+  { id: "pentesteur-systeme", pole: "Sécurité" },
   { id: "responsable-qualite", pole: "Qualité" },
   { id: "responsable-ops", pole: "Mise en ligne" },
 ] as const satisfies readonly { id: string; pole: Pole }[];

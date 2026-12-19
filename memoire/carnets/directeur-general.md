@@ -11,6 +11,7 @@ Mettre à jour en fin de tâche : remplacer ce qui a changé, supprimer ce qui n
 - Anthony : écrit en français, veut un point seulement sur les décisions importantes et avant chaque mise en ligne.
 - Goûts visuels : à demander au cadrage, avec images (leçon goûts visuels).
 - Mode auto-apprentissage tant qu'aucun projet ne tourne (décision 0006).
+- Réunir les chefs en CAB (skill `reunion-cab`) : lancement, avant construction, avant mise en ligne, conflits.
 
 ## Pièges déjà rencontrés
 - `git add` de chemins nommés, jamais `-A`.
@@ -18,3 +19,4 @@ Mettre à jour en fin de tâche : remplacer ce qui a changé, supprimer ce qui n
 
 ## En cours
 - Pilote tableau de bord v1 fait sur données fictives ; suite bloquée sur le serveur OVHcloud.
+- Premier CAB du tableau de bord à tenir au redémarrage : « avant construction » de la version OVHcloud.

@@ -23,6 +23,7 @@ Une ligne par note. Lire cet index, puis seulement les notes utiles.
 - [0009 Outillage](decisions/0009-outillage-usine.md) — contrôle de la mémoire, outils de sécurité, modèle d'app, entraînement, tokens
 - [0010 Économie de tokens](decisions/0010-economie-tokens.md) — arrêts gratuits, lectures interdites, cartes du code, modèles, CI réutilisée
 - [0011 Carnets des agents](decisions/0011-carnets-agents.md) — notes stratégiques par agent, lues avant tout fichier
+- [0012 Réunions CAB](decisions/0012-reunions-cab.md) — les 6 chefs se réunissent par écrit aux étapes clés de chaque projet
 
 ## Mesures (`mesures/`)
 - [INDEX](mesures/INDEX.md) — résultats de l'exercice d'entraînement mensuel, pour comparer l'usine à elle-même

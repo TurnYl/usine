@@ -6,7 +6,8 @@ description: À utiliser par le gardien-originalite avant de livrer une DA ou un
 # Contrôle d'originalité
 
 ## Entrées
-- La DA ou la maquette (HTML ou capture).
+- La DA ou la maquette, avec ses captures à 1440 et 390 px (skill `da-anti-template`, étape 5).
+  Sans capture : renvoyer sans noter.
 - `projets/<projet>/benchmark.md` (section « À éviter »).
 - Les clichés listés dans `da-anti-template` et la section calibration de `frontend-design`.
 

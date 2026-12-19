@@ -24,9 +24,13 @@ description: À utiliser par le pôle Design pour créer les directions artistiq
    - mouvement (une micro-interaction signature) ;
    - illustration ou image (style précis, pas de banque d'images générique).
 4. **Passer chaque piste au `gardien-originalite`**. Une piste renvoyée est retravaillée ou remplacée.
-5. **Livrer** `projets/<projet>/design/da.md` : les 3 pistes, une planche HTML par piste,
+5. **Afficher avant de livrer** : capturer chaque planche à 1440 et 390 px, regarder les captures,
+   corriger débordements, chevauchements et textes trop petits, puis recapturer :
+   `npx playwright screenshot --full-page --viewport-size "1440,900" file://<chemin>/piste-N.html piste-N-1440.png`
+   (idem avec `"390,844"`). Les captures vont dans le dossier partagé du projet, pas dans le dépôt.
+6. **Livrer** `projets/<projet>/design/da.md` : les 3 pistes, une planche HTML et ses captures par piste,
    et la recommandation du directeur artistique.
-6. **Si toutes les pistes sont refusées** : ne pas relancer de pistes à l'aveugle. Demander d'abord une image
+7. **Si toutes les pistes sont refusées** : ne pas relancer de pistes à l'aveugle. Demander d'abord une image
    de référence, puis la noter comme point de comparaison dans le contrôle d'originalité, avec un plafond
    de ressemblance sur palette et composition (inspirer, jamais copier).
 

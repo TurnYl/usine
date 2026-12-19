@@ -37,4 +37,6 @@ pour les points d'étape et chaque mise en ligne.
   ```
   puis dans Claude Code : `/plugin marketplace add trailofbits/skills`.
 - À créer ensuite : les autres sous-agents de l'organigramme, au fil du pilote.
-- Premier projet : le tableau de bord des agents en temps réel.
+- Premier projet : le tableau de bord des agents en temps réel (en attente du serveur OVHcloud).
+- Mode en cours : auto-apprentissage, un cycle par semaine en pull request
+  (`memoire/decisions/0006-mode-auto-apprentissage.md`).

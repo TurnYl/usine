@@ -4,4 +4,4 @@ Une procédure naît quand une tâche a été faite deux fois. Format : `_modele
 
 | Procédure | Quand l'utiliser | Pôle |
 | --- | --- | --- |
-| (aucune pour l'instant) | | |
+| [Cycle d'auto-apprentissage](cycle-auto-apprentissage.md) | Chaque semaine tant qu'aucun projet ne tourne (décision 0006) | Direction |

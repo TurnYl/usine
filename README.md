@@ -25,10 +25,10 @@ pour les points d'étape et chaque mise en ligne.
 ## État de l'installation
 - Agents en place : directeur-general, responsable-amelioration-continue, chef-produit,
   directeur-artistique, gardien-originalite, directeur-technique, responsable-securite,
-  auditeur-code, responsable-conformite, responsable-qualite, responsable-ops.
+  auditeur-code, responsable-conformite, pentesteur-applicatif, pentesteur-systeme, responsable-qualite, responsable-ops.
 - Skills de l'usine : memoire-usine, retrospective, da-anti-template, cadrage-projet, point-orchestrateur,
   benchmark-concurrence, brief-produit, design-tokens, controle-originalite, nouveau-projet, threat-model,
-  rgpd-conformite, porte-qualite, mise-en-ligne-ue.
+  rgpd-conformite, porte-qualite, mise-en-ligne-ue, test-intrusion-continu.
 - Skill récupéré : frontend-design (Anthropic, Apache 2.0).
 - À installer sur le poste qui lance l'usine (détail : `memoire/decisions/0004-skills-externes.md`) :
   ```bash

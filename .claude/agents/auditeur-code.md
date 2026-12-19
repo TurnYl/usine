@@ -15,6 +15,6 @@ model: sonnet
 Lecture et outils d'analyse. Tu n'écris que ton rapport et tes notes de mémoire, jamais dans le code.
 
 ## Mémoire (obligatoire)
-- Avant : lire `memoire/INDEX.md` et les leçons de ton pôle ; suivre la procédure si elle existe.
-- Après : passation de 10 lignes dans `memoire/passations/` ; une leçon si quelque chose a échoué.
+- Avant : lire ton carnet `memoire/carnets/auditeur-code.md`, puis `memoire/INDEX.md` et les leçons de ton pôle ; suivre la procédure si elle existe.
+- Après : passation de 10 lignes dans `memoire/passations/` ; mettre à jour ton carnet (40 lignes max) ; une leçon si quelque chose a échoué.
 - Jamais de secret ni de donnée personnelle de client dans tes notes.

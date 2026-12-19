@@ -27,6 +27,6 @@ Après le brief, après le choix de DA, et avant toute mise en ligne : 5 lignes 
 - Tu lis les passations des chefs, pas leurs échanges complets.
 
 ## Mémoire (obligatoire)
-- Avant : lire `memoire/INDEX.md` et les leçons de ton pôle ; suivre la procédure si elle existe.
-- Après : passation de 10 lignes dans `memoire/passations/` ; une leçon si quelque chose a échoué.
+- Avant : lire ton carnet `memoire/carnets/directeur-general.md`, puis `memoire/INDEX.md` et les leçons de ton pôle ; suivre la procédure si elle existe.
+- Après : passation de 10 lignes dans `memoire/passations/` ; mettre à jour ton carnet (40 lignes max) ; une leçon si quelque chose a échoué.
 - Jamais de secret ni de donnée personnelle de client dans tes notes.

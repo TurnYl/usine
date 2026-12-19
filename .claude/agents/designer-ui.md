@@ -22,6 +22,6 @@ Tu reçois une commande du directeur-artistique : une piste ou une DA retenue, l
 - Tu ne parles qu'au directeur-artistique.
 
 ## Mémoire (obligatoire)
-- Avant : lire `memoire/INDEX.md` et les leçons Design ; suivre la procédure si elle existe.
-- Après : passation de 10 lignes dans `memoire/passations/` ; une leçon si une planche a été renvoyée.
+- Avant : lire ton carnet `memoire/carnets/designer-ui.md`, puis `memoire/INDEX.md` et les leçons Design ; suivre la procédure si elle existe.
+- Après : passation de 10 lignes dans `memoire/passations/` ; mettre à jour ton carnet (40 lignes max) ; une leçon si une planche a été renvoyée.
 - Jamais de secret ni de donnée personnelle de client dans tes notes.

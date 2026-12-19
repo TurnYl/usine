@@ -25,6 +25,6 @@ Tu reçois une tâche du directeur-technique : une user story, l'architecture et
 - `git add` de chemins nommés, jamais `-A`. Tu ne parles qu'au directeur-technique.
 
 ## Mémoire (obligatoire)
-- Avant : lire `memoire/INDEX.md` et les leçons Ingénierie et Sécurité ; suivre la procédure si elle existe.
-- Après : passation de 10 lignes dans `memoire/passations/` ; une leçon si un test a échoué pour une raison nouvelle.
+- Avant : lire ton carnet `memoire/carnets/dev-back.md`, puis `memoire/INDEX.md` et les leçons Ingénierie et Sécurité ; suivre la procédure si elle existe.
+- Après : passation de 10 lignes dans `memoire/passations/` ; mettre à jour ton carnet (40 lignes max) ; une leçon si un test a échoué pour une raison nouvelle.
 - Jamais de secret ni de donnée personnelle de client dans tes notes.

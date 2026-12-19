@@ -2,6 +2,9 @@
 
 Une ligne par note. Lire cet index, puis seulement les notes utiles.
 
+## Carnets (`carnets/`)
+- [INDEX](carnets/INDEX.md) — un carnet par agent : où trouver quoi, décisions, pièges, en cours
+
 ## Procédures (`procedures/`)
 - [INDEX](procedures/INDEX.md) — tâches récurrentes, étape par étape
 
@@ -19,6 +22,7 @@ Une ligne par note. Lire cet index, puis seulement les notes utiles.
 - [0008 Sous-agents de production](decisions/0008-dev-front-dev-back-designer-ui.md) — dev-front, dev-back, designer-ui
 - [0009 Outillage](decisions/0009-outillage-usine.md) — contrôle de la mémoire, outils de sécurité, modèle d'app, entraînement, tokens
 - [0010 Économie de tokens](decisions/0010-economie-tokens.md) — arrêts gratuits, lectures interdites, cartes du code, modèles, CI réutilisée
+- [0011 Carnets des agents](decisions/0011-carnets-agents.md) — notes stratégiques par agent, lues avant tout fichier
 
 ## Mesures (`mesures/`)
 - [INDEX](mesures/INDEX.md) — résultats de l'exercice d'entraînement mensuel, pour comparer l'usine à elle-même

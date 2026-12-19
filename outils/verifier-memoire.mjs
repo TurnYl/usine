@@ -10,7 +10,7 @@ const problemes = [];
 const erreur = (fichier, message) => problemes.push(`${fichier} : ${message}`);
 
 // 1. Liens des index : chaque lien relatif pointe vers un fichier qui existe.
-const INDEX = ["memoire/INDEX.md", ...["procedures", "lecons", "retrospectives", "mesures"].map((d) => `memoire/${d}/INDEX.md`)];
+const INDEX = ["memoire/INDEX.md", ...["procedures", "lecons", "retrospectives", "mesures", "carnets"].map((d) => `memoire/${d}/INDEX.md`)];
 for (const index of INDEX) {
   if (!existsSync(path.join(RACINE, index))) { erreur(index, "index manquant"); continue; }
   for (const [, cible] of lire(index).matchAll(/\]\(([^)#\s]+)\)/g)) {
@@ -36,6 +36,14 @@ for (const f of lister("memoire/passations")) {
   if (!/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/.test(f)) erreur(`memoire/passations/${f}`, "nom attendu AAAA-MM-JJ-agent-sujet.md");
   const lignes = lire(`memoire/passations/${f}`).split("\n").filter((l) => l.trim() && !l.startsWith("# "));
   if (lignes.length > 10) erreur(`memoire/passations/${f}`, `${lignes.length} lignes (10 maximum)`);
+}
+
+// 3 bis. Carnets : un par agent, 40 lignes maximum.
+for (const nom of lister(".claude/agents").filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3))) {
+  const f = `memoire/carnets/${nom}.md`;
+  if (!existsSync(path.join(RACINE, f))) { erreur(f, "carnet manquant"); continue; }
+  const n = lire(f).trimEnd().split("\n").length;
+  if (n > 40) erreur(f, `${n} lignes (40 maximum)`);
 }
 
 // 4. CLAUDE.md : 40 lignes maximum.

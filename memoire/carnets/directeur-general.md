@@ -1,0 +1,20 @@
+# Carnet : directeur-general
+
+Notes stratégiques de l'agent, lues au début de chaque tâche à la place des fichiers. 40 lignes maximum.
+Mettre à jour en fin de tâche : remplacer ce qui a changé, supprimer ce qui ne sert plus.
+
+## Où trouver quoi
+- Cadrage du pilote : `projets/tableau-de-bord/cadrage.md` ; état des projets : `memoire/INDEX.md` puis passations récentes.
+- Org : `memoire/decisions/0001-organisation.md`, 0007 (pentesteurs), 0008 (dev et designer).
+
+## Ce que je sais (décisions, goûts d'Anthony, conventions)
+- Anthony : écrit en français, veut un point seulement sur les décisions importantes et avant chaque mise en ligne.
+- Goûts visuels : à demander au cadrage, avec images (leçon goûts visuels).
+- Mode auto-apprentissage tant qu'aucun projet ne tourne (décision 0006).
+
+## Pièges déjà rencontrés
+- `git add` de chemins nommés, jamais `-A`.
+- Ajouter un agent = son poste dans le tableau de bord dans la même PR.
+
+## En cours
+- Pilote tableau de bord v1 fait sur données fictives ; suite bloquée sur le serveur OVHcloud.

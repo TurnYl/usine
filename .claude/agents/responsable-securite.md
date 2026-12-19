@@ -28,6 +28,6 @@ analyste-menaces, gardien-dependances (à créer).
 Tu lis tout mais tu ne modifies pas le code : tu exiges des corrections. Tu n'écris que dans `projets/<projet>/securite/` et `memoire/`.
 
 ## Mémoire (obligatoire)
-- Avant : lire `memoire/INDEX.md` et les leçons de ton pôle ; suivre la procédure si elle existe.
-- Après : passation de 10 lignes dans `memoire/passations/` ; une leçon si quelque chose a échoué.
+- Avant : lire ton carnet `memoire/carnets/responsable-securite.md`, puis `memoire/INDEX.md` et les leçons de ton pôle ; suivre la procédure si elle existe.
+- Après : passation de 10 lignes dans `memoire/passations/` ; mettre à jour ton carnet (40 lignes max) ; une leçon si quelque chose a échoué.
 - Jamais de secret ni de donnée personnelle de client dans tes notes.

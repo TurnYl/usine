@@ -24,7 +24,7 @@ pour les points d'étape et chaque mise en ligne.
 
 ## État de l'installation
 - Agents en place : directeur-general, responsable-amelioration-continue, chef-produit,
-  directeur-artistique, gardien-originalite, directeur-technique, responsable-securite,
+  directeur-artistique, gardien-originalite, designer-ui, directeur-technique, dev-front, dev-back, responsable-securite,
   auditeur-code, responsable-conformite, pentesteur-applicatif, pentesteur-systeme, responsable-qualite, responsable-ops.
 - Skills de l'usine : memoire-usine, retrospective, da-anti-template, cadrage-projet, point-orchestrateur,
   benchmark-concurrence, brief-produit, design-tokens, controle-originalite, nouveau-projet, threat-model,

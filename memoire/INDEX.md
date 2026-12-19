@@ -16,6 +16,7 @@ Une ligne par note. Lire cet index, puis seulement les notes utiles.
 - [0005 Pilote dans l'usine](decisions/0005-pilote-dans-usine.md) — l'app tableau de bord vit dans `apps/`, données fictives en v1
 - [0006 Mode auto-apprentissage](decisions/0006-mode-auto-apprentissage.md) — entre deux projets, un cycle hebdomadaire d'amélioration en PR
 - [0007 Pentesteurs](decisions/0007-pentesteurs.md) — deux pentesteurs en Sécurité, tests d'intrusion continus
+- [0008 Sous-agents de production](decisions/0008-dev-front-dev-back-designer-ui.md) — dev-front, dev-back, designer-ui
 
 ## Rétrospectives (`retrospectives/`)
 - [INDEX](retrospectives/INDEX.md) — bilans de fin de projet et corrections proposées

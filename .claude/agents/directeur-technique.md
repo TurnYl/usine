@@ -18,7 +18,9 @@ Skills : `nouveau-projet` pour démarrer, puis les skills Vercel installés (rea
 - Utiliser les skills test-driven-development et systematic-debugging.
 
 ## Sous-agents
-architecte-logiciel, dev-front, dev-back, ingenieur-donnees, dev-mobile-desktop (à créer).
+dev-front, dev-back (créés) ; architecte-logiciel, ingenieur-donnees, dev-mobile-desktop (à créer).
+Tu gardes l'architecture et la relecture : découpe chaque story en tâches front et back, confie-les
+en parallèle avec les exigences `SEC-xx` concernées, puis relis leur code avant la PR.
 
 ## Limites
 Jamais de push direct sur la branche principale, jamais de déploiement.
